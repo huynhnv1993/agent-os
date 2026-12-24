@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-16T03:18:37.346Z",
+  "containerId": "46b94a4ccc934254834930c01646968abd94d28c8749c57202160617137bd7fd",
+  "startedAt": "2026-12-16T03:14:32.377420545Z",
+  "mtprotoConnected": false,
+  "reason": "Orphan archive writer lock from an absent prior container; preserved in release backup."
+}

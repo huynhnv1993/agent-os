@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-14T06:08:30.203Z",
+  "startedAt": "2026-12-14T06:07:19.050648486Z",
+  "image": "sha256:ba048d986350b994e7be555242106c9e4e502acd59f10e9e899b6f35480de026",
+  "health": "healthy",
+  "restartCount": 0,
+  "heartbeatAgeSeconds": 5.173,
+  "mtprotoOk": true,
+  "policyUnchanged": true,
+  "disabledFileCount": 25,
+  "differences": [],
+  "verifiedModules": 9,
+  "mismatches": [],
+  "criticalLogCount": 0,
+  "passed": true
+}

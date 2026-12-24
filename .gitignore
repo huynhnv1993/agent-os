@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+!.env.docker.example
+.docker-auth/
+workspace/
+*.log
+coverage/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.session
+.serena/
+.gemini/

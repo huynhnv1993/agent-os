@@ -1,0 +1,37 @@
+{
+  "monitoringStartedAt": "2026-12-14T12:32:33.679843+07:00",
+  "monitoringEndedAt": "2026-12-14T12:34:33.3632585+07:00",
+  "containerStartedAt": "2026-12-14T05:31:24.568843195Z",
+  "image": "sha256:44615b854fb915d0e51aa2bf43878604d8ecedf9b4cdbd39dfc4ad5eed500129",
+  "health": "healthy",
+  "restartCount": 0,
+  "adverseEventCount": 0,
+  "criticalLogCount": 0,
+  "warningLineCount": 0,
+  "heartbeat": {
+    "pid": 7,
+    "startedAt": "2026-12-14T05:31:28.271Z",
+    "updatedAt": "2026-12-14T05:34:29.683Z",
+    "uptimeSec": 181,
+    "rssMb": 496,
+    "heapUsedMb": 193.6,
+    "eventLoopLagMs": 0,
+    "walBytes": 832272,
+    "acpWarm": false,
+    "mtprotoOk": true,
+    "proxyCircuitState": "closed",
+    "lastBackupDate": "2026-12-14",
+    "pressureEvictions": 0
+  },
+  "heartbeatAgeSeconds": 3.7,
+  "policy": [
+    "OPENAI_CHAT_MODEL=gpt-6-sol",
+    "DISABLED_GROUP_IDS=-1005900104310",
+    "AI_CLI_PROVIDER=openai-compatible"
+  ],
+  "disabledGroupFileCount": 25,
+  "disabledGroupChangedFiles": [],
+  "passed": true,
+  "note": "Bounded event monitoring in this session only. No recurring automation or Telegram probe messages.",
+  "measurementCorrection": "PowerShell parsed ISO timestamps into DateTime values. Preserve their UTC Kind instead of reparsing a timezone-less string. Corrected using the original monitoring timestamps."
+}

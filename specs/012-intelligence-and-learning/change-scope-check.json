@@ -1,0 +1,19 @@
+{
+  "baselineFiles": 181,
+  "changed": [
+    "tests/member-intelligence.test.ts",
+    "tests/v13-cognitive-os.test.ts",
+    "tests/rag-v9-learning.test.ts",
+    "tests/v15-living-cognitive-graph.test.ts",
+    "src/ai/cognitive-rag.ts",
+    "src/ai/prompt-builder.ts",
+    "src/storage/hybrid-rag-index.ts",
+    "src/telegram/ai-query-pipeline.ts",
+    "src/storage/memory-types.ts"
+  ],
+  "unexpected": [],
+  "unchanged": 172,
+  "lockUnchanged": true,
+  "completedTasks": 7,
+  "openTasks": 26
+}

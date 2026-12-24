@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-14T06:51:08.120Z",
+  "image": "sha256:d3eede80595a2d4b84e0228fb0944d1d76bb859d89afd9ac610fc20649dfdc9d",
+  "disabled": [
+    "-1005900104310"
+  ],
+  "disabledFiles": {
+    "-1005900104310": {
+      "archive-20261211090330.md": "628a88301c7a7a17674cf7ba426315309339928ad558ade140c806d170234680",
+      "DECISIONS.jsonl": "0687b2fc8c59b1c5638af4f9f909857d0d0ff8ea69675862ad1f715691680e96",
+      "interactions-2026-12.jsonl": "1f85d5cfc6cf27985bda663ee6a55db03f1e754f62342fb15ec2c9177419b8c0",
+      "JOBS.json": "001e41731da46c737ccf0dd64110057bf0194eae973027441b7a131fe447e3dc",
+      "KNOWLEDGE_BASE.jsonl": "553f0582a1502cbc15a896d3a3776adeef103f903dfba9c14a5c9187bb77b593",
+      "LONG_TERM_MEMORY.md": "aa6b0ddb7457fa3c55af60bad625b7b5d1df1056ca73a6a787e83c6ece67da86",
+      "MEDIA_LIBRARY.json": "1cf86fe2a1ada9cde527e3bc77769b65a06691810c0c5d88965da5fd2e1a85ea",
+      "members\\1617979010\\INSIGHTS.json": "6571add3a0687740a4b7f295977f99bfeba445afd766c3d15a8a4483cfec5522",
+      "members\\1842708159\\INSIGHTS.json": "b7f82557b6075f4809abe9bcc7f8277ac28a51c8636523eb11e64dd328f1c9b8",
+      "members\\1853120860\\INSIGHTS.json": "2dd120f414d9203a831d961ecb9e8603b1ab78a6eb99b84275b06044aa9b2b38",
+      "members\\5405762459\\INSIGHTS.json": "3cbe0320b4d7fdbb5280634374990e9a35f4d5df3efab390509f3e1a47e4a148",
+      "members\\100000001\\INSIGHTS.json": "f3d8c6ddeda12110e64868c088e5da9e676ffa0dcce37f5d462a250cad17303f",
+      "members\\621659577\\INSIGHTS.json": "ec65b356dbb0b2b095225c30cc86ffebd586dac18bac17aea958101baecbdee3",
+      "members\\779676902\\INSIGHTS.json": "bd72698e2180b1d5b3d5c93b71ad9550f163a44164d18d1b41767ff2246a4ff6",
+      "members\\807645954\\INSIGHTS.json": "a7d06a6cd0401cae663cf1b33ac274d4439713c1a0b8da9670f74c464c565e50",
+      "MEMBERS.json": "7092c0e586087a16235d7928eaa3be07a42e18a3403e464a00ad9d8c9347b637",
+      "MEMORY.md": "b28205948eef43ced2ac5be49d4579e13ae8f4d1c4b3a7558276085f49c1413c",
+      "memory.sqlite": "3d43bea1d22b1e506c8c00c8bc25e66256360845bd43848c9ad37cb4de58e02b",
+      "MUTE.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "PROFILE.json": "72167e2bb57ddf2ab916151ab0271ab20177e8367587c548954aa3c4bbb91ecd",
+      "RULES.md": "acf0dac13d20f7ba04f3fd3920ec4640ee8996b68c8b0833a197ff9bbcb0d92a",
+      "transcript-2026-12-09.jsonl": "7dcfb7640fd2e6ff6ff2947bfcffe215c49224b1cc427df616612e803b31b2c7",
+      "transcript-2026-12-10.jsonl": "05e97dc5f4c2c5bcf99f1ccd77520d0321f7147fefe75284a25e1b3990b34241",
+      "transcript-2026-12-11.jsonl": "23238eeb9dfa1e6db81199082ec9d43f9039fcba79a68d9fbb777d3faeb91167",
+      "transcript-2026-12-12.jsonl": "e9eedd79994f3b37b9665b293c5f8b0b8f55f453639748d4d3643af1313dbbba"
+    }
+  }
+}

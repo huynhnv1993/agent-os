@@ -1,0 +1,115 @@
+{
+  "at": "2026-12-16T07:20:54.315Z",
+  "group": "AI khắp mọi nơi",
+  "tested": 13,
+  "availableTelegramPhotos": 7,
+  "downloadedPhotos": 7,
+  "rows": [
+    {
+      "userId": 621659577,
+      "expectedPhoto": false,
+      "status": 404,
+      "mime": "application/json; charset=utf-8",
+      "bytes": 79,
+      "durationMs": 2085
+    },
+    {
+      "userId": 779676902,
+      "expectedPhoto": false,
+      "status": 404,
+      "mime": "application/json; charset=utf-8",
+      "bytes": 79,
+      "durationMs": 2084
+    },
+    {
+      "userId": 807645954,
+      "expectedPhoto": true,
+      "status": 200,
+      "mime": "image/jpeg",
+      "bytes": 7778,
+      "durationMs": 1005
+    },
+    {
+      "userId": 1617979010,
+      "expectedPhoto": true,
+      "status": 200,
+      "mime": "image/jpeg",
+      "bytes": 8838,
+      "durationMs": 2475
+    },
+    {
+      "userId": 1833203737,
+      "expectedPhoto": true,
+      "status": 200,
+      "mime": "image/jpeg",
+      "bytes": 7384,
+      "durationMs": 1424
+    },
+    {
+      "userId": 1842708159,
+      "expectedPhoto": false,
+      "status": 404,
+      "mime": "application/json; charset=utf-8",
+      "bytes": 79,
+      "durationMs": 2742
+    },
+    {
+      "userId": 1853120860,
+      "expectedPhoto": false,
+      "status": 503,
+      "mime": "application/json; charset=utf-8",
+      "bytes": 70,
+      "durationMs": 2782
+    },
+    {
+      "userId": 5405762459,
+      "expectedPhoto": true,
+      "status": 200,
+      "mime": "image/jpeg",
+      "bytes": 6166,
+      "durationMs": 2215
+    },
+    {
+      "userId": 5917744242,
+      "expectedPhoto": false,
+      "status": 503,
+      "mime": "application/json; charset=utf-8",
+      "bytes": 70,
+      "durationMs": 2116
+    },
+    {
+      "userId": 100000001,
+      "expectedPhoto": true,
+      "status": 200,
+      "mime": "image/jpeg",
+      "bytes": 7312,
+      "durationMs": 3065
+    },
+    {
+      "userId": 9122102845,
+      "expectedPhoto": true,
+      "status": 200,
+      "mime": "image/jpeg",
+      "bytes": 10855,
+      "durationMs": 1646
+    },
+    {
+      "userId": 9170583320,
+      "expectedPhoto": true,
+      "status": 200,
+      "mime": "image/jpeg",
+      "bytes": 9228,
+      "durationMs": 2770
+    },
+    {
+      "userId": 9203625099,
+      "expectedPhoto": false,
+      "status": 503,
+      "mime": "application/json; charset=utf-8",
+      "bytes": 70,
+      "durationMs": 2648
+    }
+  ],
+  "sentMessages": false,
+  "biometricOperations": false
+}

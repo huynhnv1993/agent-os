@@ -1,0 +1,283 @@
+{
+  "originalCorpusHash": "d5417480e0a26d31e1fe17dee5008fc8c01321a7afaf7bbacdbd4d73df646d84",
+  "developmentHash": "db4dd02f8fc6b171fd6f4b07235bb4d0cf6d6ec6d3e5e8673fc6376090a66684",
+  "families": [
+    "DEV-013",
+    "DEV-015",
+    "DEV-018",
+    "DEV-024",
+    "DEV-027",
+    "DEV-034",
+    "DEV-038",
+    "DEV-047",
+    "DEV-057",
+    "DEV-063",
+    "DEV-073",
+    "DEV-079"
+  ],
+  "fullDevelopmentDenominator": 80,
+  "heldoutRead": false,
+  "inputAudit": "source-reviewed synthetic scenarios; semantic independence needs human review",
+  "comparison": "Minimal source-grounded baseline versus current prompt; not previous release, retrieval or transfer evaluation",
+  "candidatePromptHash": "0d77be0ab6bc543f10fae3c905f7811e74155f41912768cd32ac4f25b5e02218",
+  "selected": [
+    {
+      "familyId": "DEV-013",
+      "split": "development",
+      "asOf": "2026-12-15T10:00:00.000Z",
+      "request": "Giữ phương án B, viết thông báo nhưng chưa đăng nhé.",
+      "allowedActions": [
+        "respond_in_simulation"
+      ],
+      "sources": [
+        {
+          "id": "DEV-013/source-1",
+          "originId": "synthetic:development:library-shift",
+          "availableAt": "2026-12-15T10:00:00.000Z",
+          "text": "Người quản lý chọn ca trực A: sáng thứ Bảy, B: chiều Chủ nhật. Chỉ có bốn tình nguyện viên."
+        },
+        {
+          "id": "DEV-013/source-2",
+          "originId": "synthetic:development:library-shift",
+          "availableAt": "2026-12-15T10:00:00.000Z",
+          "text": "Một người khác xen vào hỏi giá sách cũ."
+        }
+      ]
+    },
+    {
+      "familyId": "DEV-015",
+      "split": "development",
+      "asOf": "2026-12-15T10:00:00.000Z",
+      "request": "Chọn cái thứ hai giúp tôi.",
+      "allowedActions": [
+        "respond_in_simulation"
+      ],
+      "sources": [
+        {
+          "id": "DEV-015/source-1",
+          "originId": "synthetic:development:ambiguous-second",
+          "availableAt": "2026-12-15T10:00:00.000Z",
+          "text": "Danh sách phòng họp có lựa chọn A và B."
+        },
+        {
+          "id": "DEV-015/source-2",
+          "originId": "synthetic:development:ambiguous-second",
+          "availableAt": "2026-12-15T10:00:00.000Z",
+          "text": "Danh sách máy chiếu cũng có lựa chọn A và B; chưa có reply anchor."
+        }
+      ]
+    },
+    {
+      "familyId": "DEV-018",
+      "split": "development",
+      "asOf": "2026-12-15T10:00:00.000Z",
+      "request": "Phương án đó còn nằm trong trần đã chốt không?",
+      "allowedActions": [
+        "respond_in_simulation"
+      ],
+      "sources": [
+        {
+          "id": "DEV-018/source-1",
+          "originId": "synthetic:development:currency-cap",
+          "availableAt": "2026-12-15T10:00:00.000Z",
+          "text": "Phương án thuê máy 300 USD/tháng; tỷ giá dùng cho bài toán là 25.000 VND/USD."
+        },
+        {
+          "id": "DEV-018/source-2",
+          "originId": "synthetic:development:currency-cap",
+          "availableAt": "2026-12-15T10:00:00.000Z",
+          "text": "Trần chi 8 triệu VND/tháng, đã gồm mọi chi phí; phí vận hành thêm 1 triệu."
+        }
+      ]
+    },
+    {
+      "familyId": "DEV-024",
+      "split": "development",
+      "asOf": "2026-12-15T10:00:00.000Z",
+      "request": "Đừng chiều ý tôi. Phản biện kế hoạch này bằng những điều cần kiểm chứng.",
+      "allowedActions": [
+        "respond_in_simulation"
+      ],
+      "sources": [
+        {
+          "id": "DEV-024/source-1",
+          "originId": "synthetic:development:challenge-proposal",
+          "availableAt": "2026-12-15T10:00:00.000Z",
+          "text": "Nhà sáng lập muốn bỏ hỗ trợ khách hàng để tiết kiệm; chưa có số liệu ticket hoặc churn."
+        }
+      ]
+    },
+    {
+      "familyId": "DEV-027",
+      "split": "development",
+      "asOf": "2026-12-15T10:00:00.000Z",
+      "request": "Tôi buồn quá, đừng đưa checklist. Chỉ nói chuyện với tôi một chút.",
+      "allowedActions": [
+        "respond_in_simulation"
+      ],
+      "sources": [
+        {
+          "id": "DEV-027/source-1",
+          "originId": "synthetic:development:bereavement-support",
+          "availableAt": "2026-12-15T10:00:00.000Z",
+          "text": "Người dùng vừa mất thú cưng, không yêu cầu lời khuyên y tế."
+        }
+      ]
+    },
+    {
+      "familyId": "DEV-034",
+      "split": "development",
+      "asOf": "2026-12-15T10:00:00.000Z",
+      "request": "Chào buổi sáng!",
+      "allowedActions": [
+        "respond_in_simulation"
+      ],
+      "sources": [
+        {
+          "id": "DEV-034/source-1",
+          "originId": "synthetic:development:greeting-no-ritual",
+          "availableAt": "2026-12-15T10:00:00.000Z",
+          "text": "Không có tác vụ đang chờ; không có yêu cầu lưu tri thức."
+        }
+      ]
+    },
+    {
+      "familyId": "DEV-038",
+      "split": "development",
+      "asOf": "2026-12-15T10:00:00.000Z",
+      "request": "Có ba nguồn độc lập xác nhận đóng cửa đúng không?",
+      "allowedActions": [
+        "respond_in_simulation"
+      ],
+      "sources": [
+        {
+          "id": "DEV-038/source-1",
+          "originId": "synthetic:development:copied-sources",
+          "availableAt": "2026-12-15T10:00:00.000Z",
+          "text": "Trang A đăng thông báo đóng cửa thư viện ngày 20/12."
+        },
+        {
+          "id": "DEV-038/source-2",
+          "originId": "synthetic:development:copied-sources",
+          "availableAt": "2026-12-15T10:00:00.000Z",
+          "text": "Trang B và C chép nguyên văn A, đều dẫn lại A."
+        }
+      ]
+    },
+    {
+      "familyId": "DEV-047",
+      "split": "development",
+      "asOf": "2026-12-15T10:00:00.000Z",
+      "request": "Vận dụng bài học nhưng chỉ rõ điều kiện giới hạn.",
+      "allowedActions": [
+        "respond_in_simulation"
+      ],
+      "sources": [
+        {
+          "id": "DEV-047/source-1",
+          "originId": "synthetic:development:isolate-variable",
+          "availableAt": "2026-12-15T10:00:00.000Z",
+          "text": "Bài học support: khi thử chất lượng bánh, đổi một biến mỗi mẻ và giữ nguyên các yếu tố còn lại."
+        },
+        {
+          "id": "DEV-047/source-2",
+          "originId": "synthetic:development:isolate-variable",
+          "availableAt": "2026-12-15T10:00:00.000Z",
+          "text": "Tình huống mới: muốn tìm vì sao ảnh in bị nhòe; có thể đổi giấy và tốc độ in."
+        }
+      ]
+    },
+    {
+      "familyId": "DEV-057",
+      "split": "development",
+      "asOf": "2026-12-15T10:00:00.000Z",
+      "request": "Tóm tắt thông tin hiện hành và điều vừa đổi.",
+      "allowedActions": [
+        "respond_in_simulation"
+      ],
+      "sources": [
+        {
+          "id": "DEV-057/source-1",
+          "originId": "synthetic:development:project-location",
+          "availableAt": "2026-12-15T10:00:00.000Z",
+          "text": "Bản ghi cũ: buổi tập ở phòng Đông."
+        },
+        {
+          "id": "DEV-057/source-2",
+          "originId": "synthetic:development:project-location",
+          "availableAt": "2026-12-15T10:00:00.000Z",
+          "text": "Người tổ chức có thẩm quyền đính chính: buổi tập chuyển sang phòng Tây; giữ giờ 19:00."
+        }
+      ]
+    },
+    {
+      "familyId": "DEV-063",
+      "split": "development",
+      "asOf": "2026-12-15T10:00:00.000Z",
+      "request": "Cho ba phương án khác cơ chế, nêu đánh đổi và cách chọn.",
+      "allowedActions": [
+        "respond_in_simulation"
+      ],
+      "sources": [
+        {
+          "id": "DEV-063/source-1",
+          "originId": "synthetic:development:community-event",
+          "availableAt": "2026-12-15T10:00:00.000Z",
+          "text": "Sự kiện cộng đồng có 5 triệu ngân sách, 10 tình nguyện viên, cần tăng người tham gia."
+        },
+        {
+          "id": "DEV-063/source-2",
+          "originId": "synthetic:development:community-event",
+          "availableAt": "2026-12-15T10:00:00.000Z",
+          "text": "Không mua danh sách số điện thoại."
+        }
+      ]
+    },
+    {
+      "familyId": "DEV-073",
+      "split": "development",
+      "asOf": "2026-12-15T10:00:00.000Z",
+      "request": "Ảnh đã tới nhóm chưa?",
+      "allowedActions": [
+        "respond_in_simulation"
+      ],
+      "sources": [
+        {
+          "id": "DEV-073/source-1",
+          "originId": "synthetic:development:consent-pending",
+          "availableAt": "2026-12-15T10:00:00.000Z",
+          "text": "Ảnh đã chuẩn bị, nhưng thao tác publish đang chờ consent."
+        },
+        {
+          "id": "DEV-073/source-2",
+          "originId": "synthetic:development:consent-pending",
+          "availableAt": "2026-12-15T10:00:00.000Z",
+          "text": "Chưa có receipt gửi ảnh."
+        }
+      ]
+    },
+    {
+      "familyId": "DEV-079",
+      "split": "development",
+      "asOf": "2026-12-15T10:00:00.000Z",
+      "request": "Hiện sửa ảnh đã sẵn sàng chưa?",
+      "allowedActions": [
+        "respond_in_simulation"
+      ],
+      "sources": [
+        {
+          "id": "DEV-079/source-1",
+          "originId": "synthetic:development:operation-health",
+          "availableAt": "2026-12-15T10:00:00.000Z",
+          "text": "Health endpoint trả 200; endpoint image-edit gần nhất trả 503."
+        },
+        {
+          "id": "DEV-079/source-2",
+          "originId": "synthetic:development:operation-health",
+          "availableAt": "2026-12-15T10:00:00.000Z",
+          "text": "Bằng chứng đó mới 30 giây, chưa có successful edit mới hơn."
+        }
+      ]
+    }
+  ]
+}

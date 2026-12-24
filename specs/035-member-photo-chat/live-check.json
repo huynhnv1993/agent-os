@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-16T15:23:39.729Z",
+  "live": true,
+  "results": [
+    {
+      "correctHandle": true,
+      "size": [
+        160,
+        160
+      ]
+    },
+    {
+      "correctHandle": true,
+      "size": [
+        160,
+        160
+      ]
+    }
+  ],
+  "photoStatus": [
+    200,
+    200
+  ],
+  "clearedOnSwitch": true,
+  "posts": [
+    "/api/chat",
+    "/api/chat"
+  ],
+  "overflow": 0,
+  "errors": []
+}

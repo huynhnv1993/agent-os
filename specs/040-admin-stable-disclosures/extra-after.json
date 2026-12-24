@@ -1,0 +1,331 @@
+{
+  "at": "2026-12-17T01:27:02.450Z",
+  "mode": "extra-after",
+  "results": [
+    {
+      "name": "menu",
+      "width": 920,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "menu",
+      "width": 768,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "menu",
+      "width": 651,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "menu",
+      "width": 375,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "menu",
+      "width": 320,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "progress",
+      "width": 1440,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "progress",
+      "width": 921,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "progress",
+      "width": 768,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "progress",
+      "width": 651,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "progress",
+      "width": 375,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "progress",
+      "width": 320,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "message",
+      "width": 1440,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "message",
+      "width": 921,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "message",
+      "width": 768,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "message",
+      "width": 651,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "message",
+      "width": 375,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "message",
+      "width": 320,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "catalog",
+      "width": 1440,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "catalog",
+      "width": 921,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "catalog",
+      "width": 768,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "catalog",
+      "width": 651,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "catalog",
+      "width": 375,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "catalog",
+      "width": 320,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "task",
+      "width": 1440,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "task",
+      "width": 921,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "task",
+      "width": 768,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "task",
+      "width": 651,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "task",
+      "width": 375,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "task",
+      "width": 320,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "trace",
+      "width": 1440,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "trace",
+      "width": 921,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "trace",
+      "width": 768,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "trace",
+      "width": 651,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "trace",
+      "width": 375,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    },
+    {
+      "name": "trace",
+      "width": 320,
+      "max": 0,
+      "under": true,
+      "focus": true,
+      "closed": true,
+      "overflow": 0
+    }
+  ],
+  "kept": {
+    "traceFocus": true,
+    "traceOpen": true,
+    "rowOpen": true,
+    "rowFocus": true,
+    "rowClosed": true,
+    "enterReopens": true,
+    "nestedState": true
+  },
+  "failed": 0
+}

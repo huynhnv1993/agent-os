@@ -1,0 +1,65 @@
+{
+  "at": "2026-12-14T09:30:11.913Z",
+  "model": "gpt-6-sol",
+  "externalPosts": 0,
+  "passed": true,
+  "steps": [
+    {
+      "action": {
+        "type": "fetch_url",
+        "url": "https://docs.mapbox.com/android/maps/examples/android-view/",
+        "query": "line polyline draw line LineLayer PolylineAnnotation examples"
+      },
+      "finalUrl": "https://docs.mapbox.com/android/maps/examples/android-view/",
+      "title": "Android View Examples | Maps SDK | Android Docs | Mapbox",
+      "excerptChars": 845,
+      "verifiedExample": false
+    },
+    {
+      "action": {
+        "type": "fetch_url",
+        "url": "https://docs.mapbox.com/android/maps/llms.txt",
+        "query": "polyline draw line annotation line layer example android view"
+      },
+      "finalUrl": "https://docs.mapbox.com/android/maps/llms.txt",
+      "title": "https://docs.mapbox.com/android/maps/llms.txt",
+      "excerptChars": 6948,
+      "verifiedExample": true
+    },
+    {
+      "action": {
+        "type": "fetch_url",
+        "url": "https://docs.mapbox.com/android/maps/guides/add-your-data/annotations.md",
+        "query": "PolylineAnnotationManager PolylineAnnotationOptions create coordinates lineColor lineWidth Kotlin"
+      },
+      "finalUrl": "https://docs.mapbox.com/android/maps/guides/add-your-data/annotations.md",
+      "title": "https://docs.mapbox.com/android/maps/guides/add-your-data/annotations.md",
+      "excerptChars": 6624,
+      "verifiedExample": true
+    },
+    {
+      "action": {
+        "type": "fetch_url",
+        "url": "https://docs.mapbox.com/android/maps/examples/android-view/add-polylines-annotations.md",
+        "query": "PolylineAnnotationOptions Kotlin full example mapView annotations createPolylineAnnotationManager Point.fromLngLat"
+      },
+      "finalUrl": "https://docs.mapbox.com/android/maps/examples/android-view/add-polylines-annotations.md",
+      "title": "https://docs.mapbox.com/android/maps/examples/android-view/add-polylines-annotations.md",
+      "excerptChars": 5113,
+      "verifiedExample": true
+    },
+    {
+      "action": {
+        "type": "fetch_url",
+        "url": "https://docs.mapbox.com/android/maps/examples/android-view/draw-a-geojson-line.md",
+        "query": "GeoJsonSource LineLayer code Kotlin lineColor lineWidth"
+      },
+      "finalUrl": "https://docs.mapbox.com/android/maps/examples/android-view/draw-a-geojson-line.md",
+      "title": "https://docs.mapbox.com/android/maps/examples/android-view/draw-a-geojson-line.md",
+      "excerptChars": 3664,
+      "verifiedExample": true
+    }
+  ],
+  "reply": "Mapbox’s current **Android View** example, [Add Polylines Annotations](https://docs.mapbox.com/android/maps/examples/android-view/add-polylines-annotations.md), creates a `PolylineAnnotationManager`, then passes ordered geographic points, a color, and a width to `PolylineAnnotationOptions`:\n\n```kotlin\nval manager = mapView.annotations.createPolylineAnnotationManager()\nval points = listOf(\n    Point.fromLngLat(-4.375974, -2.178992),\n    Point.fromLngLat(-7.639772, -4.107888),\n    Point.fromLngLat(-11.439207, 2.798737),\n)\nmanager.create(\n    PolylineAnnotationOptions()\n        .withPoints(points)\n        .withLineColor(Color.RED)\n        .withLineWidth(5.0)\n)\n```\n\nThe [annotations guide](https://docs.mapbox.com/android/maps/guides/add-your-data/annotations.md) confirms that the points are connected in list order. For a line loaded from GeoJSON instead, the verified [Draw a GeoJSON line](https://docs.mapbox.com/android/maps/examples/android-view/draw-a-geojson-line.md) example uses a `GeoJsonSource` and `LineLayer`, with styling such as `lineWidth` and `lineColor`.\n\nThe old example returned 404, so it is **not** a source for these conclusions.",
+  "limitation": "One bounded live navigation probe; not exhaustive research or a Telegram user turn."
+}

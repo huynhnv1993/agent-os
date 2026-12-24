@@ -1,0 +1,40 @@
+{
+  "name": "cuc-suc-telegram-bot",
+  "version": "1.0.0",
+  "description": "Local Windows Telegram Agent Bot (Cục Súc) with sandboxed folder access, persistent rules/memory, group admin publishing gate, and official local AI CLI inference.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "observe": "node dist/scripts/observe-only.js",
+    "archive": "node dist/scripts/observe-only.js --archive",
+    "admin": "node dist/scripts/admin-console.js",
+    "host-bridge": "node dist/scripts/agy-host-bridge.js",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:cli": "tsx src/scripts/smoke-cli.ts",
+    "auth:observer": "tsx src/scripts/auth-observer.ts",
+    "eval:rag": "tsx src/scripts/eval-rag.ts",
+    "eval:cognitive": "tsx src/scripts/eval-cognitive.ts",
+    "backup:now": "tsx src/scripts/backup-now.ts"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "dotenv": "^17.2.3",
+    "grammy": "^1.38.4",
+    "telegram": "^2.26.22",
+    "unpdf": "^3.0.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.10"
+  }
+}

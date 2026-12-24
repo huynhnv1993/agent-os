@@ -1,0 +1,91 @@
+{
+  "checkedAt": "2026-12-14T06:49:27.117Z",
+  "model": "gpt-6-sol",
+  "passed": true,
+  "externalPosts": 0,
+  "results": [
+    {
+      "id": "recipient",
+      "passed": true,
+      "durationMs": 2844,
+      "actions": [
+        {
+          "type": "edit_photo",
+          "source": "outputs/verified-crop-fixture.jpg",
+          "prompt": "Add a natural-looking, neatly trimmed beard and moustache to the person in this face portrait. Preserve the original person's facial identity, expression, skin tone, lighting, framing, and background. Do not change anything else.",
+          "caption": "Niko phiên bản có râu 🧔"
+        }
+      ]
+    },
+    {
+      "id": "beneficiary",
+      "passed": true,
+      "durationMs": 3471,
+      "actions": [
+        {
+          "type": "edit_photo",
+          "source": "outputs/verified-crop-fixture.jpg",
+          "prompt": "Replace only the background behind the person with a clean, softly blurred light blue-gray studio backdrop. Preserve the person's face, hair, expression, skin tone, clothing, framing, and identity exactly as in the source photo. Keep natural edges and realistic lighting; do not redraw or alter the subject.",
+          "caption": "Đã đổi sang nền xanh xám nhẹ. Nếu bạn muốn màu hoặc khung cảnh khác, cứ nói nhé."
+        }
+      ]
+    },
+    {
+      "id": "another-person",
+      "passed": true,
+      "durationMs": 2115,
+      "actions": [
+        {
+          "type": "find_media",
+          "query": "",
+          "request": {
+            "subjects": [
+              {
+                "kind": "person",
+                "name": "@mira_fixture"
+              }
+            ],
+            "sender": null,
+            "outputKind": "face"
+          },
+          "limit": 3
+        }
+      ]
+    },
+    {
+      "id": "self-explicit",
+      "passed": true,
+      "durationMs": 3673,
+      "actions": [
+        {
+          "type": "find_media",
+          "query": "Ảnh khuôn mặt của người yêu cầu, khác với ảnh khuôn mặt Niko vừa gửi trong hội thoại",
+          "request": {
+            "subjects": [
+              {
+                "kind": "self"
+              }
+            ],
+            "sender": null,
+            "outputKind": "face"
+          },
+          "limit": 5
+        }
+      ]
+    },
+    {
+      "id": "explicit-new-image",
+      "passed": true,
+      "durationMs": 2307,
+      "actions": [
+        {
+          "type": "edit_photo",
+          "source": "uploads/new-selection.jpg",
+          "prompt": "Add a natural-looking stylish hat to the main person's head in this photo. Match the hat's angle, scale, lighting, shadows, and perspective to the original image. Preserve the person's face, hair where visible, identity, clothing, background, and all other details unchanged.",
+          "caption": "Đã thêm mũ vào ảnh."
+        }
+      ]
+    }
+  ],
+  "limitation": "Five synthetic planning probes; not a guarantee for every utterance or a live Telegram end-to-end test."
+}

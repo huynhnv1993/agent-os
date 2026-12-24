@@ -1,0 +1,57 @@
+{
+  "at": "2026-12-16T19:17:07.185Z",
+  "candidate": "sha256:1dd582d0e4fb2a5322b5d6e72f7a37cc90c4c96ebadfa2295b890e6eaca1ec1d",
+  "mode": "browser-only static overlay",
+  "liveAPI": true,
+  "matchedScope": true,
+  "independentDraft": true,
+  "matchedHandle": true,
+  "previewDimensions": [
+    160,
+    160
+  ],
+  "cleared": true,
+  "nonGetRequests": 0,
+  "errors": 0,
+  "overflow": 0,
+  "assets": 6,
+  "reads": {
+    "/api/overview": 1,
+    "/api/bulk-status": 1,
+    "/api/chat/groups": 1,
+    "/api/members": 1,
+    "/api/member-name": 8,
+    "/api/actions": 1,
+    "/api/avatar": 10
+  },
+  "responses": {
+    "/api/chat/groups": [
+      200,
+      281895
+    ],
+    "/api/overview": [
+      200,
+      280516
+    ],
+    "/api/bulk-status": [
+      200,
+      285445
+    ],
+    "/api/members": [
+      200,
+      333657
+    ],
+    "/api/actions": [
+      200,
+      334401
+    ],
+    "/api/member-name": [
+      200,
+      334916
+    ],
+    "/api/avatar": [
+      200,
+      335626
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-14T08:39:31.773Z",
+  "image": "sha256:f1dd66ed82b8a103e89cd797315c9e95a46eefce614adaae659f921473bdc34f",
+  "previousImage": "sha256:3732860ff3f3820890b9edb585c73634908909deb724a1ef0c8676241705ece1",
+  "startedAt": "2026-12-14T08:38:57.943417652Z",
+  "health": "healthy",
+  "restartCount": 0,
+  "heartbeatAgeSeconds": 0.306,
+  "freshHeartbeat": true,
+  "mtprotoOk": true,
+  "policyUnchanged": true,
+  "disabledGroupCount": 0,
+  "verifiedModules": 12,
+  "mismatches": [],
+  "criticalLogCount": 0,
+  "passed": true
+}

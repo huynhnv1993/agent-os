@@ -1,0 +1,63 @@
+{
+  "account": "100000001",
+  "chatId": -1003902002661,
+  "title": "Êu Êu 2028 - Rực lửa",
+  "members": [
+    {
+      "userId": 807645954,
+      "messageId": 2840,
+      "previouslyMissing": false
+    },
+    {
+      "userId": 961554987,
+      "messageId": 2654,
+      "previouslyMissing": true
+    },
+    {
+      "userId": 1617979010,
+      "messageId": 2856,
+      "previouslyMissing": false
+    },
+    {
+      "userId": 1755178030,
+      "messageId": 2861,
+      "previouslyMissing": true
+    },
+    {
+      "userId": 1853120860,
+      "messageId": 2863,
+      "previouslyMissing": true
+    },
+    {
+      "userId": 2063091830,
+      "messageId": 34,
+      "previouslyMissing": true
+    },
+    {
+      "userId": 5088628168,
+      "messageId": 2748,
+      "previouslyMissing": true
+    },
+    {
+      "userId": 5405762459,
+      "messageId": 2860,
+      "previouslyMissing": false
+    },
+    {
+      "userId": 5917744242,
+      "messageId": 2339,
+      "previouslyMissing": true
+    },
+    {
+      "userId": 100000001,
+      "messageId": 2862,
+      "previouslyMissing": false
+    },
+    {
+      "userId": 6322082097,
+      "messageId": 2852,
+      "previouslyMissing": true
+    }
+  ],
+  "baseline": "Spec030 pre-deployment Chrome inspection"
+}

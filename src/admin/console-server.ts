@@ -1,0 +1,454 @@
+import http from "node:http";
+import fs from "node:fs/promises";
+import { createReadStream } from "node:fs";
+import path from "node:path";
+import { randomBytes, timingSafeEqual } from "node:crypto";
+import { ConsoleData, ConsoleError } from "./console-data.js";
+import { TASK_PHASES } from "./task-monitor.js";
+import { WorkflowConsole } from "./workflows.js";
+import { WorkflowError } from "../workflows/definition.js";
+import type { MemberAvatarReader } from "./member-avatar.js";
+import type { MemberIdentityReader } from "./member-identity.js";
+import { AdminChat } from "./chat.js";
+import { ChatEvidence } from "./chat-evidence.js";
+import type { WorkflowModel } from "../workflows/model.js";
+import { EgressSanitizer } from "../security/egress-sanitizer.js";
+import type { ModelSettings } from "./model-settings.js";
+import { buildStageRoutingView, invokeStageProvider, saveStageRoutingConfig, stageRoutingConfigSchema } from "../ai/stage-router.js";
+
+export function createConsoleServer(data: ConsoleData, webRoot: string, chatModel?: WorkflowModel,
+  sanitizer = new EgressSanitizer(), modelSettings?: ModelSettings) {
+  const workflows = new WorkflowConsole(data, chatModel, sanitizer);
+  const chat = new AdminChat(new ChatEvidence(data), chatModel, sanitizer);
+  const bootstrap = randomBytes(32).toString("hex");
+  const session = randomBytes(32).toString("hex");
+  const expires = Date.now() + 8 * 3600000;
+  let sessionExpires = expires;
+  let consumed = false;
+  const equal = (a: string, b: string) => {
+    const left = Buffer.from(a); const right = Buffer.from(b);
+    return left.length === right.length && timingSafeEqual(left, right);
+  };
+  const server = http.createServer((request, response) => {
+    response.setHeader("Cache-Control", "no-store");
+    response.setHeader("X-Content-Type-Options", "nosniff");
+    response.setHeader("Referrer-Policy", "no-referrer");
+    response.setHeader("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
+    const json = (status: number, value: unknown) => { response.writeHead(status, { "Content-Type": "application/json; charset=utf-8" }); response.end(JSON.stringify(value)); };
+    void (async () => {
+      const address = server.address();
+      if (!address || typeof address === "string") throw new ConsoleError(503, "Dịch vụ chưa sẵn sàng.");
+      const host = `127.0.0.1:${address.port}`;
+      if (request.headers.host !== host) throw new ConsoleError(421, "Host không được phép.");
+      if (request.headers.origin && request.headers.origin !== `http://${host}`) throw new ConsoleError(403, "Origin không được phép.");
+      if (request.method !== "GET" && request.method !== "POST") throw new ConsoleError(405, "Phương thức không được hỗ trợ.");
+      if ((request.url?.length ?? 0) > 8192) throw new ConsoleError(414, "Yêu cầu quá dài.");
+      const url = new URL(request.url ?? "/", `http://${host}`);
+      if (request.method !== "GET" && !["/api/action", "/api/workflows", "/api/chat", "/api/config/model"].includes(url.pathname)) throw new ConsoleError(405, "Endpoint không hỗ trợ POST.");
+      if (url.pathname.startsWith("/bootstrap/")) {
+        if (consumed || Date.now() > expires || !equal(url.pathname.slice(11), bootstrap)) throw new ConsoleError(401, "Liên kết mở trang đã hết hiệu lực.");
+        consumed = true;
+        response.writeHead(303, { Location: "/", "Set-Cookie": `admin_session=${session}; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800` });
+        response.end(); return;
+      }
+      const staticFiles: Record<string, { name: string; type: string }> = {
+        "/": { name: "index.html", type: "text/html" }, "/app.js": { name: "app.js", type: "text/javascript" },
+        "/style.css": { name: "style.css", type: "text/css" },
+        "/inspectors.js": { name: "inspectors.js", type: "text/javascript" },
+        "/knowledge-network.js": { name: "knowledge-network.js", type: "text/javascript" },
+        "/knowledge-network-view.js": { name: "knowledge-network-view.js", type: "text/javascript" },
+        "/knowledge-space.js": { name: "knowledge-space.js", type: "text/javascript" },
+        "/knowledge-space-state.js": { name: "knowledge-space-state.js", type: "text/javascript" },
+        "/knowledge-overview.js": { name: "knowledge-overview.js", type: "text/javascript" },
+        "/rag-lab.js": { name: "rag-lab.js", type: "text/javascript" },
+        "/diagnostics.js": { name: "diagnostics.js", type: "text/javascript" },
+        "/workflows.js": { name: "workflows.js", type: "text/javascript" },
+        "/workflow-guide.js": { name: "workflow-guide.js", type: "text/javascript" },
+        "/workflow-evidence.js": { name: "workflow-evidence.js", type: "text/javascript" },
+        "/workflows.css": { name: "workflows.css", type: "text/css" },
+        "/model-settings.js": { name: "model-settings.js", type: "text/javascript" },
+        "/model-settings.css": { name: "model-settings.css", type: "text/css" },
+        "/task-center.js": { name: "task-center.js", type: "text/javascript" },
+        "/member-analysis.js": { name: "member-analysis.js", type: "text/javascript" },
+        "/chat.js": { name: "chat.js", type: "text/javascript" },
+        "/chat.css": { name: "chat.css", type: "text/css" },
+      };
+      if (url.pathname === "/favicon.ico") {
+        response.writeHead(200, { "Content-Type": "image/svg+xml" });
+        response.end('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#121816"/><path fill="none" stroke="#34d399" stroke-width="1.5" d="M12 3 4 7v10l8 4 8-4V7L12 3Zm0 18v-9m-8-5 8 5 8-5"/></svg>');
+        return;
+      }
+      const asset = staticFiles[url.pathname];
+      if (asset) {
+        const body = await fs.readFile(path.join(webRoot, asset.name));
+        const headers: Record<string, string> = { "Content-Type": `${asset.type}; charset=utf-8` };
+        // The owner explicitly requested direct access from any local browser.
+        // Only a top-level direct/same-origin navigation can establish a session.
+        if (url.pathname === "/" && request.headers["sec-fetch-mode"] === "navigate"
+          && request.headers["sec-fetch-dest"] === "document"
+          && ["none", "same-origin"].includes(String(request.headers["sec-fetch-site"]))) {
+          sessionExpires = Date.now() + 8 * 3600000;
+          headers["Set-Cookie"] = `admin_session=${session}; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800`;
+        }
+        response.writeHead(200, headers); response.end(body); return;
+      }
+      const cookie = /(?:^|;\s*)admin_session=([a-f0-9]{64})(?:;|$)/.exec(request.headers.cookie ?? "")?.[1] ?? "";
+      if (Date.now() > sessionExpires || !equal(cookie, session)) throw new ConsoleError(401, "Mở trực tiếp địa chỉ admin trên máy này hoặc tải lại trang để tạo phiên.");
+      const key = url.searchParams.get("group") ?? "";
+      const query = (url.searchParams.get("q") ?? "").slice(0, 500);
+      const modelReady = Boolean(chatModel) && (modelSettings?.chatReady ?? true);
+      if (url.pathname === "/api/chat/groups") { json(200, { ...await data.chatGroups(), modelReady }); return; }
+      if (url.pathname === "/api/config/model") {
+        if (request.method !== "POST") throw new ConsoleError(405, "Chỉ hỗ trợ POST.");
+        if (!modelSettings) throw new ConsoleError(503, "Cần mở trang quản trị chạy cùng bot để đổi model.");
+        if (request.headers.origin !== `http://${host}`) throw new ConsoleError(403, "Origin không hợp lệ cho cấu hình.");
+        if (url.search || request.headers["content-type"]?.split(";")[0]?.trim().toLowerCase() !== "application/json") {
+          throw new ConsoleError(400, "Cần gửi cấu hình dưới dạng JSON trong thân yêu cầu.");
+        }
+        const chunks: Buffer[] = [];
+        let size = 0;
+        for await (const chunk of request) {
+          size += (chunk as Buffer).length;
+          if (size > 8192) throw new ConsoleError(413, "Cấu hình quá lớn.");
+          chunks.push(chunk as Buffer);
+        }
+        let input: unknown;
+        try { input = JSON.parse(Buffer.concat(chunks).toString("utf8")); }
+        catch { throw new ConsoleError(400, "JSON không hợp lệ."); }
+        const controller = new AbortController();
+        response.once("close", () => controller.abort());
+        const result = await modelSettings.mutate(input, controller.signal);
+        if (!response.destroyed) json(200, result);
+        return;
+      }
+      if (url.pathname === "/api/chat") {
+        if (request.method === "GET") { json(200, await chat.read(url.searchParams.get("id") ?? "", { preview: url.searchParams.get("preview") === "1" })); return; }
+        if (request.headers.origin !== `http://${host}`) throw new ConsoleError(403, "Origin không hợp lệ cho chat.");
+        const chunks: Buffer[] = []; let size = 0;
+        for await (const chunk of request) { size += (chunk as Buffer).length; if (size > 16384) throw new ConsoleError(413, "Payload quá lớn."); chunks.push(chunk as Buffer); }
+        let body: unknown;
+        try { body = JSON.parse(Buffer.concat(chunks).toString("utf8")); } catch { throw new ConsoleError(400, "JSON không hợp lệ."); }
+        if (body && typeof body === "object" && "cancel" in body && Object.keys(body).length === 1 && typeof body.cancel === "string") {
+          json(200, chat.cancel(body.cancel)); return;
+        }
+        const start = () => chat.start(body, Boolean(chatModel) && (modelSettings?.chatReady ?? true));
+        json(202, modelSettings ? modelSettings.runChat(start) : start()); return;
+      }
+      if (url.pathname === "/api/workflows") {
+        if (request.method === "GET") { json(200, await workflows.read(key, url.searchParams.get("kind") ?? "data")); return; }
+        if (request.headers.origin !== `http://${host}`) throw new ConsoleError(403, "Origin không hợp lệ cho thao tác ghi.");
+        const chunks: Buffer[] = []; let size = 0;
+        for await (const chunk of request) { size += (chunk as Buffer).length; if (size > 65536) throw new ConsoleError(413, "Payload quá lớn."); chunks.push(chunk as Buffer); }
+        let body: unknown;
+        try { body = JSON.parse(Buffer.concat(chunks).toString("utf8")); } catch { throw new ConsoleError(400, "JSON không hợp lệ."); }
+        if (body && typeof body === "object" && "op" in body && body.op === "inspect") {
+          const controller = new AbortController();
+          response.once("close", () => controller.abort());
+          const result = await workflows.inspect(body, controller.signal);
+          if (!response.destroyed) json(200, result);
+          return;
+        }
+        if (body && typeof body === "object" && "op" in body && body.op === "route") {
+          if (!modelReady) throw new WorkflowError(503, "Cần cấu hình AI cho trang quản trị để kiểm tra cách chọn quy trình.");
+          const controller = new AbortController();
+          response.once("close", () => controller.abort());
+          const check = () => workflows.route(body, controller.signal);
+          const result = await (modelSettings ? modelSettings.runChat(check) : check());
+          if (!response.destroyed) json(200, result);
+          return;
+        }
+        json(200, await workflows.mutate(body)); return;
+      }
+      if (url.pathname === "/api/groups") { json(200, await data.groupDirectory()); return; }
+      if (url.pathname === "/api/overview") { json(200, await data.overview()); return; }
+      if (url.pathname === "/api/task-monitor" && request.method === "GET") {
+        const offset = Number(url.searchParams.get("offset") ?? 0), phase = url.searchParams.get("phase") ?? "";
+        const action = url.searchParams.get("action") ?? "";
+        if (!Number.isSafeInteger(offset) || offset < 0 || (phase && ![...TASK_PHASES, "open", "pending", "attention"].includes(phase as never))) {
+          throw new ConsoleError(400, "Bộ lọc tác vụ không hợp lệ.");
+        }
+        if (action && !["pull_all", "index_rag", "analyze_members", "extract_domains", "analyze_archive_member"].includes(action)) {
+          throw new ConsoleError(400, "Loại tác vụ không hợp lệ.");
+        }
+        json(200, await data.taskMonitor({ group: key, action, phase, q: query, offset })); return;
+      }
+      if (url.pathname === "/api/actions" && request.method === "GET") { json(200, await data.actionStatus(key)); return; }
+      if (url.pathname === "/api/bulk-status" && request.method === "GET") {
+        const controller = new AbortController();
+        response.once("close", () => controller.abort());
+        const status = await data.bulkStatus(controller.signal, url.searchParams.get("compact") === "1" ? "compact" : "full");
+        if (!response.destroyed) json(200, status);
+        return;
+      }
+      if (url.pathname === "/api/action" && request.method === "POST") {
+        if (request.headers.origin !== `http://${host}`) throw new ConsoleError(403, "Origin không hợp lệ cho thao tác ghi.");
+        const chunks: Buffer[] = []; let size = 0;
+        for await (const chunk of request) {
+          size += (chunk as Buffer).length;
+          if (size > 16384) throw new ConsoleError(413, "Payload quá lớn.");
+          chunks.push(chunk as Buffer);
+        }
+        let body: { group?: string; action?: string; all?: boolean; targets?: unknown; user?: number; mediaId?: string };
+        try { body = JSON.parse(Buffer.concat(chunks).toString("utf8")) as typeof body; }
+        catch { throw new ConsoleError(400, "JSON không hợp lệ."); }
+        if (body.action === "set_member_avatar") {
+          json(200, await data.setMemberAvatar(String(body.group ?? ""), Number(body.user), String(body.mediaId ?? ""))); return;
+        }
+        if (body.action === "analyze_missing_member_profiles") {
+          json(202, await data.triggerMissingMemberProfiles(String(body.group ?? ""), Number(body.user))); return;
+        }
+        if (body.all === true) { json(202, await data.triggerBulk(String(body.action ?? "") as never, body.targets)); return; }
+        const job = await data.triggerAction(String(body.group ?? ""), String(body.action ?? "") as never, body.user);
+        json(202, { job }); return;
+      }
+      if (url.pathname === "/api/config") {
+        json(200, { ...data.configuration(), model: modelSettings?.view() ?? null }); return;
+      }
+      if (url.pathname === "/api/config/routing") {
+        if (request.method === "GET") {
+          json(200, buildStageRoutingView());
+          return;
+        }
+        if (request.method === "POST") {
+          if (request.headers.origin !== `http://${host}`) throw new ConsoleError(403, "Origin không hợp lệ cho thao tác ghi.");
+          const chunks: Buffer[] = []; let size = 0;
+          for await (const chunk of request) {
+            size += (chunk as Buffer).length;
+            if (size > 65536) throw new ConsoleError(413, "Payload quá lớn.");
+            chunks.push(chunk as Buffer);
+          }
+          const raw = JSON.parse(Buffer.concat(chunks).toString("utf8")) as {
+            action?: string;
+            config?: unknown;
+            provider?: { id: string; label: string; enabled: boolean; model: string; baseUrl?: string };
+          };
+          if (raw.action === "test" && raw.provider) {
+            const out = await invokeStageProvider(
+              raw.provider as never,
+              "Reply with the word OK only.",
+              { timeoutMs: 25_000 },
+            );
+            json(200, { ok: true, durationMs: out.durationMs, sample: out.text.slice(0, 80) });
+            return;
+          }
+          const parsed = stageRoutingConfigSchema.safeParse(raw.config ?? raw);
+          if (!parsed.success) {
+            throw new ConsoleError(400, "Cấu hình điều phối provider không hợp lệ.");
+          }
+          saveStageRoutingConfig(parsed.data);
+          json(200, buildStageRoutingView());
+          return;
+        }
+      }
+      if (url.pathname === "/api/group-config") {
+        const sandboxRoot = process.env.SANDBOX_ROOT || path.join(process.cwd(), "workspace");
+        const disabledFile = path.join(sandboxRoot, ".bot", "disabled-groups.json");
+        const readDisabledSet = async (): Promise<Set<number>> => {
+          try {
+            const raw = await fs.readFile(disabledFile, "utf8");
+            const arr = JSON.parse(raw);
+            return new Set(Array.isArray(arr) ? arr.map(Number).filter(Number.isFinite) : []);
+          } catch {
+            return new Set();
+          }
+        };
+        const parseChatIdFromKey = (k: string): number => {
+          const m = k.match(/(-?\d+)$/);
+          return m ? Number(m[1]) : Number(k);
+        };
+        if (request.method === "GET") {
+          const chatId = parseChatIdFromKey(key);
+          if (!Number.isFinite(chatId)) throw new ConsoleError(400, "Group key không hợp lệ.");
+          const slug = String(chatId).replace("-", "m");
+          const groupDir = path.join(sandboxRoot, ".bot", "groups", slug);
+          let profile: Record<string, unknown> = {};
+          try {
+            profile = JSON.parse(await fs.readFile(path.join(groupDir, "profile.json"), "utf8")) as Record<string, unknown>;
+          } catch { /* empty */ }
+          let rulesMd = "";
+          try {
+            rulesMd = await fs.readFile(path.join(groupDir, "RULES.md"), "utf8");
+          } catch { /* empty */ }
+          const disabledSet = await readDisabledSet();
+          json(200, {
+            chatId,
+            enabled: !disabledSet.has(chatId),
+            profile: {
+              title: profile.title ?? "",
+              alias: profile.alias ?? "",
+              chatMode: profile.chatMode ?? "followup",
+              preferredModel: profile.preferredModel ?? "agy",
+              voiceEchoMode: profile.voiceEchoMode ?? "off",
+              faceGuardMode: profile.faceGuardMode ?? "full",
+            },
+            rulesMd,
+          });
+          return;
+        }
+        if (request.method === "POST") {
+          if (request.headers.origin !== `http://${host}`) throw new ConsoleError(403, "Origin không hợp lệ cho thao tác ghi.");
+          const chunks: Buffer[] = []; let size = 0;
+          for await (const chunk of request) {
+            size += (chunk as Buffer).length;
+            if (size > 65536) throw new ConsoleError(413, "Payload quá lớn.");
+            chunks.push(chunk as Buffer);
+          }
+          const body = JSON.parse(Buffer.concat(chunks).toString("utf8")) as {
+            key?: string;
+            enabled?: boolean;
+            chatMode?: string;
+            preferredModel?: string;
+            rulesMd?: string;
+          };
+          const chatId = parseChatIdFromKey(String(body.key ?? ""));
+          if (!Number.isFinite(chatId)) throw new ConsoleError(400, "Group key không hợp lệ.");
+          const slug = String(chatId).replace("-", "m");
+          const groupDir = path.join(sandboxRoot, ".bot", "groups", slug);
+          await fs.mkdir(groupDir, { recursive: true });
+          if (typeof body.enabled === "boolean") {
+            const disabledSet = await readDisabledSet();
+            if (body.enabled) disabledSet.delete(chatId);
+            else disabledSet.add(chatId);
+            await fs.mkdir(path.dirname(disabledFile), { recursive: true });
+            await fs.writeFile(disabledFile, JSON.stringify([...disabledSet], null, 2), "utf8");
+          }
+          if (body.chatMode || body.preferredModel) {
+            const profPath = path.join(groupDir, "profile.json");
+            let prof: Record<string, unknown> = {};
+            try { prof = JSON.parse(await fs.readFile(profPath, "utf8")) as Record<string, unknown>; } catch { /* empty */ }
+            if (body.chatMode) prof.chatMode = body.chatMode;
+            if (body.preferredModel) prof.preferredModel = body.preferredModel;
+            await fs.writeFile(profPath, JSON.stringify(prof, null, 2), "utf8");
+          }
+          if (typeof body.rulesMd === "string") {
+            await fs.writeFile(path.join(groupDir, "RULES.md"), body.rulesMd, "utf8");
+          }
+          json(200, { ok: true });
+          return;
+        }
+      }
+      if (url.pathname === "/api/messages") {
+        const before = url.searchParams.has("before") ? Number(url.searchParams.get("before")) : Number.MAX_SAFE_INTEGER;
+        if (!Number.isSafeInteger(before) || before <= 0) throw new ConsoleError(400, "Cursor không hợp lệ.");
+        json(200, await data.messages(key, before, query)); return;
+      }
+      if (url.pathname === "/api/media") { json(200, await data.media(key, url.searchParams.get("after") ?? "")); return; }
+      if (url.pathname === "/api/rag") { json(200, await data.retrieval(key, query)); return; }
+      if (url.pathname === "/api/knowledge") { json(200, await data.knowledge(key)); return; }
+      if (url.pathname === "/api/diagnostics") { json(200, await data.diagnostics(key)); return; }
+      if (url.pathname === "/api/extracted") { json(200, await data.extracted(key, query)); return; }
+      if (url.pathname === "/api/member-tree") {
+        const controller = new AbortController();
+        response.once("close", () => controller.abort());
+        const tree = await data.memberTree(key, Number(url.searchParams.get("user")), controller.signal);
+        if (!response.destroyed) json(200, tree);
+        return;
+      }
+      if (url.pathname === "/api/member-name" || url.pathname === "/api/avatar") {
+        const controller = new AbortController();
+        response.once("close", () => controller.abort());
+        const user = Number(url.searchParams.get("user"));
+        const message = url.searchParams.has("message") ? Number(url.searchParams.get("message")) : undefined;
+        if (url.pathname === "/api/member-name") {
+          const name = await data.memberName(key, user, message, controller.signal);
+          if (!response.destroyed) json(200, name);
+          return;
+        }
+        const avatar = await data.avatar(key, user, message, controller.signal);
+        if (response.destroyed) return;
+        response.writeHead(200, { "Content-Type": avatar.mime, "Content-Length": avatar.body.length });
+        response.end(avatar.body); return;
+      }
+      if (url.pathname === "/api/members") {
+        const after = Number(url.searchParams.get("after") ?? 0);
+        if (!Number.isSafeInteger(after) || after < 0) throw new ConsoleError(400, "Cursor thành viên không hợp lệ.");
+        const controller = new AbortController();
+        response.once("close", () => controller.abort());
+        const members = await data.members(key, after, { preview: url.searchParams.get("preview") === "1", signal: controller.signal });
+        if (!response.destroyed) json(200, members);
+        return;
+      }
+      if (url.pathname === "/api/preview") {
+        const media = await data.preview(key, url.searchParams.get("id") ?? "");
+        response.writeHead(200, { "Content-Type": media.mime, "Content-Length": media.bytes,
+          "Content-Disposition": "inline; filename=archive-preview" });
+        const stream = createReadStream(media.path);
+        stream.on("error", () => response.destroy());
+        response.on("close", () => stream.destroy()); stream.pipe(response); return;
+      }
+      throw new ConsoleError(404, "Không tìm thấy chức năng.");
+    })().catch(error => {
+      if (response.destroyed) return;
+      if (response.headersSent) { response.destroy(); return; }
+      json(error instanceof ConsoleError || error instanceof WorkflowError ? error.status : 500,
+        { error: error instanceof ConsoleError || error instanceof WorkflowError ? error.message : "Không đọc được dữ liệu. Hãy thử lại sau." });
+    });
+  });
+  server.requestTimeout = 15000; server.headersTimeout = 10000; server.maxHeadersCount = 30;
+  server.on("close", () => chat.close());
+  return { server, bootstrap };
+}
+
+export interface RunningAdminConsole {
+  url: string;
+  port: number;
+  close: () => void;
+}
+
+export const DEFAULT_ADMIN_PORT = 59009;
+
+/**
+ * Starts the owner Admin Console on its fixed port (loopback by default) and
+ * persists the private bootstrap session state into `.bot/maintenance/`.
+ */
+export async function startAdminConsole(
+  sandbox: { makeDir: (rel: string) => Promise<unknown>; resolveSafePath: (rel: string) => Promise<string> },
+  rawConfig: Record<string, string | undefined>,
+  options: { webRoot?: string; port?: number; avatars?: MemberAvatarReader; identities?: MemberIdentityReader; chatModel?: WorkflowModel; sanitizer?: EgressSanitizer; modelSettings?: ModelSettings } = {},
+): Promise<RunningAdminConsole> {
+  const webRoot = options.webRoot ?? path.resolve("src/admin/web");
+  const port = options.port ?? Number(process.env.ADMIN_PORT || rawConfig.ADMIN_PORT || DEFAULT_ADMIN_PORT);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    throw new Error("ADMIN_PORT must be a fixed port from 1 to 65535; random port 0 is not allowed.");
+  }
+  const bindHost = process.env.ADMIN_BIND_HOST || rawConfig.ADMIN_BIND_HOST || "127.0.0.1";
+  if (bindHost !== "127.0.0.1" && bindHost !== "0.0.0.0") {
+    throw new Error("ADMIN_BIND_HOST must be 127.0.0.1 or 0.0.0.0 (Docker with loopback-only port publishing).");
+  }
+  await fs.access(path.join(webRoot, "index.html"));
+  const cleanConfig = Object.fromEntries(
+    Object.entries(rawConfig).filter((entry): entry is [string, string] => typeof entry[1] === "string"),
+  );
+  const { server, bootstrap } = createConsoleServer(new ConsoleData(sandbox as never, cleanConfig, options.avatars, options.identities), webRoot, options.chatModel, options.sanitizer, options.modelSettings);
+  await new Promise<void>((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(port, bindHost, resolve);
+  });
+  const address = server.address();
+  if (!address || typeof address === "string") {
+    server.close();
+    throw new Error("Console address unavailable");
+  }
+  await sandbox.makeDir(".bot/maintenance");
+  const state = {
+    pid: process.pid,
+    port: address.port,
+    url: `http://127.0.0.1:${address.port}/`,
+    bootstrap,
+    startedAt: new Date().toISOString(),
+    mode: "owner-console",
+  };
+  await fs.writeFile(
+    await sandbox.resolveSafePath(".bot/maintenance/admin-console-session.json"),
+    JSON.stringify(state),
+    { mode: 0o600 },
+  );
+  return {
+    url: state.url,
+    port: address.port,
+    close: () => {
+      server.close();
+      server.closeAllConnections();
+    },
+  };
+}

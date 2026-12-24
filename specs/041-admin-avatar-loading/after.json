@@ -1,0 +1,108 @@
+{
+  "at": "2026-12-17T01:41:35.848Z",
+  "image": "sha256:8eef56f3b605f0b0c691276eebe24f1a385cc5de0fa31134023d1d616ab2e384",
+  "mode": "after",
+  "errors": 0,
+  "writes": 0,
+  "stats": {
+    "directory/api/groups 200": {
+      "count": 1,
+      "min": 3502,
+      "max": 3502
+    },
+    "messages/api/messages 200": {
+      "count": 1,
+      "min": 1380,
+      "max": 1380
+    },
+    "messages/api/actions 200": {
+      "count": 1,
+      "min": 375,
+      "max": 375
+    },
+    "messages/api/member-name 200": {
+      "count": 6,
+      "min": 2477,
+      "max": 24058
+    },
+    "messages/api/avatar 503": {
+      "count": 2,
+      "min": 7500,
+      "max": 22869,
+      "telegram": 2
+    },
+    "messages/api/avatar 404": {
+      "count": 1,
+      "min": 25967,
+      "max": 25967,
+      "telegram": 1
+    },
+    "messages/api/avatar 200": {
+      "count": 3,
+      "min": 39276,
+      "max": 42284
+    },
+    "members/api/members 200": {
+      "count": 1,
+      "min": 5275,
+      "max": 5275
+    },
+    "members/api/member-name 200": {
+      "count": 8,
+      "min": 4424,
+      "max": 40381
+    },
+    "members/api/actions 200": {
+      "count": 1,
+      "min": 11586,
+      "max": 11586
+    },
+    "members/api/avatar 404": {
+      "count": 3,
+      "min": 19617,
+      "max": 28267,
+      "telegram": 3
+    },
+    "members/api/avatar 200": {
+      "count": 1,
+      "min": 29078,
+      "max": 29078
+    },
+    "members/api/avatar 503": {
+      "count": 1,
+      "min": 50829,
+      "max": 50829,
+      "telegram": 1
+    }
+  },
+  "directoryMs": 6446,
+  "messagesMs": 2005,
+  "messages": {
+    "total": 0,
+    "images": 25,
+    "unique": 6,
+    "loaded": 7,
+    "uniqueLoaded": 3,
+    "failed": 8,
+    "pending": 10,
+    "hasMessage": 25,
+    "decodedButInvisible": 0,
+    "names": 6,
+    "ready": false,
+    "ms": 67171
+  },
+  "firstMs": 5638,
+  "first": {
+    "total": 8,
+    "images": 8,
+    "unique": 8,
+    "loaded": 3,
+    "uniqueLoaded": 3,
+    "failed": 0,
+    "pending": 5,
+    "hasMessage": 8,
+    "decodedButInvisible": 0,
+    "names": 0
+  },
+  "problem": "TimeoutError"
+}

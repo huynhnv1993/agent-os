@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-16T18:10:20.630Z",
+  "image": "sha256:d3709e74966bf1bd00b82a150bb531ea6048f435c076ffe918bd0d5531875843",
+  "mode": "base",
+  "network": "none",
+  "readOnly": true,
+  "timing": {
+    "overviewMs": 236433,
+    "chatGroupsMs": 920
+  },
+  "groups": 34,
+  "issues": 0,
+  "chatGroups": 34
+}

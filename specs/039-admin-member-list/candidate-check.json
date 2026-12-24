@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-16T23:28:33.768Z",
+  "candidate": "sha256:a462d62b18c1859ac6a9bab7743a636b6679e674c56a235df86614d565fa8b6a",
+  "base": "sha256:d3709e74966bf1bd00b82a150bb531ea6048f435c076ffe918bd0d5531875843",
+  "files": 18,
+  "network": "none",
+  "fixture": "synthetic",
+  "directoryChecks": true,
+  "memberChecks": true,
+  "hashes": 79,
+  "adminScopes": 3,
+  "missingName": true,
+  "vietnameseNames": true,
+  "noModel": true,
+  "mockSends": 1,
+  "topic": 4,
+  "duplicateSuppressed": true,
+  "ambiguousWithheld": true,
+  "bareReplyIgnored": true
+}

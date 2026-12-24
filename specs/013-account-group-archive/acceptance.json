@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-15T08:17:47.099Z",
+  "membership": [
+    {
+      "candidate": 1,
+      "archivedRecords": 200,
+      "botApiAccessible": false,
+      "membership": "unconfirmed",
+      "errorCode": 400
+    },
+    {
+      "candidate": 2,
+      "archivedRecords": 200,
+      "botApiAccessible": false,
+      "membership": "unconfirmed",
+      "errorCode": 400
+    },
+    {
+      "candidate": 3,
+      "archivedRecords": 156,
+      "botApiAccessible": false,
+      "membership": "unconfirmed",
+      "errorCode": 400
+    }
+  ],
+  "stopped": true,
+  "started": true,
+  "lockReleased": true,
+  "exitCode": 0
+}

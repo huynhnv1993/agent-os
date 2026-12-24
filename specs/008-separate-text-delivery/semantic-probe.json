@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-14T08:09:30.538Z",
+  "model": "gpt-6-sol",
+  "externalPosts": 0,
+  "passed": true,
+  "results": [
+    {
+      "id": "individual-greetings",
+      "passed": true,
+      "reason": "verified_plan_and_authorization",
+      "actions": [
+        "discover_tools",
+        "get_group_members",
+        "send_messages"
+      ],
+      "durationMs": 10928
+    },
+    {
+      "id": "individual-notices",
+      "passed": true,
+      "reason": "verified_plan_and_authorization",
+      "actions": [
+        "discover_tools",
+        "get_group_members",
+        "send_messages"
+      ],
+      "durationMs": 10479
+    },
+    {
+      "id": "ordinary-greeting",
+      "passed": true,
+      "reason": "ordinary_reply",
+      "actions": [],
+      "durationMs": 2161
+    }
+  ],
+  "limitation": "Three synthetic planning probes using configured provider and real semantic authorization; no Telegram end-to-end or statistical reliability claim."
+}

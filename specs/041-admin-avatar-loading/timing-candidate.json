@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-17T01:37:19.055Z",
+  "image": "sha256:8eef56f3b605f0b0c691276eebe24f1a385cc5de0fa31134023d1d616ab2e384",
+  "mode": "candidate",
+  "network": "none",
+  "readOnly": true,
+  "timing": {
+    "directoryMs": 265,
+    "messagesMs": 442,
+    "mediaMs": 157,
+    "previewMs": 773,
+    "pageMs": 26293
+  },
+  "groups": 34,
+  "pageCount": 13,
+  "scanned": 2598,
+  "unreadable": 0,
+  "limited": false,
+  "previewCount": 8,
+  "previewScanned": 64,
+  "previewUnreadable": 0,
+  "countsConsistent": true
+}

@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-16T02:25:48.844Z",
+  "ok": true,
+  "image": "sha256:eb4940eada70bd5e101dd76cfa4d92e57cadc6397c45d50c713087bbd90c3ef1",
+  "releaseTag": "cuc-suc-agent-os:spec027-2026-12-16t02-18-16-696z",
+  "rollback": "cuc-suc-agent-os:rollback-spec027-2026-12-16t02-18-16-696z",
+  "health": "healthy",
+  "restarts": 0,
+  "configurationUnchanged": true,
+  "mountPathAliasNormalized": true,
+  "artifactHashesMatched": 39,
+  "workerCapability": "group-workflows-v1",
+  "modelAdapterReady": true,
+  "workerAgeMs": 1100,
+  "heartbeatAgeMs": 30169,
+  "mtprotoConnected": true,
+  "startupFailureCodes": [],
+  "productionWorkflowActivated": false,
+  "realModelOrTelegramProbe": false
+}

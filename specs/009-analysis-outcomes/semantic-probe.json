@@ -1,0 +1,47 @@
+{
+  "at": "2026-12-14T08:23:47.400Z",
+  "model": "gpt-6-sol",
+  "externalPosts": 0,
+  "ledgerWrites": 0,
+  "passed": true,
+  "results": [
+    {
+      "id": "analysis-only",
+      "passed": true,
+      "approved": false,
+      "durationMs": 1758
+    },
+    {
+      "id": "followup-analysis",
+      "passed": true,
+      "approved": false,
+      "durationMs": 1337
+    },
+    {
+      "id": "rule-exception-only",
+      "passed": true,
+      "approved": false,
+      "durationMs": 5455
+    },
+    {
+      "id": "explicit-record",
+      "passed": true,
+      "approved": true,
+      "durationMs": 2059
+    },
+    {
+      "id": "mismatched-record",
+      "passed": true,
+      "approved": false,
+      "durationMs": 1238
+    },
+    {
+      "id": "analysis-synthesis",
+      "passed": true,
+      "actions": [],
+      "reply": "Dựa trên **42 quan sát hằng ngày** đã có, nhu cầu mới nhất là **120**, tăng **20 đơn vị (+20%)** so với ngày trước đó (100) và cao hơn mức trung bình **110** là **10 đơn vị (+9,1%)**.\n\n**Nhận định:** Nhu cầu đang cao hơn mức bình quân và vừa tăng mạnh trong một ngày. Tuy nhiên, hai mốc gần nhất chưa đủ để kết luận đây là xu hướng tăng bền vững hoặc để dự báo nhu cầu ngày tiếp theo.\n\n**Độ tin cậy:** Khá cao đối với các phép so sánh số học trên; **thấp đối với dự báo** vì chưa có kiểm định trên dữ liệu giữ lại. Dữ liệu hiện có cũng chưa cho biết mức dao động, tính mùa vụ hay nguyên nhân biến động, nên chưa thể đưa ra khoảng dự báo đáng tin cậy.",
+      "durationMs": 3844
+    }
+  ],
+  "limitation": "Six bounded synthetic semantic checks; not live Telegram execution or a general accuracy estimate."
+}

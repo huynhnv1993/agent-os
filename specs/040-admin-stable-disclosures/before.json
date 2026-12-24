@@ -1,0 +1,715 @@
+{
+  "at": "2026-12-16T23:41:46.944Z",
+  "mode": "before",
+  "chrome": "159.0.8154.59",
+  "cases": 44,
+  "failed": 25,
+  "errors": 0,
+  "writes": 0,
+  "rows": [
+    {
+      "name": "actions",
+      "width": 1440,
+      "delta": [
+        -968,
+        55,
+        968,
+        -1
+      ],
+      "max": 968,
+      "samePoint": false,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "actions",
+      "width": 1152,
+      "delta": [
+        -680,
+        55,
+        680,
+        -1
+      ],
+      "max": 680,
+      "samePoint": false,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "actions",
+      "width": 1024,
+      "delta": [
+        -612,
+        55,
+        612,
+        -1
+      ],
+      "max": 612,
+      "samePoint": false,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "actions",
+      "width": 921,
+      "delta": [
+        -509,
+        55,
+        509,
+        -1
+      ],
+      "max": 509,
+      "samePoint": false,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "actions",
+      "width": 920,
+      "delta": [
+        -744,
+        55,
+        744,
+        -1
+      ],
+      "max": 744,
+      "samePoint": false,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "actions",
+      "width": 768,
+      "delta": [
+        -592,
+        55,
+        592,
+        -1
+      ],
+      "max": 592,
+      "samePoint": false,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "actions",
+      "width": 651,
+      "delta": [
+        -475,
+        55,
+        475,
+        -1
+      ],
+      "max": 475,
+      "samePoint": false,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "actions",
+      "width": 650,
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "actions",
+      "width": 600,
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "actions",
+      "width": 375,
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "actions",
+      "width": 320,
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "help",
+      "width": 1440,
+      "delta": [
+        0,
+        50,
+        0,
+        0
+      ],
+      "max": 50,
+      "samePoint": false,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "help",
+      "width": 1152,
+      "delta": [
+        0,
+        50,
+        0,
+        0
+      ],
+      "max": 50,
+      "samePoint": false,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "help",
+      "width": 1024,
+      "delta": [
+        0,
+        50,
+        0,
+        0
+      ],
+      "max": 50,
+      "samePoint": false,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "help",
+      "width": 921,
+      "delta": [
+        0,
+        50,
+        0,
+        0
+      ],
+      "max": 50,
+      "samePoint": false,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "help",
+      "width": 920,
+      "delta": [
+        0,
+        50,
+        0,
+        0
+      ],
+      "max": 50,
+      "samePoint": false,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "help",
+      "width": 768,
+      "delta": [
+        0,
+        50,
+        0,
+        0
+      ],
+      "max": 50,
+      "samePoint": false,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "help",
+      "width": 651,
+      "delta": [
+        -19,
+        50,
+        19,
+        -18
+      ],
+      "max": 50,
+      "samePoint": false,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "help",
+      "width": 650,
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "help",
+      "width": 600,
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "help",
+      "width": 375,
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "help",
+      "width": 320,
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "member",
+      "width": 1440,
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "member",
+      "width": 1152,
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "member",
+      "width": 1024,
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "member",
+      "width": 921,
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "member",
+      "width": 920,
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "member",
+      "width": 768,
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "member",
+      "width": 651,
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "member",
+      "width": 650,
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "member",
+      "width": 600,
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "member",
+      "width": 375,
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "member",
+      "width": 320,
+      "delta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "max": 0,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "bulk",
+      "width": 1440,
+      "delta": [
+        21,
+        -25,
+        -39,
+        0
+      ],
+      "max": 39,
+      "samePoint": false,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "bulk",
+      "width": 1152,
+      "delta": [
+        21,
+        8,
+        -39,
+        0
+      ],
+      "max": 39,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "bulk",
+      "width": 1024,
+      "delta": [
+        21,
+        8,
+        -39,
+        0
+      ],
+      "max": 39,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "bulk",
+      "width": 921,
+      "delta": [
+        21,
+        8,
+        -39,
+        0
+      ],
+      "max": 39,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "bulk",
+      "width": 920,
+      "delta": [
+        21,
+        8,
+        -39,
+        0
+      ],
+      "max": 39,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "bulk",
+      "width": 768,
+      "delta": [
+        21,
+        8,
+        -39,
+        0
+      ],
+      "max": 39,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "bulk",
+      "width": 651,
+      "delta": [
+        21,
+        8,
+        -39,
+        0
+      ],
+      "max": 39,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "bulk",
+      "width": 650,
+      "delta": [
+        21,
+        8,
+        -39,
+        0
+      ],
+      "max": 39,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "bulk",
+      "width": 600,
+      "delta": [
+        15,
+        4,
+        -27,
+        0
+      ],
+      "max": 27,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "bulk",
+      "width": 375,
+      "delta": [
+        15,
+        4,
+        -27,
+        0
+      ],
+      "max": 27,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    },
+    {
+      "name": "bulk",
+      "width": 320,
+      "delta": [
+        15,
+        4,
+        -27,
+        0
+      ],
+      "max": 27,
+      "samePoint": true,
+      "focus": true,
+      "hit": true,
+      "below": true,
+      "overflow": 0
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-12-14T05:27:26.904Z",
+  "provider": "openai-compatible",
+  "model": "gpt-6-sol",
+  "passed": true,
+  "durationMs": 3056,
+  "imageBytes": 3446,
+  "expected": {
+    "xPct": 56.40625,
+    "yPct": 26.5
+  },
+  "actual": {
+    "shape": "circle",
+    "xPct": 56.4,
+    "yPct": 26.5,
+    "wPct": 9.4,
+    "hPct": 15,
+    "toXPct": 56.4,
+    "toYPct": 26.5,
+    "label": "target",
+    "color": "red"
+  },
+  "externalPosts": 0,
+  "limitation": "One synthetic visual-grounding probe; not a live Telegram end-to-end evaluation."
+}

@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-16T19:23:41.478Z",
+  "image": "sha256:e543f955301304ea6aa95dd6390f2420eed22e7736f419f088fd9c3fbd8c4421",
+  "mode": "candidate",
+  "network": "none",
+  "readOnly": true,
+  "timing": {
+    "directoryMs": 1387,
+    "bulkProgressMs": 2013,
+    "overviewMs": 36674,
+    "chatGroupsMs": 2757
+  },
+  "groups": 34,
+  "issues": 0,
+  "chatGroups": 34,
+  "directoryGroups": 34,
+  "directoryIssues": 0,
+  "progressGroups": 34
+}

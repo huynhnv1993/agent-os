@@ -1,0 +1,16 @@
+node_modules
+dist
+workspace
+.git
+.env
+.env.*
+!.env.example
+!.env.docker.example
+.docker-auth
+*.log
+coverage
+tests
+src/scripts/eval-*.ts
+src/scripts/smoke-*.ts
+.serena
+.gemini

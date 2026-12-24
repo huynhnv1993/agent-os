@@ -1,0 +1,66 @@
+{
+  "capturedAt": "2026-12-15T04:40:51.268Z",
+  "baselineFiles": 355,
+  "changed": [
+    "docs/architecture/2026-12-15-system-review.md",
+    "specs/012-intelligence-and-learning/evaluation.md",
+    "specs/012-intelligence-and-learning/plan.md",
+    "specs/012-intelligence-and-learning/tasks.md",
+    "specs/012-intelligence-and-learning/verification.md",
+    "ARCHITECTURE.md",
+    "README.md"
+  ],
+  "added": [
+    "specs/012-intelligence-and-learning/corpus/audit.json",
+    "specs/012-intelligence-and-learning/corpus/development.inputs.json",
+    "specs/012-intelligence-and-learning/corpus/development.labels.json",
+    "specs/012-intelligence-and-learning/corpus/heldout.inputs.json",
+    "specs/012-intelligence-and-learning/corpus/heldout.labels.json",
+    "specs/012-intelligence-and-learning/corpus/manifest.json",
+    "specs/012-intelligence-and-learning/evaluation-cli-verification.json",
+    "specs/012-intelligence-and-learning/evaluation-tooling-tests.json",
+    "specs/012-intelligence-and-learning/evaluation-tooling.md",
+    "specs/012-intelligence-and-learning/evaluation-wave9-baseline.json",
+    "specs/012-intelligence-and-learning/freeze-corpus.mjs",
+    "specs/012-intelligence-and-learning/verify-evaluation-scope.mjs",
+    "specs/012-intelligence-and-learning/verify-evaluation-tooling.mjs",
+    "src/evaluation/intelligence-corpus.ts",
+    "src/evaluation/intelligence-dataset.ts",
+    "src/evaluation/intelligence-review.ts",
+    "src/scripts/eval-intelligence.ts",
+    "tests/intelligence-evaluation.test.ts"
+  ],
+  "missing": [],
+  "unexpected": [],
+  "baselineSourceAndTestsUnchanged": true,
+  "packageLockUnchanged": true,
+  "packageManifestUnchanged": true,
+  "sourceHashes": {
+    "src/evaluation/intelligence-corpus.ts": "8e55504bc923848a36b3b8c4db56ce05a01ddb0282b34f31f2361f3b57441a7e",
+    "src/evaluation/intelligence-dataset.ts": "a3057b99a6d42045f856bc70350a4887914ace9e22e59a15a5f9100a058ce783",
+    "src/evaluation/intelligence-review.ts": "f2825b1e62a38f65cf91bb0424d907d11dff1789f176b41606cc1dac3965acac",
+    "src/scripts/eval-intelligence.ts": "de0789379d478a34182b4a56e2faf2a383f81a849e1dca11293434cf7a83324e",
+    "tests/intelligence-evaluation.test.ts": "a961c4d3333193ca3de6e537d48f15649eee0a21b4d81d5476edc093be6675f2"
+  },
+  "documentation": {
+    "files": 8,
+    "links": 145,
+    "errors": []
+  },
+  "tests": {
+    "success": true,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0
+  },
+  "cli": {
+    "mode": "mock-cli-not-ai-evaluation",
+    "passed": 6,
+    "failed": 0,
+    "liveModelCalls": 0,
+    "telegramCalls": 0
+  },
+  "completedTasks": 18,
+  "openTasks": 15,
+  "limitation": "Snapshot covers git tracked/unignored files; ignored runtime/private data are not hashed or read. No intelligence-quality or production claim."
+}

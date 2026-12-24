@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-16T09:28:48.960Z",
+  "ok": true,
+  "modelReady": true,
+  "availableGroups": 34,
+  "results": [
+    {
+      "scope": "single",
+      "status": "completed",
+      "answerCharacters": 707,
+      "citations": 12,
+      "groupsRepresented": 1,
+      "groupsSearched": 1,
+      "omittedGroups": 0,
+      "durationMs": 9904
+    },
+    {
+      "scope": "single",
+      "status": "completed",
+      "answerCharacters": 493,
+      "citations": 12,
+      "groupsRepresented": 1,
+      "groupsSearched": 1,
+      "omittedGroups": 0,
+      "durationMs": 10354
+    },
+    {
+      "scope": "all",
+      "status": "completed",
+      "answerCharacters": 388,
+      "citations": 12,
+      "groupsRepresented": 12,
+      "groupsSearched": 34,
+      "omittedGroups": 0,
+      "durationMs": 83346
+    }
+  ]
+}

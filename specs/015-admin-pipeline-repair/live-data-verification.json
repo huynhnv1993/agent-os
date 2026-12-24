@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-15T12:58:28.200Z",
+  "mode": "read-only-live-data",
+  "ragProbes": 3,
+  "ragProbesWithHits": 3,
+  "knowledge": {
+    "assets": 33,
+    "links": 19
+  },
+  "memberRows": 4,
+  "membersWithProfiles": 3,
+  "mediaFirstPage": 26,
+  "firstPageStatuses": {
+    "pending": 24,
+    "unavailable": 2
+  },
+  "verifiedImagePreviews": 0
+}

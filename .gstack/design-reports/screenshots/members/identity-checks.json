@@ -1,0 +1,11 @@
+{
+  "checks": {
+    "pendingNoFalseMiss": true,
+    "matchWithoutSlowPeer": true,
+    "evidenceForNameAndPhoto": true,
+    "lateLinkFocus": true,
+    "retry": true
+  },
+  "errors": [],
+  "writes": []
+}

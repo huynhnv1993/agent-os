@@ -1,0 +1,107 @@
+{
+  "at": "2026-12-17T00:59:54.875Z",
+  "image": "sha256:a462d62b18c1859ac6a9bab7743a636b6679e674c56a235df86614d565fa8b6a",
+  "mode": "before",
+  "errors": 0,
+  "writes": 0,
+  "stats": {
+    "directory/api/groups 200": {
+      "count": 1,
+      "min": 1790,
+      "max": 1790
+    },
+    "messages/api/messages 200": {
+      "count": 1,
+      "min": 4646,
+      "max": 4646
+    },
+    "messages/api/actions 200": {
+      "count": 1,
+      "min": 223,
+      "max": 223
+    },
+    "directory/api/overview 200": {
+      "count": 1,
+      "min": 47258,
+      "max": 47258
+    },
+    "messages/api/member-name 200": {
+      "count": 4,
+      "min": 45344,
+      "max": 45390
+    },
+    "messages/api/avatar 503": {
+      "count": 10,
+      "min": 45281,
+      "max": 133729,
+      "telegram": 10
+    },
+    "members/api/members 200": {
+      "count": 2,
+      "min": 23255,
+      "max": 69688
+    },
+    "members/api/actions 200": {
+      "count": 1,
+      "min": 45590,
+      "max": 45590
+    },
+    "members/api/member-name 200": {
+      "count": 5,
+      "min": 47283,
+      "max": 89484
+    },
+    "members/api/avatar 503": {
+      "count": 4,
+      "min": 90834,
+      "max": 92751,
+      "telegram": 4
+    }
+  },
+  "directoryMs": 2845,
+  "messagesMs": 5066,
+  "messages": {
+    "total": 0,
+    "images": 25,
+    "unique": 6,
+    "loaded": 0,
+    "uniqueLoaded": 0,
+    "failed": 1,
+    "pending": 24,
+    "hasMessage": 25,
+    "decodedButInvisible": 0,
+    "names": 4,
+    "ready": false,
+    "ms": 70187
+  },
+  "firstMs": 23524,
+  "first": {
+    "total": 8,
+    "images": 8,
+    "unique": 8,
+    "loaded": 0,
+    "uniqueLoaded": 0,
+    "failed": 0,
+    "pending": 8,
+    "hasMessage": 8,
+    "decodedButInvisible": 0,
+    "names": 0
+  },
+  "fullMs": 93341,
+  "firstPhotoMs": null,
+  "members": {
+    "total": 13,
+    "images": 13,
+    "unique": 13,
+    "loaded": 0,
+    "uniqueLoaded": 0,
+    "failed": 6,
+    "pending": 7,
+    "hasMessage": 13,
+    "decodedButInvisible": 0,
+    "names": 5,
+    "ready": false,
+    "ms": 158447
+  },
+  "targetPhotos": 0
+}

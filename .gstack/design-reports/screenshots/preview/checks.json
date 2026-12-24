@@ -1,0 +1,594 @@
+{
+  "results": [
+    {
+      "view": "overview",
+      "width": 375,
+      "overflow": 0,
+      "heading": "Tổng quan dữ liệu",
+      "top": 206,
+      "small": 0,
+      "controls": 18,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "overview",
+      "width": 768,
+      "overflow": 0,
+      "heading": "Tổng quan dữ liệu",
+      "top": 213,
+      "small": 0,
+      "controls": 18,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "overview",
+      "width": 1024,
+      "overflow": 0,
+      "heading": "Tổng quan dữ liệu",
+      "top": 168,
+      "small": 0,
+      "controls": 30,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "overview",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "Tổng quan dữ liệu",
+      "top": 177,
+      "small": 0,
+      "controls": 30,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "groups",
+      "width": 375,
+      "overflow": 0,
+      "heading": "Dữ liệu từng nhóm",
+      "top": 368,
+      "small": 0,
+      "controls": 25,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "groups",
+      "width": 768,
+      "overflow": 0,
+      "heading": "Dữ liệu từng nhóm",
+      "top": 395,
+      "small": 0,
+      "controls": 25,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "groups",
+      "width": 1024,
+      "overflow": 0,
+      "heading": "Dữ liệu từng nhóm",
+      "top": 350,
+      "small": 0,
+      "controls": 37,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "groups",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "Dữ liệu từng nhóm",
+      "top": 359,
+      "small": 0,
+      "controls": 37,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "messages",
+      "width": 375,
+      "overflow": 0,
+      "heading": "Tin nhắn đã lưu",
+      "top": 375,
+      "small": 0,
+      "controls": 28,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "messages",
+      "width": 768,
+      "overflow": 0,
+      "heading": "Tin nhắn đã lưu",
+      "top": 361,
+      "small": 0,
+      "controls": 35,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "messages",
+      "width": 1024,
+      "overflow": 0,
+      "heading": "Tin nhắn đã lưu",
+      "top": 316,
+      "small": 0,
+      "controls": 47,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "messages",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "Tin nhắn đã lưu",
+      "top": 326,
+      "small": 0,
+      "controls": 47,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "media",
+      "width": 375,
+      "overflow": 0,
+      "heading": "Thư viện media",
+      "top": 354,
+      "small": 0,
+      "controls": 10,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "media",
+      "width": 768,
+      "overflow": 0,
+      "heading": "Thư viện media",
+      "top": 361,
+      "small": 0,
+      "controls": 17,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "media",
+      "width": 1024,
+      "overflow": 0,
+      "heading": "Thư viện media",
+      "top": 316,
+      "small": 0,
+      "controls": 29,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "media",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "Thư viện media",
+      "top": 326,
+      "small": 0,
+      "controls": 29,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "members",
+      "width": 375,
+      "overflow": 0,
+      "heading": "Hồ sơ thành viên",
+      "top": 375,
+      "small": 0,
+      "controls": 21,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "members",
+      "width": 768,
+      "overflow": 0,
+      "heading": "Hồ sơ thành viên",
+      "top": 361,
+      "small": 0,
+      "controls": 28,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "members",
+      "width": 1024,
+      "overflow": 0,
+      "heading": "Hồ sơ thành viên",
+      "top": 316,
+      "small": 0,
+      "controls": 40,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "members",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "Hồ sơ thành viên",
+      "top": 326,
+      "small": 0,
+      "controls": 40,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "chat",
+      "width": 375,
+      "overflow": 0,
+      "heading": "Chat kho dữ liệu",
+      "top": 816,
+      "small": 0,
+      "controls": 10,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "chat",
+      "width": 768,
+      "overflow": 0,
+      "heading": "Chat kho dữ liệu",
+      "top": 687,
+      "small": 0,
+      "controls": 10,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "chat",
+      "width": 1024,
+      "overflow": 0,
+      "heading": "Chat kho dữ liệu",
+      "top": 642,
+      "small": 0,
+      "controls": 22,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "chat",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "Chat kho dữ liệu",
+      "top": 652,
+      "small": 0,
+      "controls": 22,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "knowledge",
+      "width": 375,
+      "overflow": 0,
+      "heading": "Kho tri thức",
+      "top": 387,
+      "small": 1,
+      "controls": 25,
+      "firstSmall": [
+        "INPUT"
+      ],
+      "error": false
+    },
+    {
+      "view": "knowledge",
+      "width": 768,
+      "overflow": 0,
+      "heading": "Kho tri thức",
+      "top": 367,
+      "small": 1,
+      "controls": 32,
+      "firstSmall": [
+        "INPUT"
+      ],
+      "error": false
+    },
+    {
+      "view": "knowledge",
+      "width": 1024,
+      "overflow": 0,
+      "heading": "Kho tri thức",
+      "top": 322,
+      "small": 1,
+      "controls": 44,
+      "firstSmall": [
+        "INPUT"
+      ],
+      "error": false
+    },
+    {
+      "view": "knowledge",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "Kho tri thức",
+      "top": 332,
+      "small": 1,
+      "controls": 44,
+      "firstSmall": [
+        "INPUT"
+      ],
+      "error": false
+    },
+    {
+      "view": "rag",
+      "width": 375,
+      "overflow": 0,
+      "heading": "Kiểm tra RAG",
+      "top": 387,
+      "small": 0,
+      "controls": 12,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "rag",
+      "width": 768,
+      "overflow": 0,
+      "heading": "Kiểm tra RAG",
+      "top": 367,
+      "small": 0,
+      "controls": 19,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "rag",
+      "width": 1024,
+      "overflow": 0,
+      "heading": "Kiểm tra RAG",
+      "top": 322,
+      "small": 0,
+      "controls": 31,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "rag",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "Kiểm tra RAG",
+      "top": 332,
+      "small": 0,
+      "controls": 31,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "diagnostics",
+      "width": 375,
+      "overflow": 0,
+      "heading": "Chẩn đoán hệ thống",
+      "top": 354,
+      "small": 0,
+      "controls": 10,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "diagnostics",
+      "width": 768,
+      "overflow": 0,
+      "heading": "Chẩn đoán hệ thống",
+      "top": 361,
+      "small": 0,
+      "controls": 17,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "diagnostics",
+      "width": 1024,
+      "overflow": 0,
+      "heading": "Chẩn đoán hệ thống",
+      "top": 316,
+      "small": 0,
+      "controls": 29,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "diagnostics",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "Chẩn đoán hệ thống",
+      "top": 326,
+      "small": 0,
+      "controls": 29,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "jobs",
+      "width": 375,
+      "overflow": 0,
+      "heading": "Tiến độ thu thập",
+      "top": 354,
+      "small": 0,
+      "controls": 9,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "jobs",
+      "width": 768,
+      "overflow": 0,
+      "heading": "Tiến độ thu thập",
+      "top": 361,
+      "small": 0,
+      "controls": 16,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "jobs",
+      "width": 1024,
+      "overflow": 0,
+      "heading": "Tiến độ thu thập",
+      "top": 316,
+      "small": 0,
+      "controls": 28,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "jobs",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "Tiến độ thu thập",
+      "top": 326,
+      "small": 0,
+      "controls": 28,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "tasks",
+      "width": 375,
+      "overflow": 0,
+      "heading": "Trung tâm tác vụ",
+      "top": 206,
+      "small": 1,
+      "controls": 18,
+      "firstSmall": [
+        "INPUT"
+      ],
+      "error": false
+    },
+    {
+      "view": "tasks",
+      "width": 768,
+      "overflow": 0,
+      "heading": "Trung tâm tác vụ",
+      "top": 213,
+      "small": 1,
+      "controls": 18,
+      "firstSmall": [
+        "INPUT"
+      ],
+      "error": false
+    },
+    {
+      "view": "tasks",
+      "width": 1024,
+      "overflow": 0,
+      "heading": "Trung tâm tác vụ",
+      "top": 168,
+      "small": 1,
+      "controls": 30,
+      "firstSmall": [
+        "INPUT"
+      ],
+      "error": false
+    },
+    {
+      "view": "tasks",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "Trung tâm tác vụ",
+      "top": 177,
+      "small": 1,
+      "controls": 30,
+      "firstSmall": [
+        "INPUT"
+      ],
+      "error": false
+    },
+    {
+      "view": "workflows",
+      "width": 375,
+      "overflow": 0,
+      "heading": "Quy trình",
+      "top": 323,
+      "small": 0,
+      "controls": 23,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "workflows",
+      "width": 768,
+      "overflow": 0,
+      "heading": "Quy trình",
+      "top": 317,
+      "small": 0,
+      "controls": 23,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "workflows",
+      "width": 1024,
+      "overflow": 0,
+      "heading": "Quy trình",
+      "top": 272,
+      "small": 0,
+      "controls": 35,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "workflows",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "Quy trình",
+      "top": 282,
+      "small": 0,
+      "controls": 35,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "config",
+      "width": 375,
+      "overflow": 0,
+      "heading": "Cấu hình hệ thống",
+      "top": 227,
+      "small": 0,
+      "controls": 3,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "config",
+      "width": 768,
+      "overflow": 0,
+      "heading": "Cấu hình hệ thống",
+      "top": 213,
+      "small": 0,
+      "controls": 3,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "config",
+      "width": 1024,
+      "overflow": 0,
+      "heading": "Cấu hình hệ thống",
+      "top": 168,
+      "small": 0,
+      "controls": 15,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "config",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "Cấu hình hệ thống",
+      "top": 177,
+      "small": 0,
+      "controls": 15,
+      "firstSmall": [],
+      "error": false
+    }
+  ],
+  "errors": [],
+  "posts": []
+}

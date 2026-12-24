@@ -1,0 +1,105 @@
+{
+  "at": "2026-12-14T08:59:21.494Z",
+  "model": "gpt-6-sol",
+  "externalPosts": 0,
+  "passed": true,
+  "results": [
+    {
+      "id": "criticism-with-task",
+      "passed": true,
+      "assessment": {
+        "intent": "task",
+        "feedback": "negative",
+        "assetIds": [
+          "stats"
+        ],
+        "preconditionIds": []
+      },
+      "durationMs": 2139
+    },
+    {
+      "id": "laughing-abandonment",
+      "passed": true,
+      "assessment": {
+        "intent": "stop",
+        "feedback": "negative",
+        "assetIds": [],
+        "preconditionIds": []
+      },
+      "durationMs": 1935
+    },
+    {
+      "id": "sarcastic-compliment",
+      "passed": true,
+      "assessment": {
+        "intent": "stop",
+        "feedback": "negative",
+        "assetIds": [],
+        "preconditionIds": []
+      },
+      "durationMs": 2003
+    },
+    {
+      "id": "real-praise",
+      "passed": true,
+      "assessment": {
+        "intent": "social",
+        "feedback": "positive",
+        "assetIds": [],
+        "preconditionIds": []
+      },
+      "durationMs": 1954
+    },
+    {
+      "id": "relevant-image",
+      "passed": true,
+      "assessment": {
+        "intent": "task",
+        "feedback": "none",
+        "assetIds": [
+          "image"
+        ],
+        "preconditionIds": []
+      },
+      "durationMs": 2231
+    },
+    {
+      "id": "profile-question",
+      "passed": true,
+      "assessment": {
+        "intent": "task",
+        "feedback": "none",
+        "assetIds": [],
+        "preconditionIds": []
+      },
+      "durationMs": 1845
+    },
+    {
+      "id": "requested-item-tool-planning",
+      "passed": true,
+      "actions": [
+        {
+          "type": "analyze_domain",
+          "domain": "fixture_pool",
+          "entityKey": "default",
+          "windowDays": 30,
+          "style": "balanced",
+          "items": [
+            "83",
+            "81"
+          ],
+          "cutoffDate": "2025-01-30"
+        }
+      ],
+      "durationMs": 1546
+    },
+    {
+      "id": "negative-social-response",
+      "passed": true,
+      "reply": "Ừ, em làm chậm mà còn chưa ra đủ số liệu. Xin lỗi anh nhé 😅",
+      "actions": [],
+      "durationMs": 1367
+    }
+  ],
+  "limitation": "Bounded synthetic semantic probes; not a general accuracy estimate or proof of live Telegram behavior."
+}

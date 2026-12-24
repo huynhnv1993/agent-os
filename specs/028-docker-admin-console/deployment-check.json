@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-16T03:23:37.534Z",
+  "ok": true,
+  "containerId": "46b94a4ccc934254834930c01646968abd94d28c8749c57202160617137bd7fd",
+  "image": "sha256:b0f7f3564a28c80983b33c9fa1b44bcb2fb103700c6fa9eb15280fe6ef1fa422",
+  "releaseTag": "cuc-suc-agent-os:spec028-2026-12-16t03-09-20-511z",
+  "rollback": "cuc-suc-agent-os:rollback-spec028-2026-12-16t03-09-20-511z",
+  "startedAt": "2026-12-16T03:19:39.716771469Z",
+  "health": "healthy",
+  "automaticRestarts": 0,
+  "publishedPort": "127.0.0.1:59009:59009",
+  "configurationMatched": true,
+  "artifactHashesMatched": 39,
+  "htmlStatus": 200,
+  "staticAssets": 14,
+  "authenticatedRead": true,
+  "denied": {
+    "missingSession": 401,
+    "foreignHost": 421,
+    "foreignOrigin": 403
+  },
+  "heartbeatAgeMs": 25150,
+  "workerAgeMs": 1936,
+  "workerCapability": "group-workflows-v1",
+  "modelAdapterReady": true,
+  "mtprotoConnected": true,
+  "startupFailureCodes": [],
+  "restartVerified": true,
+  "actualWindowsRebootTest": false,
+  "productionWorkflowTriggered": false,
+  "realModelOrTelegramProbe": false
+}

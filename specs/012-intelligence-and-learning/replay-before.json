@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "measuredAt": "2026-12-15T01:46:43.877Z",
+  "node": "v24.22.3",
+  "corpusHash": "6b71dbe64ccbf3adc7684e2169b9ece29c79b87fc3b48e7afbd4fd6dd623c83a",
+  "manifestHash": "bcbad7a4db03118a64428ebe753571bba191601486348df4793cd4cb7947cb83",
+  "mode": "component replay; 5 development families; 20 timing samples per family, not 100 independent cases",
+  "cases": [
+    {
+      "id": "DEV-001",
+      "passed": false,
+      "retrieved": 0,
+      "relevant": 0,
+      "evidenceRecall": 0,
+      "evidencePrecision": null,
+      "componentLatencyMs": {
+        "samples": 20,
+        "p50": 0.46109999999998763,
+        "p95": 1.314799999999991
+      }
+    },
+    {
+      "id": "DEV-003",
+      "passed": false,
+      "evidenceChars": 218,
+      "promptChars": 1345,
+      "estimatedPromptTokens": 374,
+      "componentLatencyMs": {
+        "samples": 20,
+        "p50": 0.42849999999998545,
+        "p95": 2.1065000000000964
+      }
+    },
+    {
+      "id": "DEV-004",
+      "passed": false,
+      "evidenceChars": 113,
+      "componentLatencyMs": {
+        "samples": 20,
+        "p50": 0.891399999999976,
+        "p95": 2.2889999999999873
+      }
+    },
+    {
+      "id": "DEV-005",
+      "passed": false,
+      "evidenceChars": 450,
+      "budget": 450,
+      "componentLatencyMs": {
+        "samples": 20,
+        "p50": 0.007599999999911233,
+        "p95": 0.016200000000026193
+      }
+    },
+    {
+      "id": "DEV-006",
+      "passed": true,
+      "evidenceChars": 545,
+      "included": true,
+      "componentLatencyMs": {
+        "samples": 20,
+        "p50": 4.195300000000088,
+        "p95": 9.389999999999873
+      }
+    }
+  ],
+  "passed": 1,
+  "total": 5,
+  "excluded": {
+    "DEV-002": "Covered by scoped regression, not this timing runner",
+    "DEV-007..DEV-012": "Future work packages; not model-evaluated"
+  },
+  "providerCalls": 0,
+  "providerTokens": null,
+  "providerCost": null,
+  "limitations": "Component timings exclude queue, provider, network and Telegram; estimates are not tokenizer usage or production p95."
+}

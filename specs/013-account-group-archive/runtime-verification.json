@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-15T08:16:52.636Z",
+  "state": "running",
+  "health": "healthy",
+  "image": "sha256:46889e4d5493a4fc492b93dc81d9c779b3b8353e950e69bad63d6ad7c36f1a1d",
+  "restartCount": 0,
+  "observerConnected": true,
+  "archiveEnabled": true,
+  "accounts": 1,
+  "discoveredGroups": 32,
+  "groupDirectories": 5,
+  "currentMessages": 676,
+  "revisions": 676,
+  "mediaStatuses": {
+    "pending": 94,
+    "unavailable": 7,
+    "saved": 1
+  },
+  "mediaBytesSaved": 410294,
+  "liveFailures": 0,
+  "completedCycles": 4,
+  "latestCycleAt": "2026-12-15T08:15:53.660Z",
+  "groupErrors": {},
+  "disabledPolicyPreserved": true,
+  "disabledArchiveAbsent": true,
+  "disabledLegacyUnchanged": true,
+  "disabledFilesCompared": 27,
+  "mediaSample": {
+    "kind": "photo",
+    "bytes": 410294,
+    "hashMatches": true
+  }
+}

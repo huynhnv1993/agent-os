@@ -1,0 +1,4 @@
+FROM cuc-suc-agent-os:spec021
+COPY --chown=node:node dist/index.js /app/dist/index.js
+COPY --chown=node:node dist/admin/archive-rag.js dist/admin/archive-extraction.js dist/admin/action-executor.js dist/admin/console-data.js dist/admin/task-monitor.js /app/dist/admin/
+COPY --chown=node:node src/admin/web/app.js src/admin/web/rag-lab.js src/admin/web/diagnostics.js /app/src/admin/web/

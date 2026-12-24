@@ -1,0 +1,38 @@
+{
+  "checkedAt": "2026-12-14T05:33:25.561Z",
+  "passed": true,
+  "checks": [
+    {
+      "name": "ai/tool-router.js",
+      "deployedHash": "96f4f493a7a8671a989f3113c69c335a82be32f519502ceb9076d7d42403ddd9",
+      "matches": true
+    },
+    {
+      "name": "ai/openai-chat-provider.js",
+      "deployedHash": "a3581422e514c4dfd96b5d08c7f9c100619e4da0afe4cc0ce27e07b9274f4c49",
+      "matches": true
+    },
+    {
+      "name": "ai/image-input.js",
+      "deployedHash": "878ebc2bd83ff1128793b74f671fad50b3b503eca708b4ce69b356eff099102b",
+      "matches": true
+    },
+    {
+      "name": "telegram/ai-query-pipeline.js",
+      "deployedHash": "628fe70ef15b9389a24d8513d17d2bb74dc283ff73fc671a11a0d34762add187",
+      "matches": true
+    },
+    {
+      "name": "telegram/actions/media-retrieval-actions.js",
+      "deployedHash": "e6f1aef5e49e78cb1f820587bed3060daf0beb8b54ee11513d1cc9e0dc5b3cc6",
+      "matches": true
+    },
+    {
+      "name": "telegram/action-executor.js",
+      "deployedHash": "7dccc5608622ccd3fd9eb813fdbcf497c01e4fda7d4230b30dbb631e1ad82dd9",
+      "matches": true
+    }
+  ],
+  "coreToolsVerified": true,
+  "sharpRuntimeVerified": true
+}

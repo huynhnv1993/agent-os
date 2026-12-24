@@ -1,0 +1,109 @@
+{
+  "at": "2026-12-16T07:53:02.228Z",
+  "ok": true,
+  "group": "Êu Êu 2028 - Rực lửa",
+  "members": 11,
+  "resolved": 11,
+  "previouslyMissingResolved": 7,
+  "rows": [
+    {
+      "userId": 807645954,
+      "previouslyMissing": false,
+      "displayName": "E. Hưng EPAY",
+      "username": "hungnq1108",
+      "source": "telegram",
+      "durationMs": 4455
+    },
+    {
+      "userId": 961554987,
+      "previouslyMissing": true,
+      "displayName": "A Quang Epay",
+      "username": "quangnm177",
+      "source": "telegram",
+      "durationMs": 4514
+    },
+    {
+      "userId": 1617979010,
+      "previouslyMissing": false,
+      "displayName": "A Sáng Tech Lead",
+      "username": "SangLe82",
+      "source": "telegram",
+      "durationMs": 4415
+    },
+    {
+      "userId": 1755178030,
+      "previouslyMissing": true,
+      "displayName": "A Công ETC",
+      "username": null,
+      "source": "telegram",
+      "durationMs": 4539
+    },
+    {
+      "userId": 1853120860,
+      "previouslyMissing": true,
+      "displayName": "Portgas.D.Ace",
+      "username": "PortgasDAce2xx",
+      "source": "telegram",
+      "durationMs": 5146
+    },
+    {
+      "userId": 2063091830,
+      "previouslyMissing": true,
+      "displayName": "Football Live Goals",
+      "username": null,
+      "source": "telegram",
+      "durationMs": 5272
+    },
+    {
+      "userId": 5088628168,
+      "previouslyMissing": true,
+      "displayName": "Em Minh EPAY",
+      "username": "minhphamduc",
+      "source": "telegram",
+      "durationMs": 5092
+    },
+    {
+      "userId": 5405762459,
+      "previouslyMissing": false,
+      "displayName": "A Tuấn Epay",
+      "username": "tuannmtt",
+      "source": "telegram",
+      "durationMs": 5237
+    },
+    {
+      "userId": 5917744242,
+      "previouslyMissing": true,
+      "displayName": "E. Dũng EPAY",
+      "username": "pdnacool",
+      "source": "telegram",
+      "durationMs": 5028
+    },
+    {
+      "userId": 100000001,
+      "previouslyMissing": false,
+      "displayName": "Huynh Nguyen",
+      "username": "huynhnv135",
+      "source": "telegram",
+      "durationMs": 5957
+    },
+    {
+      "userId": 6322082097,
+      "previouslyMissing": true,
+      "displayName": "EPAY.Trung Pham",
+      "username": null,
+      "source": "telegram",
+      "durationMs": 5299
+    }
+  ],
+  "deletedAccount": {
+    "userId": 9203625099,
+    "previouslyMissing": false,
+    "displayName": "Tài khoản đã xóa",
+    "username": null,
+    "deleted": true,
+    "source": "telegram",
+    "durationMs": 1083
+  },
+  "sentMessages": false,
+  "invokedProfileAnalysis": false
+}

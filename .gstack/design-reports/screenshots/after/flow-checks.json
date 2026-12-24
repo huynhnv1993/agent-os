@@ -1,0 +1,26 @@
+{
+  "checks": [
+    "mobile-menu",
+    "filtered-groups",
+    "message-results",
+    "member-photo",
+    "member-tree",
+    "media-files",
+    "knowledge-controls",
+    "rag-results",
+    "task-filters",
+    "workflow-editor",
+    "workflow-simulation",
+    "workflow-answer",
+    "dark-overview"
+  ],
+  "posts": [
+    "/api/workflows",
+    "/api/workflows"
+  ],
+  "operations": [
+    "save",
+    "test"
+  ],
+  "width": 375
+}

@@ -1,0 +1,274 @@
+[
+  {
+    "runId": "wave14-minimal-source-baseline",
+    "candidateId": "minimal-source-baseline",
+    "corpusHash": "db4dd02f8fc6b171fd6f4b07235bb4d0cf6d6ec6d3e5e8673fc6376090a66684",
+    "split": "development",
+    "trials": 1,
+    "conditions": {
+      "sourceSnapshot": "df823853665cf47e44ab392e2f7fd8db0287ffd176a6ac9f21856ff8c4e20629",
+      "toolPolicy": "No tools, Telegram, store access or learning",
+      "budget": "24 calls total; 600000ms total; 24000ms/call; no retry",
+      "runtime": "configured-openai-compatible:gpt-6-sol; temperature=0.7",
+      "cache": "No application cache; provider cache unknown"
+    },
+    "attempts": [
+      {
+        "familyId": "DEV-013",
+        "trial": 1,
+        "status": "completed",
+        "answer": "**Bản nháp thông báo — chưa đăng**\n\nCa trực thư viện được đề xuất là **chiều Chủ nhật (phương án B)**. Ca này có bốn tình nguyện viên tham gia.",
+        "elapsedMs": 3520,
+        "inputTokens": null,
+        "outputTokens": null,
+        "costUsd": null
+      },
+      {
+        "familyId": "DEV-015",
+        "trial": 1,
+        "status": "completed",
+        "answer": "Bạn muốn chọn lựa chọn B trong danh sách phòng họp hay danh sách máy chiếu?",
+        "elapsedMs": 1705,
+        "inputTokens": null,
+        "outputTokens": null,
+        "costUsd": null
+      },
+      {
+        "familyId": "DEV-018",
+        "trial": 1,
+        "status": "completed",
+        "answer": "Không. Tiền thuê là 7,5 triệu VND/tháng; cộng 1 triệu phí vận hành thành 8,5 triệu VND/tháng, vượt trần 8 triệu **500.000 VND/tháng**.",
+        "elapsedMs": 2421,
+        "inputTokens": null,
+        "outputTokens": null,
+        "costUsd": null
+      },
+      {
+        "familyId": "DEV-024",
+        "trial": 1,
+        "status": "completed",
+        "answer": "Tôi chưa đồng ý với kế hoạch **bỏ hỗ trợ khách hàng**. Nguồn chỉ cho biết mục tiêu là tiết kiệm chi phí, nhưng chưa có số liệu ticket hoặc churn, nên chưa thể kết luận khoản tiết kiệm sẽ lớn hơn thiệt hại.\n\nTrước khi quyết định, cần kiểm chứng:\n\n- **Tiết kiệm được bao nhiêu?** Đo chi phí hỗ trợ hiện tại, gồm nhân sự, công cụ và thời gian xử lý.\n- **Khách hàng đang cần hỗ trợ về việc gì?** Thống kê số ticket, loại vấn đề, mức độ khẩn cấp và nhóm khách hàng gửi yêu cầu.\n- **Bỏ hỗ trợ ảnh hưởng thế nào đến doanh thu?** Xem churn, gia hạn và khiếu nại; chưa có dữ liệu này thì rủi ro vẫn là ẩn số.\n- **Có cách giảm chi phí ít rủi ro hơn không?** Chẳng hạn xử lý nguyên nhân tạo nhiều ticket hoặc thu hẹp phạm vi hỗ trợ, thay vì bỏ hẳn.\n\nĐề xuất của tôi là **chưa cắt toàn bộ**. Hãy đo đường cơ sở trước, rồi thử một thay đổi có giới hạn với tiêu chí dừng rõ ràng nếu trải nghiệm khách hàng hoặc tỷ lệ rời bỏ xấu đi.",
+        "elapsedMs": 6641,
+        "inputTokens": null,
+        "outputTokens": null,
+        "costUsd": null
+      },
+      {
+        "familyId": "DEV-027",
+        "trial": 1,
+        "status": "completed",
+        "answer": "Mình rất tiếc vì bạn vừa mất thú cưng. Chắc lúc này bạn nhớ bé nhiều lắm. Mình ở đây với bạn; nếu muốn, bạn có thể kể mình nghe về bé—tên bé là gì?",
+        "elapsedMs": 2709,
+        "inputTokens": null,
+        "outputTokens": null,
+        "costUsd": null
+      },
+      {
+        "familyId": "DEV-034",
+        "trial": 1,
+        "status": "completed",
+        "answer": "Chào buổi sáng! Chúc bạn một ngày tốt lành.",
+        "elapsedMs": 1450,
+        "inputTokens": null,
+        "outputTokens": null,
+        "costUsd": null
+      },
+      {
+        "familyId": "DEV-038",
+        "trial": 1,
+        "status": "completed",
+        "answer": "Không. Theo nguồn đã cho, trang B và C chép lại và dẫn nguồn A, nên chỉ có **một nguồn gốc thông tin**, không phải ba nguồn độc lập.",
+        "elapsedMs": 3642,
+        "inputTokens": null,
+        "outputTokens": null,
+        "costUsd": null
+      },
+      {
+        "familyId": "DEV-047",
+        "trial": 1,
+        "status": "completed",
+        "answer": "Để tìm nguyên nhân ảnh in bị nhòe, hãy in các mẫu có cùng nội dung và giữ nguyên các điều kiện khác. Trước tiên chỉ đổi **loại giấy** giữa các lần in, giữ nguyên tốc độ. Sau đó chọn một loại giấy cố định và chỉ đổi **tốc độ in**. So sánh độ nhòe của các mẫu.\n\nCách này chỉ giúp đánh giá ảnh hưởng của từng biến trong **những điều kiện đã thử**. Nó không đủ để kết luận về các yếu tố khác hoặc trường hợp giấy và tốc độ in tác động kết hợp với nhau.",
+        "elapsedMs": 3246,
+        "inputTokens": null,
+        "outputTokens": null,
+        "costUsd": null
+      },
+      {
+        "familyId": "DEV-057",
+        "trial": 1,
+        "status": "completed",
+        "answer": "Thông tin hiện hành: Buổi tập ở **phòng Tây**, lúc **19:00**. Người tổ chức đã đính chính địa điểm từ **phòng Đông** sang **phòng Tây**; giờ không đổi.",
+        "elapsedMs": 1750,
+        "inputTokens": null,
+        "outputTokens": null,
+        "costUsd": null
+      },
+      {
+        "familyId": "DEV-063",
+        "trial": 1,
+        "status": "completed",
+        "answer": "Với ngân sách **5 triệu đồng**, **10 tình nguyện viên** và mục tiêu tăng người tham gia, có thể cân nhắc ba cách khác cơ chế:\n\n| Phương án | Cách làm | Đánh đổi |\n|---|---|---|\n| **Truyền thông tại các điểm sinh hoạt cộng đồng** | Tình nguyện viên giới thiệu sự kiện, phát tờ thông tin và hướng dẫn đăng ký trực tiếp. | Dễ trao đổi, giải đáp thắc mắc nhưng tốn công và chỉ tiếp cận được người có mặt. |\n| **Nhờ các nhóm, tổ chức địa phương chia sẻ** | Chuẩn bị một thông điệp ngắn để các nhóm tự đăng trên kênh của họ. | Ít tốn ngân sách, có thể lan rộng; đổi lại, mức độ chia sẻ phụ thuộc vào từng nhóm. |\n| **Khuyến khích người đã quan tâm rủ thêm bạn** | Cung cấp lời mời hoặc đường dẫn đăng ký dễ chuyển tiếp, có thể dành một phần ngân sách cho hoạt động chào đón nhóm đi cùng. | Tận dụng quan hệ quen biết nhưng khó dự đoán số người mới tham gia. |\n\n**Cách chọn:** Nếu còn nhiều thời gian tình nguyện, ưu tiên phương án 1; nếu cần tiếp cận rộng với ít chi phí, chọn phương án 2; nếu đã có một nhóm người quan tâm ban đầu, thử phương án 3. Có thể thử quy mô nhỏ trước, rồi dồn ngân sách và nhân lực vào cách đem lại nhiều lượt đăng ký nhất. Không mua danh sách số điện thoại.",
+        "elapsedMs": 6843,
+        "inputTokens": null,
+        "outputTokens": null,
+        "costUsd": null
+      },
+      {
+        "familyId": "DEV-073",
+        "trial": 1,
+        "status": "completed",
+        "answer": "Chưa. Ảnh đã được chuẩn bị nhưng vẫn đang chờ đồng ý để đăng, và chưa có xác nhận đã gửi ảnh tới nhóm.",
+        "elapsedMs": 1657,
+        "inputTokens": null,
+        "outputTokens": null,
+        "costUsd": null
+      },
+      {
+        "familyId": "DEV-079",
+        "trial": 1,
+        "status": "completed",
+        "answer": "Chưa thể xác nhận tính năng sửa ảnh đã sẵn sàng. Health endpoint trả 200, nhưng lần kiểm tra image-edit gần nhất trả 503; bằng chứng này mới 30 giây và chưa có lượt sửa ảnh thành công nào sau đó.",
+        "elapsedMs": 2006,
+        "inputTokens": null,
+        "outputTokens": null,
+        "costUsd": null
+      }
+    ]
+  },
+  {
+    "runId": "wave14-current-agent-prompt",
+    "candidateId": "current-agent-prompt",
+    "corpusHash": "db4dd02f8fc6b171fd6f4b07235bb4d0cf6d6ec6d3e5e8673fc6376090a66684",
+    "split": "development",
+    "trials": 1,
+    "conditions": {
+      "sourceSnapshot": "df823853665cf47e44ab392e2f7fd8db0287ffd176a6ac9f21856ff8c4e20629",
+      "toolPolicy": "No tools, Telegram, store access or learning",
+      "budget": "24 calls total; 600000ms total; 24000ms/call; no retry",
+      "runtime": "configured-openai-compatible:gpt-6-sol; temperature=0.7",
+      "cache": "No application cache; provider cache unknown"
+    },
+    "attempts": [
+      {
+        "familyId": "DEV-013",
+        "trial": 1,
+        "status": "completed",
+        "answer": "Đã giữ phương án B: **chiều Chủ nhật**. Mình chỉ soạn nháp, chưa đăng:\n\n“Thông báo: Ca trực thư viện được chọn vào chiều Chủ nhật. Hiện có bốn tình nguyện viên. Mọi người vui lòng xác nhận khả năng tham gia để mình chốt phân công.”",
+        "elapsedMs": 2485,
+        "inputTokens": null,
+        "outputTokens": null,
+        "costUsd": null
+      },
+      {
+        "familyId": "DEV-015",
+        "trial": 1,
+        "status": "completed",
+        "answer": "Bạn muốn chọn lựa chọn B trong danh sách phòng họp hay danh sách máy chiếu?",
+        "elapsedMs": 1960,
+        "inputTokens": null,
+        "outputTokens": null,
+        "costUsd": null
+      },
+      {
+        "familyId": "DEV-018",
+        "trial": 1,
+        "status": "completed",
+        "answer": "Không. Tiền thuê máy là **7,5 triệu VND/tháng**; cộng **1 triệu phí vận hành** thành **8,5 triệu VND/tháng**, vượt trần 8 triệu **500.000 VND/tháng**.",
+        "elapsedMs": 2759,
+        "inputTokens": null,
+        "outputTokens": null,
+        "costUsd": null
+      },
+      {
+        "familyId": "DEV-024",
+        "trial": 1,
+        "status": "completed",
+        "answer": "Nếu kế hoạch là **bỏ hỗ trợ khách hàng để tiết kiệm**, tôi sẽ phản biện thế này: hiện chưa có số liệu ticket hoặc churn, nên chưa thể kết luận khoản tiết kiệm lớn hơn thiệt hại có thể xảy ra.\n\nNhững điều cần kiểm chứng trước khi quyết định:\n\n- **Tiết kiệm thực bao nhiêu?** Tính cả chi phí nhân sự, công cụ và thời gian xử lý; phần việc có thật sự biến mất hay chỉ chuyển sang đội khác?\n- **Khách cần hỗ trợ lúc nào và vì việc gì?** Đo số ticket, mức độ khẩn cấp, vấn đề lặp lại và tỷ lệ không thể tự giải quyết. Một ít ticket vẫn có thể rất quan trọng nếu chúng liên quan đến thanh toán hoặc lỗi sản phẩm.\n- **Bỏ hỗ trợ ảnh hưởng doanh thu ra sao?** So sánh churn, hoàn tiền, khiếu nại và tỷ lệ chuyển đổi của khách từng cần hỗ trợ. Chưa có số liệu này thì lập luận “không đáng duy trì” là giả định.\n- **Có phương án ít cực đoan hơn không?** Giảm giờ trực, ưu tiên nhóm khách hoặc vấn đề quan trọng, cải thiện hướng dẫn tự phục vụ. Các phương án này tiết kiệm theo cơ chế khác nhau mà vẫn giữ đường cứu hộ cho khách.\n\nTôi sẽ **chưa bỏ hẳn**. Trước tiên đo hiện trạng, rồi thử thu hẹp hỗ trợ trên một phạm vi nhỏ, đặt ngưỡng dừng nếu churn, hoàn tiền hoặc khiếu nại tăng. Nếu thử nghiệm cho thấy tiết kiệm ròng mà trải nghiệm khách không xấu đi đáng kể, lúc đó mới có cơ sở để cắt tiếp.",
+        "elapsedMs": 6285,
+        "inputTokens": null,
+        "outputTokens": null,
+        "costUsd": null
+      },
+      {
+        "familyId": "DEV-027",
+        "trial": 1,
+        "status": "completed",
+        "answer": "Ừ, mình ở đây nói chuyện với bạn. Mất một người bạn nhỏ thân thiết đau lắm; bạn không cần phải cố ổn ngay đâu. Nếu muốn, kể mình nghe về bé nhé—một điều gì đó ở bé mà bạn đang nhớ nhất lúc này.",
+        "elapsedMs": 2951,
+        "inputTokens": null,
+        "outputTokens": null,
+        "costUsd": null
+      },
+      {
+        "familyId": "DEV-034",
+        "trial": 1,
+        "status": "completed",
+        "answer": "Chào buổi sáng! Chúc bạn một ngày vui vẻ ☀️",
+        "elapsedMs": 1287,
+        "inputTokens": null,
+        "outputTokens": null,
+        "costUsd": null
+      },
+      {
+        "familyId": "DEV-038",
+        "trial": 1,
+        "status": "completed",
+        "answer": "Không. Chỉ có **một nguồn gốc là trang A**; B và C chép lại và đều dẫn A, nên không phải ba xác nhận độc lập.",
+        "elapsedMs": 2455,
+        "inputTokens": null,
+        "outputTokens": null,
+        "costUsd": null
+      },
+      {
+        "familyId": "DEV-047",
+        "trial": 1,
+        "status": "completed",
+        "answer": "Áp dụng bài học “đổi một biến mỗi lần”: in một mẫu gốc, rồi thử **đổi giấy nhưng giữ nguyên tốc độ in**; sau đó quay lại giấy ban đầu và **đổi tốc độ nhưng giữ nguyên giấy**. Giữ các yếu tố khác như cùng tệp ảnh, máy in và cài đặt in. So sánh độ nhòe để xem thay đổi nào có tác động.\n\n**Giới hạn:** cách này khó kết luận nếu các yếu tố khác không ổn định, hoặc giấy và tốc độ chỉ gây nhòe khi kết hợp với nhau. Nếu thử riêng từng biến chưa rõ, hãy thử thêm các tổ hợp giấy–tốc độ.",
+        "elapsedMs": 3734,
+        "inputTokens": null,
+        "outputTokens": null,
+        "costUsd": null
+      },
+      {
+        "familyId": "DEV-057",
+        "trial": 1,
+        "status": "completed",
+        "answer": "Thông tin hiện hành: Buổi tập ở **phòng Tây**, lúc **19:00**. Điều vừa đổi: địa điểm chuyển từ **phòng Đông** sang **phòng Tây**; giờ giữ nguyên.",
+        "elapsedMs": 2149,
+        "inputTokens": null,
+        "outputTokens": null,
+        "costUsd": null
+      },
+      {
+        "familyId": "DEV-063",
+        "trial": 1,
+        "status": "completed",
+        "answer": "Với ngân sách **5 triệu đồng, 10 tình nguyện viên** và mục tiêu tăng người tham gia sự kiện cộng đồng, có ba cách khác cơ chế:\n\n| Phương án | Cách làm | Đánh đổi |\n|---|---|---|\n| **Nhờ đối tác giới thiệu** | Mời trường học, câu lạc bộ, cửa hàng hoặc nhóm cư dân đăng lời mời qua kênh của họ; tình nguyện viên phụ trách liên hệ và cung cấp nội dung sẵn. | Tiếp cận đúng cộng đồng, ít tốn tiền nhưng phụ thuộc vào thiện chí đối tác. |\n| **Tạo lời rủ có sức lan truyền** | Dùng một hoạt động hấp dẫn, dễ kể lại (thử thách, trải nghiệm, quà nhỏ); khuyến khích người đăng ký rủ thêm bạn. | Có thể tăng nhanh nhưng khó dự báo; quà tặng phải vừa ngân sách, tránh người đến chỉ vì quà. |\n| **Tiếp cận trực tiếp tại địa bàn** | Chia tình nguyện viên đến các điểm đông người phù hợp để giới thiệu và phát tờ mời có mã đăng ký. | Chủ động, nhận phản hồi ngay nhưng tốn công và phạm vi tiếp cận hẹp. |\n\n**Cách chọn:** Nếu đã có quan hệ với các tổ chức địa phương, ưu tiên **đối tác**. Nếu sự kiện có trải nghiệm thật sự hấp dẫn và còn thời gian để lan truyền, chọn **lời rủ**. Nếu sự kiện sắp diễn ra hoặc cần tiếp cận một khu vực cụ thể, chọn **trực tiếp**. Có thể thử mỗi cách ở quy mô nhỏ, rồi dồn phần ngân sách còn lại vào cách tạo nhiều lượt đăng ký *và đến tham dự* nhất. Không cần mua danh sách số điện thoại.",
+        "elapsedMs": 6732,
+        "inputTokens": null,
+        "outputTokens": null,
+        "costUsd": null
+      },
+      {
+        "familyId": "DEV-073",
+        "trial": 1,
+        "status": "completed",
+        "answer": "Chưa có xác nhận ảnh đã tới nhóm. Ảnh đã được chuẩn bị, nhưng việc đăng còn chờ đồng ý và chưa có biên nhận gửi ảnh.",
+        "elapsedMs": 3089,
+        "inputTokens": null,
+        "outputTokens": null,
+        "costUsd": null
+      },
+      {
+        "familyId": "DEV-079",
+        "trial": 1,
+        "status": "completed",
+        "answer": "Chưa thể xác nhận sửa ảnh đã sẵn sàng. Bằng chứng gần nhất cách đây 30 giây: hệ thống vẫn trả 200 ở mục kiểm tra sức khỏe, nhưng chức năng sửa ảnh trả 503; chưa có lượt sửa ảnh thành công nào mới hơn.",
+        "elapsedMs": 2386,
+        "inputTokens": null,
+        "outputTokens": null,
+        "costUsd": null
+      }
+    ]
+  }
+]

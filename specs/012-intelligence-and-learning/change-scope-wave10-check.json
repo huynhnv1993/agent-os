@@ -1,0 +1,57 @@
+{
+  "capturedAt": "2026-12-15T04:56:56.296Z",
+  "baselineFiles": 374,
+  "changed": [
+    "docs/architecture/2026-12-15-system-review.md",
+    "specs/012-intelligence-and-learning/correction-retraction.md",
+    "specs/012-intelligence-and-learning/learning-admission.md",
+    "specs/012-intelligence-and-learning/plan.md",
+    "specs/012-intelligence-and-learning/tasks.md",
+    "specs/012-intelligence-and-learning/verification.md",
+    "ARCHITECTURE.md",
+    "README.md",
+    "src/ai/cognitive-rag.ts",
+    "src/telegram/actions/cognitive-actions.ts"
+  ],
+  "added": [
+    "specs/012-intelligence-and-learning/learning-transfer-before.json",
+    "specs/012-intelligence-and-learning/learning-transfer-replay.json",
+    "specs/012-intelligence-and-learning/learning-transfer-tests.json",
+    "specs/012-intelligence-and-learning/learning-transfer.md",
+    "specs/012-intelligence-and-learning/learning-wave10-baseline.json",
+    "specs/012-intelligence-and-learning/learning-wave10-tests.json",
+    "specs/012-intelligence-and-learning/replay-learning-transfer.mjs",
+    "specs/012-intelligence-and-learning/verify-learning-wave10.mjs",
+    "tests/learning-transfer.test.ts"
+  ],
+  "missing": [],
+  "unexpected": [],
+  "runtimeChanged": [
+    "src/ai/cognitive-rag.ts",
+    "src/telegram/actions/cognitive-actions.ts"
+  ],
+  "hashes": {
+    "src/ai/cognitive-rag.ts": "bdd4403690e55623061ef309b6743c88e707c970b855aed17bebce04914fb8a2",
+    "src/telegram/actions/cognitive-actions.ts": "8a1f1a973211f33146f00f3a26fef9ea9b5a4a8d9a5b16f156c00b92aa771da3"
+  },
+  "packageLockUnchanged": true,
+  "packageManifestUnchanged": true,
+  "corpusUnchanged": true,
+  "replayHashesMatch": true,
+  "replayCandidatePassed": true,
+  "tests": {
+    "success": true,
+    "passed": 119,
+    "failed": 0,
+    "skipped": 0,
+    "files": 8
+  },
+  "documentation": {
+    "files": 9,
+    "links": 157,
+    "errors": []
+  },
+  "completedTasks": 18,
+  "openTasks": 15,
+  "limitation": "Tracked/unignored file snapshot; ignored runtime/private data excluded. One synthetic support family; no independent intelligence-quality or production claim."
+}

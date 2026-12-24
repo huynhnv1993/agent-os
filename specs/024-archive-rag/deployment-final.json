@@ -1,0 +1,12 @@
+{
+  "startedAt": "2026-12-15T16:59:54.508Z",
+  "oldImage": "sha256:e47657f7a5efbbf80d9350423e9c45b157099ce2bbd3773c196cd9743f8f6f4f",
+  "candidate": "sha256:5f36adb2e8609d34bdc846369e26e9ffffa32bf7bde00c9219dc5d7fd4506cf6",
+  "groupRemainsActive": true,
+  "envHash": "440403171123e39701db54b953183c56224114f84da1d61586b6c6c360917805",
+  "backup": "workspace\\.deployment-backups\\spec024-2026-12-15T16-59-54-505Z",
+  "stage": "started",
+  "backedUp": 4402,
+  "rollbackImage": "cuc-suc-agent-os:rollback-before-spec024-2026-12-15t16-59-54-505z",
+  "deployedAt": "2026-12-15T17:00:55.361Z"
+}

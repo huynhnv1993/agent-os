@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-16T07:52:56.164Z",
+  "ok": true,
+  "image": "sha256:9680cc1a970504ba4a97849eb6bbccbccfa64dde90b0000984958e30cc51d2be",
+  "releaseTag": "cuc-suc-agent-os:spec031-2026-12-16t07-49-14-448z",
+  "rollback": "cuc-suc-agent-os:rollback-spec031-2026-12-16t07-49-14-448z",
+  "health": "healthy",
+  "automaticRestarts": 0,
+  "publishedPort": "127.0.0.1:59009:59009",
+  "configurationMatched": true,
+  "artifactHashesMatched": 53,
+  "overlayFiles": 13,
+  "heartbeatAgeMs": 3103,
+  "workerAgeMs": 2427,
+  "workerCapability": "group-workflows-v1",
+  "modelAdapterReady": true,
+  "mtprotoConnected": true,
+  "startupFailureCodes": []
+}

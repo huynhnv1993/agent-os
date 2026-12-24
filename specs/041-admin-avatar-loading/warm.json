@@ -1,0 +1,123 @@
+{
+  "at": "2026-12-17T01:49:27.832Z",
+  "image": "sha256:8eef56f3b605f0b0c691276eebe24f1a385cc5de0fa31134023d1d616ab2e384",
+  "mode": "warm",
+  "errors": 0,
+  "writes": 0,
+  "stats": {
+    "directory/api/groups 200": {
+      "count": 1,
+      "min": 618,
+      "max": 618
+    },
+    "messages/api/messages 200": {
+      "count": 1,
+      "min": 774,
+      "max": 774
+    },
+    "messages/api/actions 200": {
+      "count": 1,
+      "min": 360,
+      "max": 360
+    },
+    "messages/api/member-name 200": {
+      "count": 7,
+      "min": 448,
+      "max": 892
+    },
+    "messages/api/avatar 200": {
+      "count": 5,
+      "min": 924,
+      "max": 4102
+    },
+    "messages/api/avatar 404": {
+      "count": 1,
+      "min": 2543,
+      "max": 2543,
+      "telegram": 1
+    },
+    "directory/api/overview 200": {
+      "count": 1,
+      "min": 59058,
+      "max": 59058
+    },
+    "members/api/members 200": {
+      "count": 2,
+      "min": 1348,
+      "max": 57176
+    },
+    "members/api/actions 200": {
+      "count": 1,
+      "min": 629,
+      "max": 629
+    },
+    "members/api/member-name 200": {
+      "count": 13,
+      "min": 851,
+      "max": 2483
+    },
+    "members/api/avatar 404": {
+      "count": 4,
+      "min": 3056,
+      "max": 3606,
+      "telegram": 4
+    },
+    "members/api/avatar 200": {
+      "count": 2,
+      "min": 2792,
+      "max": 4218
+    },
+    "members/api/avatar 503": {
+      "count": 2,
+      "min": 4277,
+      "max": 4955,
+      "telegram": 2
+    }
+  },
+  "directoryMs": 3869,
+  "messagesMs": 1114,
+  "messages": {
+    "total": 0,
+    "images": 25,
+    "unique": 7,
+    "loaded": 13,
+    "uniqueLoaded": 5,
+    "failed": 1,
+    "pending": 11,
+    "hasMessage": 25,
+    "decodedButInvisible": 0,
+    "names": 7,
+    "ready": false,
+    "ms": 66264
+  },
+  "firstMs": 1939,
+  "first": {
+    "total": 8,
+    "images": 8,
+    "unique": 8,
+    "loaded": 5,
+    "uniqueLoaded": 5,
+    "failed": 0,
+    "pending": 3,
+    "hasMessage": 8,
+    "decodedButInvisible": 0,
+    "names": 0
+  },
+  "fullMs": 59012,
+  "firstPhotoMs": 1976,
+  "members": {
+    "total": 13,
+    "images": 13,
+    "unique": 13,
+    "loaded": 7,
+    "uniqueLoaded": 7,
+    "failed": 6,
+    "pending": 0,
+    "hasMessage": 13,
+    "decodedButInvisible": 0,
+    "names": 13,
+    "ready": true,
+    "ms": 63673
+  },
+  "targetPhotos": 1
+}

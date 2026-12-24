@@ -1,0 +1,133 @@
+{
+  "comparison": "RAG module ablation: captured HEAD hybrid module vs current hybrid; other compiled modules identical and current in both arms",
+  "baselineHead": "9525030535f0781d0607c7700f19ead5b8394340",
+  "sameCorpus": true,
+  "sameManifest": true,
+  "compiledRestored": true,
+  "before": {
+    "passed": 1,
+    "total": 5,
+    "cases": [
+      {
+        "id": "DEV-001",
+        "passed": false,
+        "retrieved": 0,
+        "relevant": 0,
+        "evidenceRecall": 0,
+        "evidencePrecision": null,
+        "componentLatencyMs": {
+          "samples": 20,
+          "p50": 0.46109999999998763,
+          "p95": 1.314799999999991
+        }
+      },
+      {
+        "id": "DEV-003",
+        "passed": false,
+        "evidenceChars": 218,
+        "promptChars": 1345,
+        "estimatedPromptTokens": 374,
+        "componentLatencyMs": {
+          "samples": 20,
+          "p50": 0.42849999999998545,
+          "p95": 2.1065000000000964
+        }
+      },
+      {
+        "id": "DEV-004",
+        "passed": false,
+        "evidenceChars": 113,
+        "componentLatencyMs": {
+          "samples": 20,
+          "p50": 0.891399999999976,
+          "p95": 2.2889999999999873
+        }
+      },
+      {
+        "id": "DEV-005",
+        "passed": false,
+        "evidenceChars": 450,
+        "budget": 450,
+        "componentLatencyMs": {
+          "samples": 20,
+          "p50": 0.007599999999911233,
+          "p95": 0.016200000000026193
+        }
+      },
+      {
+        "id": "DEV-006",
+        "passed": true,
+        "evidenceChars": 545,
+        "included": true,
+        "componentLatencyMs": {
+          "samples": 20,
+          "p50": 4.195300000000088,
+          "p95": 9.389999999999873
+        }
+      }
+    ]
+  },
+  "after": {
+    "passed": 5,
+    "total": 5,
+    "cases": [
+      {
+        "id": "DEV-001",
+        "passed": true,
+        "retrieved": 1,
+        "relevant": 1,
+        "evidenceRecall": 1,
+        "evidencePrecision": 1,
+        "componentLatencyMs": {
+          "samples": 20,
+          "p50": 0.501700000000028,
+          "p95": 1.3412000000000717
+        }
+      },
+      {
+        "id": "DEV-003",
+        "passed": true,
+        "evidenceChars": 660,
+        "promptChars": 1787,
+        "estimatedPromptTokens": 497,
+        "componentLatencyMs": {
+          "samples": 20,
+          "p50": 1.248199999999997,
+          "p95": 2.4290999999999485
+        }
+      },
+      {
+        "id": "DEV-004",
+        "passed": true,
+        "evidenceChars": 234,
+        "componentLatencyMs": {
+          "samples": 20,
+          "p50": 1.6219999999999573,
+          "p95": 5.628000000000043
+        }
+      },
+      {
+        "id": "DEV-005",
+        "passed": true,
+        "evidenceChars": 226,
+        "budget": 450,
+        "componentLatencyMs": {
+          "samples": 20,
+          "p50": 0.029200000000059845,
+          "p95": 0.055799999999976535
+        }
+      },
+      {
+        "id": "DEV-006",
+        "passed": true,
+        "evidenceChars": 545,
+        "included": true,
+        "componentLatencyMs": {
+          "samples": 20,
+          "p50": 3.184099999999944,
+          "p95": 6.887199999999893
+        }
+      }
+    ]
+  }
+}

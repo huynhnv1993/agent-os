@@ -1,0 +1,19 @@
+{
+  "baselineFiles": 435,
+  "unchanged": 426,
+  "changed": [
+    ".env.docker.example",
+    ".env.example",
+    "ARCHITECTURE.md",
+    "README.md",
+    "package.json",
+    "src/config/env.ts",
+    "src/scripts/observe-only.ts",
+    "src/telegram/bot.ts",
+    "src/telegram/mtproto-observer.ts"
+  ],
+  "missing": [],
+  "unexpected": [],
+  "pass": true,
+  "scope": "Hashes compare existing files against the pre-Spec-013 workspace snapshot; new feature files are reviewed separately."
+}

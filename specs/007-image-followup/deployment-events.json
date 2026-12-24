@@ -1,0 +1,11 @@
+{
+  "startedAt": "2026-12-14T07:14:02.291Z",
+  "until": "2026-12-14T07:14:47.291Z",
+  "actions": [
+    "exec_create: /bin/sh -c node -e \"const fs=require('fs');const p=(process.env.SANDBOX_ROOT||'/app/workspace')+'/.bot/heartbeat.json';if(!fs.existsSync(p))process.exit(1);const h=JSON.parse(fs.readFileSync(p,'utf8'));if(Date.now()-Date.parse(h.updatedAt)>180000)process.exit(1);\"",
+    "exec_start: /bin/sh -c node -e \"const fs=require('fs');const p=(process.env.SANDBOX_ROOT||'/app/workspace')+'/.bot/heartbeat.json';if(!fs.existsSync(p))process.exit(1);const h=JSON.parse(fs.readFileSync(p,'utf8'));if(Date.now()-Date.parse(h.updatedAt)>180000)process.exit(1);\"",
+    "exec_die"
+  ],
+  "adverseEvents": [],
+  "passed": true
+}

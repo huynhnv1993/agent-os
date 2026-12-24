@@ -1,0 +1,23 @@
+{
+  "capturedAt": "2026-12-15T04:38:22.112Z",
+  "mode": "mock-cli-not-ai-evaluation",
+  "nodeVersion": "v24.22.3",
+  "corpusHash": "d5417480e0a26d31e1fe17dee5008fc8c01321a7afaf7bbacdbd4d73df646d84",
+  "checks": [
+    "CLI audit verifies frozen corpus",
+    "CLI export removes labels and future summary",
+    "CLI refuses output overwrite",
+    "CLI creates blind development packets and consumption event",
+    "Blank human judgment template cannot produce results",
+    "CLI aggregates fixtures without inventing wins, cost or quality"
+  ],
+  "passed": 6,
+  "failed": 0,
+  "liveModelCalls": 0,
+  "telegramCalls": 0,
+  "heldoutModelOutputs": 0,
+  "limitations": [
+    "Fixture answers and fixture judgments only; no human or model results.",
+    "Temporary exports, mappings and mock results are removed after this check."
+  ]
+}

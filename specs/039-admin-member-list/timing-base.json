@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-16T19:56:13.597Z",
+  "image": "sha256:d3709e74966bf1bd00b82a150bb531ea6048f435c076ffe918bd0d5531875843",
+  "mode": "base",
+  "network": "none",
+  "readOnly": true,
+  "timing": {
+    "directoryMs": 1218,
+    "pageMs": 32501
+  },
+  "groups": 34,
+  "pageCount": 13,
+  "scanned": 2598,
+  "unreadable": 0,
+  "limited": false
+}

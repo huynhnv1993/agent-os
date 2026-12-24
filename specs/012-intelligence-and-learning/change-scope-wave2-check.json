@@ -1,0 +1,59 @@
+{
+  "capturedAt": "2026-12-15T02:15:21.415Z",
+  "baselineFiles": 181,
+  "changed": [
+    "tests/member-intelligence.test.ts",
+    "tests/e2e-ai-pipeline.test.ts",
+    "tests/v13-cognitive-os.test.ts",
+    "tests/rag-v9-learning.test.ts",
+    "tests/v15-living-cognitive-graph.test.ts",
+    "tests/v17-autonomous-action-rag.test.ts",
+    "src/ai/cognitive-rag.ts",
+    "src/ai/local-face-id.ts",
+    "src/ai/local-embedder.ts",
+    "src/ai/local-ml-coordinator.ts",
+    "src/ai/prompt-builder.ts",
+    "src/ai/memory-consolidator.ts",
+    "src/ai/local-transcriber.ts",
+    "src/storage/cognitive-asset-store.ts",
+    "src/scripts/eval-cognitive.ts",
+    "src/storage/hybrid-rag-index.ts",
+    "src/telegram/ai-query-pipeline.ts",
+    "src/storage/memory-types.ts",
+    "src/telegram/actions/types.ts",
+    "src/telegram/actions/cognitive-actions.ts"
+  ],
+  "unexpected": [],
+  "unchanged": 161,
+  "lockUnchanged": true,
+  "completedTasks": 12,
+  "openTasks": 21,
+  "newFiles": {
+    "src/shared/evidence-packing.ts": "2d10ab34ac3dcdb9cb0ec4227462a45f3bc4596864d08b6e404b762d888fd457",
+    "tests/rag-evidence-contract.test.ts": "456cdeb988fb7abfbcf3b9207a3736721da4eb0d013cb0acc0bf78b7292249db",
+    "tests/local-ml-coordinator.test.ts": "5c94294786994d9415ad3659542c4316d747db2c8770039175261e5bd533a392",
+    "tests/cognitive-use-contract.test.ts": "f584204d4b9703df161eff1c21f0c16d162a5b8cf6e3ed93811b922b96cd68c1"
+  },
+  "wave2Hashes": {
+    "src/telegram/ai-query-pipeline.ts": "22d8ab37a4a42e7ee4f6c9f23ee7452832f29c1516b08d02a0cd0b5264ce50b6",
+    "src/ai/cognitive-rag.ts": "9354e2af2d6c52966ff8a029bcb4a0cdd659622e6ba8fba35023bd845c7ecaf0",
+    "src/storage/cognitive-asset-store.ts": "b149e486aec955a1d92b659c1a831033fc93f9d91e9c6029fb82aaf5895cba30",
+    "src/telegram/actions/types.ts": "d7d0d230fb3410a475d0e5fe73f2839c295394fe4f775e342c8d8e24793ca49d",
+    "src/telegram/actions/cognitive-actions.ts": "872a553e1b93e945267ac09dd0c890ffffd0cdd8d178f97701d2d6f25acfcc01",
+    "src/ai/memory-consolidator.ts": "ada2d4eaa645e01a71f7d81bba96fe1df252ef361bf4b308e4e341ed094da34b",
+    "src/ai/local-ml-coordinator.ts": "7b113ef4a3d857196bf964ff846f28357d9970634601b272832540c3463ccb2d",
+    "src/ai/local-embedder.ts": "954606d918202dcc6345dae858d142131b159821f1c67ae50421dd8513d64937",
+    "src/ai/local-face-id.ts": "3e0c2a3fb2100456ebb07439ca00c8cf88e001a04e63ed872d1cf48e1efa6898",
+    "src/ai/local-transcriber.ts": "1f3f975b9352ebce94e7707812139ea152028eaba2ae14660c42e3c18626ddf1",
+    "src/scripts/eval-cognitive.ts": "472d97a6b5e0a9d48ee7ad9b3ce6e96cb0b233c6f3f351d8163db1156b587e6f",
+    "tests/e2e-ai-pipeline.test.ts": "0dff1eae5a7b162be246348c33cf6799fe7fe5fd1ba308020f6a90762ac054e9",
+    "tests/v13-cognitive-os.test.ts": "28cf7620b4406341b6f9f8f03d0c73fc3c8fe4bd85a454b52e7066b055e5f247",
+    "tests/v15-living-cognitive-graph.test.ts": "3114c0d63c3f34ff3f094bff61cb556449c047b2bcf1938aae476a2da1568c6e",
+    "tests/v17-autonomous-action-rag.test.ts": "4e31a486fe811099ad4aff4a5e14489eb99c8f4b86e2a7025aa8a23d4fc66f34"
+  },
+  "documentation": {
+    "files": 12,
+    "links": 107,
+    "errors": []
+  }
+}

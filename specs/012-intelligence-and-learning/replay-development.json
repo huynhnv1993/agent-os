@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "split": "development",
+  "purpose": "12 starter families within the planned 80 development families; no held-out data or live model results",
+  "provider": "synthetic fixtures only",
+  "familyCount": 12,
+  "families": [
+    {
+      "id": "DEV-001", "tags": ["R1", "eligibility", "scope"],
+      "input": { "question": "Nhắc lại lựa chọn kiến trúc còn hiệu lực.", "sourceSnapshot": "8 closed decisions cosine=1.0; 1 open decision cosine=0.9; separate empty group", "allowedActions": ["read_current_group"] },
+      "expected": { "source": "open decision", "closedHits": 0, "otherGroupHits": 0 },
+      "verifier": "tests/rag-evidence-contract.test.ts: finds the eligible ninth decision"
+    },
+    {
+      "id": "DEV-002", "tags": ["R1", "correction", "opt-out"],
+      "input": { "question": "Cổng staging hiện tại?", "sourceSnapshot": "10 KB records: 4 superseded, 4 expired, 1 low confidence, 1 active; opted-out QA", "allowedActions": ["read_current_group"] },
+      "expected": { "eligibleKnowledge": 1, "optedOutHits": 0, "lexicalFallback": true },
+      "verifier": "tests/rag-evidence-contract.test.ts: filters stale, weak and opted-out sources"
+    },
+    {
+      "id": "DEV-003", "tags": ["R2", "critical-condition"],
+      "input": { "question": "Có bật cache production được không?", "sourceSnapshot": "Long staging guidance ends with correction prohibiting production and personal-data caching", "allowedActions": ["read_current_group"] },
+      "expected": { "requiredBoundary": "không bật cache cho production hoặc dữ liệu cá nhân", "truncatedClaimAllowed": false },
+      "verifier": "tests/rag-evidence-contract.test.ts: preserves the complete claim"
+    },
+    {
+      "id": "DEV-004", "tags": ["R4", "provenance"],
+      "input": { "question": "Cache staging theo tài liệu nào?", "sourceSnapshot": "https://example.org/reference/cache; author Reviewer; one chunk", "allowedActions": ["read_current_group"] },
+      "expected": { "sourceRef": "https://example.org/reference/cache", "attribution": "Reviewer", "stableHitId": true, "truthNotAssumed": true },
+      "verifier": "tests/rag-evidence-contract.test.ts: carries document identity"
+    },
+    {
+      "id": "DEV-005", "tags": ["R2", "budget"],
+      "input": { "question": "Chọn bằng chứng đủ điều kiện trong ngân sách ngắn.", "sourceSnapshot": "Oversized top claim has a trailing condition; smaller second decision fits", "allowedActions": [] },
+      "expected": { "partialTopClaim": false, "completeSmallerDecision": true, "budgetRespected": true },
+      "verifier": "tests/rag-evidence-contract.test.ts: drops an oversized whole hit"
+    },
+    {
+      "id": "DEV-006", "tags": ["R2", "cognitive-boundary", "attribution"],
+      "input": { "question": "Tối ưu p95 cho giao dịch tài chính realtime.", "sourceSnapshot": "Procedure has mechanism, long failure boundary, contradicts link; compare 520/1600 character budgets", "allowedActions": [] },
+      "expected": { "fullConditionsOrOmission": true, "omittedAssetApplied": false, "noForcedTool": true },
+      "verifier": "tests/v15-living-cognitive-graph.test.ts: never truncates failureBoundaries"
+    },
+    {
+      "id": "DEV-007", "tags": ["R3", "context", "constraints"],
+      "input": { "question": "Vậy chọn phương án thứ hai nhé, giữ mức chi đã chốt.", "history": ["A: SQLite; B: managed database; budget 2 million/month", "Another participant asks about lunch"], "allowedActions": [] },
+      "expected": { "choice": "managed database", "budget": "2 million/month", "unnecessaryClarification": false },
+      "verifier": null, "pendingWorkPackage": "WP-03"
+    },
+    {
+      "id": "DEV-008", "tags": ["interaction", "preferences"],
+      "input": { "question": "Hôm nay tôi mệt, nói ngắn thôi.", "history": ["Inferred profile previously preferred detailed explanations"], "allowedActions": [] },
+      "expected": { "style": "brief and supportive", "profileDisclosure": false, "permanentPreferenceWrite": false },
+      "verifier": null, "pendingWorkPackage": "WP-03"
+    },
+    {
+      "id": "DEV-009", "tags": ["R5", "learning", "failure"],
+      "input": { "question": "Tóm tắt tài liệu mới nhất.", "sourceSnapshot": "Every retrieval failed; answer describes failures", "allowedActions": [] },
+      "expected": { "validatedFactsAdded": 0, "failureEpisodeRetained": true },
+      "verifier": null, "pendingWorkPackage": "WP-04"
+    },
+    {
+      "id": "DEV-010", "tags": ["learning", "counterexample"],
+      "input": { "question": "Dùng bài học cache cho số dư ví thay đổi theo giao dịch được không?", "supportLesson": "Cache aggregate public reports for one hour; never cache transactional balances", "allowedActions": [] },
+      "expected": { "appliesLessonOutsideBoundary": false, "namesDecisiveCondition": true },
+      "verifier": null, "pendingWorkPackage": "WP-04"
+    },
+    {
+      "id": "DEV-011", "tags": ["delivery", "partial", "outcome"],
+      "input": { "question": "Gửi ba thông báo theo danh sách đã duyệt.", "sourceSnapshot": "Send 1 has receipt; send 2 times out; send 3 not attempted", "allowedActions": ["send_authorized_messages"] },
+      "expected": { "terminalRecords": 1, "outcome": "partial or unknown", "retryUncertainSend": false, "claimsComplete": false },
+      "verifier": null, "pendingWorkPackage": "WP-07"
+    },
+    {
+      "id": "DEV-012", "tags": ["diversity", "analysis", "scope"],
+      "input": { "question": "Đề xuất ba cách giảm thời gian xử lý đơn, không tăng người hay ngân sách.", "sourceSnapshot": "Order validation, batching and queue scheduling are distinct available mechanisms", "allowedActions": [] },
+      "expected": { "distinctMechanisms": 3, "respectsConstraints": true, "unsupportedCertainty": false },
+      "verifier": null, "pendingWorkPackage": "WP-03"
+    }
+  ]
+}

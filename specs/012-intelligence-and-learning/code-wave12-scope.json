@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-15",
+  "baselineFiles": 290,
+  "changed": [
+    "docs/architecture/2026-12-15-system-review.md",
+    "docs/architecture/2026-12-14-tools-rag-roadmap.md",
+    "docs/architecture/2026-12-14-media-request-contract-proposal.md",
+    "docs/architecture/2026-12-14-face-photo-retrieval-incident.md",
+    "docs/architecture/2026-12-14-contextual-agent-review.md",
+    "specs/012-intelligence-and-learning/verification.md",
+    "specs/012-intelligence-and-learning/tasks.md",
+    "src/telegram/action-executor.ts",
+    "src/storage/cognitive-asset-store.ts",
+    "src/telegram/actions/analytics-actions.ts",
+    "src/ai/action-schema.ts",
+    "src/ai/action-policy.ts",
+    "src/ai/action-authorization.ts",
+    "README.md",
+    "ARCHITECTURE.md"
+  ],
+  "unexpected": [],
+  "missing": [],
+  "runtimeFiles": [
+    "src/ai/action-policy.ts",
+    "src/ai/action-schema.ts",
+    "src/ai/action-authorization.ts",
+    "src/telegram/action-executor.ts",
+    "src/telegram/actions/analytics-actions.ts",
+    "src/storage/cognitive-asset-store.ts"
+  ],
+  "newTests": [
+    "tests/permission-boundaries.test.ts",
+    "tests/cognitive-write-boundaries.test.ts"
+  ],
+  "checkedLinks": 193,
+  "missingLinks": [],
+  "completed": 21,
+  "open": 12,
+  "openTasks": [
+    "T007",
+    "T018",
+    "T021",
+    "T022",
+    "T024",
+    "T025",
+    "T026",
+    "T029",
+    "T030",
+    "T031",
+    "T032",
+    "T033"
+  ],
+  "tests": {
+    "total": 214,
+    "passed": 214,
+    "failed": 0,
+    "pending": 0,
+    "files": 16,
+    "success": true
+  },
+  "typecheck": "PASS (session 9132 exit 0)",
+  "build": "PASS (session 9132 exit 0)",
+  "whitespace": {
+    "trackedExitCode": 0,
+    "errors": "",
+    "newFiles": []
+  },
+  "bot": "created running=false",
+  "botInspectionExitCode": 0,
+  "sourceHashes": {
+    "src/ai/action-policy.ts": "9b0b75801ab3d1b847b770efdaba1ecc5971e2e67e5d584ee17f02841ceeffad",
+    "src/ai/action-schema.ts": "7f1f68503460cd8e73f58e582d821b7d814786870b49ebe049b6c7a94d109aa5",
+    "src/ai/action-authorization.ts": "1b5241c6051c48842dd0ca2d0d62d5f8ba120e85eb31fd602e88fc5d6cbc4cf3",
+    "src/telegram/action-executor.ts": "97a91ac3631f243e6e0e3a7bb0d138317b27da8371fc16a58c860100f7da22ee",
+    "src/telegram/actions/analytics-actions.ts": "419023fdcd950a3b409197ed9d7e69fab79eea4152e8d3be142d2e024aabd633",
+    "src/storage/cognitive-asset-store.ts": "0b4cf13f5a2758a6773eec5c063aa5d44ae45c3d5702e79a0411870add76a519",
+    "tests/permission-boundaries.test.ts": "92053f6238293dbfe597d693938b33754d6b5327e70d854c27dca6087583c734",
+    "tests/cognitive-write-boundaries.test.ts": "85b1e6dfd1989911f0bad709b12f552e0e98e6dc880614f49065166a64ce8fb6"
+  },
+  "protectedBaselineFiles": 275,
+  "limits": [
+    "Scoped local SQLite/fixture verification; no model/human or live Telegram acceptance",
+    "T007 provider/constitution decision remains open",
+    "T021 semantic/in-flight/vault propagation remains open",
+    "Backfill writes are not atomic across the entire batch",
+    "No package, schema, production config, Git history or deployment changes"
+  ],
+  "allChecksPassed": true
+}

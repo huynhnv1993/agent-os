@@ -1,0 +1,376 @@
+/** Run with node --import tsx and PLAYWRIGHT_MODULE pointing at an installed Playwright.
+ * Uses only a temporary sandbox, loopback HTTP and fake inference / worker actions.
+ */
+import assert from 'node:assert/strict';
+import { pathToFileURL } from 'node:url';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { SandboxFs } from '../../src/security/sandbox-fs.js';
+import { GroupMemoryDb } from '../../src/storage/group-memory-db.js';
+import { ConsoleData } from '../../src/admin/console-data.js';
+import { createConsoleServer } from '../../src/admin/console-server.js';
+import { createWorkflowAdapters } from '../../src/admin/workflows.js';
+import { WorkflowStore } from '../../src/workflows/store.js';
+import { WorkflowWorker } from '../../src/workflows/worker.js';
+import { WORKFLOW_CAPABILITY } from '../../src/workflows/definition.js';
+import type { WorkflowModel } from '../../src/workflows/model.js';
+
+const testModule = process.env.PLAYWRIGHT_MODULE;
+const { chromium } = await import(testModule ? pathToFileURL(path.resolve(testModule)).href : 'playwright');
+const root = await fs.mkdtemp(path.join(os.tmpdir(), 'guided-workflows-'));
+const output = process.env.SCREENSHOT_DIR || root;
+const sandbox = new SandboxFs(root);
+await sandbox.ensureRoot();
+const memory = new GroupMemoryDb(sandbox);
+for (const id of [-1001, -1002]) {
+  await memory.recordInteraction({ chatId: id, userId: 7, speaker: 'QA', kind: 'qa',
+    question: 'checkpoint archive', answer: 'Lưu checkpoint trước khi đọc tiếp.' });
+}
+memory.closeAll();
+const data = new ConsoleData(sandbox, {}), store = new WorkflowStore(sandbox);
+const group = '123:-1001', other = 'bot:-1002';
+const base = '.bot/account-archive/123/groups/m1001';
+await store.write(base + '/group.json', { chatId: -1001, title: 'Nhóm dự án thử nghiệm', protected: false });
+await store.write(base + '/coverage.json', { at: new Date().toISOString() });
+await store.write('.bot/account-archive/456/groups/m1001/group.json', { chatId: -1001, title: 'Nhóm dự án thử nghiệm', protected: false });
+await store.write('.bot/groups/m1002/PROFILE.json', { title: 'Nhóm chỉ có kho bot' });
+const phases: string[] = [], jobs: string[] = [], errors: string[] = [];
+const model: WorkflowModel = { generate: async (_, { context }) => {
+  assert.deepEqual(context.allowedActions, []);
+  phases.push(context.phase);
+  if (context.phase !== 'assessment') return { text: 'Trả lời thử trong quản trị.' };
+  const { request } = JSON.parse(context.messages.at(-1)!.content);
+  return { text: JSON.stringify({ intent: 'task', feedback: 'none', assetIds: [], preconditionIds: [],
+    workflowMatch: { route: 'lookup', quote: request } }) };
+} };
+const { server } = createConsoleServer(data, path.resolve('src/admin/web'), model);
+const worker = new WorkflowWorker(store, 'qa', createWorkflowAdapters(data, model), async action => {
+  jobs.push(action.action);
+  return { status: 'completed', detail: 'Đã chạy với dữ liệu giả lập.' };
+});
+const heartbeat = () => store.write('.bot/maintenance/action-worker.json', {
+  at: new Date().toISOString(), workflows: { capability: WORKFLOW_CAPABILITY, model: true } });
+await heartbeat();
+const browser = await chromium.launch({ headless: true });
+const page = await browser.newPage({ viewport: { width: 1440, height: 1024 } });
+page.setDefaultTimeout(9500);
+page.on('pageerror', (e: Error) => errors.push(e.message));
+page.on('console', (m: any) => { if (m.type() === 'error') errors.push(m.text()); });
+page.on('request', (r: any) => { if (!r.url().startsWith('http://127.0.0.1:')) errors.push('External request'); });
+const field = (s: string) => page.locator(s);
+const by = (s: string) => field('[data-wf="' + s + '"]').first();
+const tab = (s: string) => field('.wf-tabs [data-wf-tab="' + s + '"]').click();
+const idle = () => field('.workflow-studio[aria-busy=false]').waitFor();
+const action = async (name: string) => { await by(name).click(); await idle(); };
+let approve = true, dialogs = 0;
+page.on('dialog', (d: any) => { dialogs++; return approve ? d.accept() : d.dismiss(); });
+const sample = async (id: string) => {
+  const picker = field('#wf-sample');
+  if (await picker.isVisible()) await picker.selectOption(id);
+  else await field('[data-wf-sample="' + id + '"]').click();
+  assert.equal(await field('#wf-sample').inputValue(), id);
+};
+const capture = async (name: string) => {
+  await page.evaluate(async () => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
+  const overflow = await page.evaluate(() => ({
+    root: document.documentElement.scrollWidth - innerWidth,
+    elements: [...document.querySelectorAll<HTMLElement>('.workflow-studio *')]
+      .filter(n => n.clientWidth && n.scrollWidth > n.clientWidth + 3 && getComputedStyle(n).overflowX === 'visible')
+      .map(n => n.className || n.tagName).slice(0, 8)
+  }));
+  await page.screenshot({ path: path.join(output, name + '.png'), fullPage: true, animations: 'disabled' });
+  console.log(name, JSON.stringify(overflow));
+  assert.ok(overflow.root <= 1 && !overflow.elements.length, name + ' layout');
+};
+try {
+  await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve));
+  const address = server.address();
+  if (!address || typeof address === 'string') throw Error('Missing QA listener');
+  await page.goto('http://127.0.0.1:' + address.port + '/#workflows');
+  await idle();
+  if (await field('#group-select').inputValue() !== group) {
+    await field('#group-select').selectOption(group); await idle();
+  }
+  assert.equal(await field('[data-wf-sample]').count(), 5);
+  await field('.wf-explain summary').focus();
+  await page.keyboard.press('Enter');
+  assert.ok(await field('.wf-explain dd').first().isVisible());
+  await page.keyboard.press('Space');
+  assert.ok(await field('.wf-explain dd').first().isHidden());
+  for (const width of [1440, 768, 375]) {
+    await page.setViewportSize({ width, height: 960 });
+    for (const theme of ['light', 'dark']) {
+      if (await field('html').getAttribute('data-theme') !== theme) await field('#theme').click();
+      await sample(theme === 'dark' ? 'sync' : 'decision');
+      await capture('guide-' + width + '-' + theme);
+    }
+  }
+  await sample('link');
+  await field('#wf-hits').selectOption('1');
+  await action('example');
+  assert.match(await field('#wf-example-result').innerText(), /Đủ số kết quả/);
+  assert.equal((await store.document(group, 'answer')).revision, 0);
+  await action('use-sample');
+  await field('#wf-hits').waitFor();
+  assert.equal(await by('publish').isDisabled(), true);
+  for (const [hits, label] of [['0','Chưa đủ'], ['1','Đủ số kết quả'], ['error','lỗi đọc nguồn']]) {
+    await field('#wf-hits').selectOption(hits);
+    await action('example');
+    assert.ok((await field('#wf-example-result').innerText()).includes(label));
+    assert.equal(await by('publish').isDisabled(), true);
+  }
+  assert.equal((await store.document(group, 'answer')).revision, 0);
+  assert.deepEqual(await store.runs(), []);
+  assert.deepEqual(phases, []);
+  await capture('test-375');
+  await tab('edit');
+  await field('[data-wf-node="enough"]').click();
+  await field('#wf-minimum').fill('2');
+  assert.match(await field('#wf-branch').innerText(), /Từ 2 kết quả/);
+  await capture('edit-375');
+  await tab('guide');
+  await sample('decision');
+  await action('example');
+  assert.match(await field('#wf-example-result').innerText(), /Chưa đủ/);
+  await tab('edit');
+  assert.equal(await field('#wf-minimum').inputValue(), '2');
+  approve = false;
+  await field('#group-select').selectOption(other);
+  assert.equal(await field('#group-select').inputValue(), group);
+  await field('#wf-kind').selectOption('data');
+  assert.equal(await field('#wf-minimum').inputValue(), '2');
+  assert.equal(await field('#wf-kind').inputValue(), 'answer');
+  approve = true;
+  await field('[data-wf-node="retrieve"]').click();
+  await field('#wf-limit').fill('1');
+  assert.match(await field('#wf-branch [role=alert]').innerText(), /tối đa 1/);
+  await tab('test');
+  for(const name of ['example','test','preview','publish'])assert.ok(await by(name).isDisabled(), name);
+  await tab('edit');
+  await field('#wf-limit').fill('4');
+  assert.equal(await field('#wf-branch [role=alert]').count(), 0);
+  await tab('test');
+  await field('#wf-hits').selectOption('4');
+  await tab('edit');
+  await field('#wf-limit').fill('3');
+  await tab('test');
+  assert.equal(await field('#wf-hits').inputValue(), '3');
+  await action('example');
+  assert.match(await field('#wf-example-result').innerText(), /3\/2/);
+  await tab('edit');
+  await page.setViewportSize({ width: 1440, height: 960 });
+  await field('#theme').click();
+  await heartbeat();
+  await action('save');
+  await capture('edit-1440');
+  await action('go-test');
+  await field('#wf-query').fill('checkpoint archive');
+  await action('route');
+  assert.match(await field('.wf-routes').innerText(), /Tra cứu theo bản nháp/);
+  assert.deepEqual(phases, ['assessment']);
+  assert.equal(await by('publish').isDisabled(), true);
+  await heartbeat();
+  const outcome=field('#wf-test-result .wf-outcome');
+  const retrieve=data.retrieval.bind(data);
+  data.retrieval=async () => { throw Error('fixture read error'); };
+  try {
+    await action('test');
+    assert.match(await outcome.innerText(), /Dừng ở bước Tìm nguồn/);
+    assert.match(await outcome.innerText(), /Không đọc được nguồn/);
+    assert.equal(await outcome.locator('.wf-answer').count(), 0);
+    assert.ok(await by('publish').isDisabled());
+    assert.deepEqual(phases, ['assessment']);
+  } finally { data.retrieval=retrieve; }
+  await action('test');
+  assert.match(await outcome.innerText(), /Chưa đủ số kết quả \(1\/2\)/);
+  assert.equal(await outcome.locator('.wf-answer').innerText(), (await store.document(group, 'answer')).draft.nodes.find(n=>n.type==='text')!.config.text);
+  assert.ok(await outcome.locator('.wf-trace').isHidden());
+  await outcome.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  assert.ok(await outcome.locator('.wf-trace').isVisible());
+  await page.keyboard.press('Space');
+  await capture('test-1440');
+  await page.setViewportSize({width:375,height:950});
+  await capture('outcome-375');
+  await page.setViewportSize({width:1440,height:960});
+  await tab('edit'); await action('reload'); await tab('test');
+  assert.match(await outcome.innerText(), /Chưa đủ số kết quả \(1\/2\)/);
+  assert.equal(await outcome.locator('.wf-answer').innerText(), (await store.document(group, 'answer')).draft.nodes.find(n=>n.type==='text')!.config.text);
+  assert.doesNotMatch(await outcome.innerText(), /checkpoint archive/);
+  await field('#wf-query').fill('checkpoint archive');
+  await heartbeat();
+  approve = false; await action('publish');
+  assert.equal(await store.active(group,'answer'), null);
+  approve = true; await action('publish');
+  await field('#wf-version').waitFor();
+  assert.equal((await store.active(group,'answer'))?.version, 1);
+  await tab('edit');
+  await field('[data-wf-node="enough"]').click();
+  await field('#wf-minimum').fill('1');
+  await tab('test');
+  await action('test');
+  assert.match(await outcome.innerText(), /Đủ số kết quả \(1\/1\)/);
+  assert.match(await outcome.innerText(), /chưa gọi AI/);
+  assert.equal(await outcome.locator('.wf-answer').count(), 0);
+  assert.deepEqual(phases, ['assessment']);
+  await action('publish');
+  assert.equal((await store.active(group,'answer'))?.version, 2);
+  await tab('test'); await action('preview');
+  await worker.tick();
+  await field('#wf-history').getByText('Trả lời thử trong quản trị.', {exact:true}).waitFor();
+  assert.deepEqual(phases, ['assessment','final']);
+  assert.deepEqual(jobs, []);
+  await action('disable');
+  await field('#group-select').selectOption('456:-1001'); await idle();
+  await field('[data-wf-open="answer"]').click(); await idle();
+  assert.ok(await field('#wf-name').isDisabled());
+  assert.ok(await by('save').isDisabled());
+  await tab('test');
+  assert.ok(await by('test').isDisabled());
+  assert.ok(await by('preview').isDisabled());
+  await tab('history');
+  assert.doesNotMatch(await field('#wf-history').innerText(), /Trả lời thử trong quản trị/);
+  await heartbeat();
+  await field('#group-select').selectOption(group); await idle();
+  assert.equal(await store.active(group,'answer'), null);
+  await field('[data-wf-open="answer"]').click(); await idle();
+  await tab('history');
+  await field('#wf-version').selectOption('1');
+  await action('rollback');
+  assert.equal((await store.active(group,'answer'))?.version, 1);
+  await action('disable');
+  await tab('guide'); await sample('index'); await action('use-sample');
+  await tab('edit');
+  await field('#wf-add-type').selectOption('pull_all');
+  await action('add');
+  await action('down');
+  await tab('test');
+  assert.deepEqual(await field('.wf-test-intro .wf-sequence li').allInnerTexts(), ['Lập chỉ mục tìm kiếm','Đồng bộ tin và media']);
+  await action('test');
+  assert.match(await outcome.innerText(), /Lập chỉ mục tìm kiếm → Đồng bộ tin và media/);
+  await tab('edit');
+  await action('up');
+  await tab('test');
+  assert.deepEqual(await field('.wf-test-intro .wf-sequence li').allInnerTexts(), ['Đồng bộ tin và media','Lập chỉ mục tìm kiếm']);
+  await tab('edit');
+  await action('remove');
+  await field('[data-wf-node="index_rag"]').click();
+  await action('remove');
+  await tab('test');
+  assert.ok(await by('test').isDisabled());
+  assert.match(await field('[role=alert]').innerText(), /ít nhất một tác vụ/);
+  await tab('edit');
+  await field('#wf-add-type').selectOption('index_rag');
+  await action('add');
+  await tab('test');
+  assert.ok(await by('publish').isDisabled());
+  await heartbeat();
+  await action('test');
+  assert.match(await outcome.innerText(), /Lập chỉ mục tìm kiếm/);
+  assert.match(await outcome.innerText(), /Chưa chạy tác vụ/);
+  assert.deepEqual(jobs, []);
+  await action('publish');
+  await field('#wf-version').waitFor();
+  assert.deepEqual(jobs, []);
+  approve = false; await action('run');
+  assert.equal((await store.runs()).some(r => r.mode === 'data'), false);
+  approve = true; await action('run');
+  const first = field('[data-run-id]').first();
+  await first.locator('summary').click();
+  const wasOpen = await first.evaluate((e: HTMLDetailsElement) => e.open);
+  for (let i = 0; i < 4; i++) await worker.tick();
+  await first.getByText('Hoàn tất', {exact:true}).waitFor();
+  assert.equal(await first.evaluate((e: HTMLDetailsElement) => e.open), wasOpen);
+  assert.deepEqual(jobs, ['index_rag']);
+  assert.equal(await by('run').isEnabled(), true);
+  await page.setViewportSize({ width: 375, height: 950 });
+  await capture('history-375');
+  await field('#group-select').selectOption(other); await idle();
+  await sample('sync'); assert.ok(await by('use-sample').isDisabled());
+  await tab('edit');
+  assert.equal(await field('#wf-add-type option[value="pull_all"],#wf-add-type option[value="extract_domains"]').count(), 0);
+  await tab('guide');
+  await sample('link'); assert.ok(await by('use-sample').isEnabled());
+  assert.doesNotMatch(await field('#wf-overview').innerText(), /v1/);
+  await action('use-sample');
+  await tab('edit');
+  await field('[data-wf-node="retrieve"]').click();
+  assert.ok(await field('[data-wf-source=archive]').isDisabled());
+  assert.ok(await field('[data-wf-source=bot]').isChecked());
+  await field('#wf-name').fill('Bản chưa lưu');
+  const delayed = '**/api/workflows?*kind=data';
+  let resume!: () => void;
+  const pause = new Promise<void>(resolve => { resume = resolve; });
+  await page.route(delayed, async (route: any) => {
+    await pause;
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ kind: 'data', scope: group }) });
+  }, { times: 1 });
+  await field('#wf-kind').selectOption('data');
+  try { assert.ok(await field('#wf-name').isDisabled()); } finally { resume(); }
+  await idle();
+  assert.equal(await field('#wf-kind').inputValue(), 'answer');
+  assert.equal(await field('#wf-name').inputValue(), 'Bản chưa lưu');
+  assert.match(await field('#wf-notice').innerText(), /Phạm vi đã thay đổi/);
+  await tab('history');
+  const original = await store.document(other, 'answer');
+  await store.save(other, 'answer', original.revision, { ...original.draft, name: 'Cửa sổ khác' });
+  await action('refresh-history');
+  await by('reload').waitFor();
+  const concurrent=await store.createRun(original.draft,'model',null,'concurrent');
+  await action('refresh-history');
+  await field('[data-run-id="'+concurrent.id+'"]').waitFor();
+  await field('[data-wf-cancel="'+concurrent.id+'"]').click(); await idle();
+  await worker.tick();
+  await action('refresh-history');
+  await field('[data-run-id="'+concurrent.id+'"]').getByText('Đã dừng', {exact:true}).waitFor();
+  await tab('edit');
+  assert.ok(await by('save').isDisabled());
+  assert.equal(await field('#wf-name').inputValue(), 'Bản chưa lưu');
+  await field('#wf-notice [data-wf="reload"]').click(); await idle();
+  assert.equal(await field('#wf-name').inputValue(), 'Cửa sổ khác');
+  assert.deepEqual(phases, ['assessment','final']);
+  await store.write('.bot/maintenance/action-worker.json', { at: new Date().toISOString(), stopped:true });
+  await tab('history');
+  await action('refresh-history');
+  await field('.wf-worker').waitFor();
+  await tab('edit');await field('#wf-name').fill('Giữ khi dịch vụ kết nối lại');
+  await heartbeat();
+  await tab('history'); await action('refresh-history');
+  await field('.wf-worker').waitFor({state:'hidden'});
+  await tab('edit');
+  assert.equal(await field('#wf-name').inputValue(), 'Giữ khi dịch vụ kết nối lại');
+  const current=await store.document(other,'answer');
+  await page.route('**/api/workflows', async (route: any) => {
+    const request=route.request().postDataJSON();
+    assert.equal(request.op,'save');
+    const response=await route.fetch();
+    const data=await response.json();
+    const snapshot=data.state.document;
+    data.state.document=await store.save(other,'answer',snapshot.revision,{...snapshot.draft,name:'Bản vừa đổi'});
+    await route.fulfill({response,json:data});
+  },{times:1});
+  await tab('test');
+  await field('#wf-query').fill('checkpoint archive');
+  await action('test');
+  assert.ok(await by('test').isDisabled());
+  assert.ok(await field('#wf-notice [data-wf="reload"]').isVisible());
+  const latest=await store.document(other,'answer');
+  assert.equal(latest.revision,current.revision+2);
+  assert.equal(latest.test,null);
+  await tab('edit');
+  assert.equal(await field('#wf-name').inputValue(),'Giữ khi dịch vụ kết nối lại');
+  assert.deepEqual(errors, []);
+  console.log(JSON.stringify({ ok: true, phases, jobs, dialogs, output }));
+} catch (error) {
+  console.error((await field('body').innerText()).slice(-1600), errors);
+  await page.screenshot({ path: path.join(output, 'qa-diagnostic.png'), fullPage: true });
+  throw error;
+} finally {
+  await browser.close();
+  server.closeAllConnections();
+  await new Promise(resolve => server.close(resolve));
+}

@@ -1,0 +1,13 @@
+# Knowledge space in 3D
+
+The owner requested a 3D knowledge graph with natural motion. The graph opens in 3D with perspective, depth cues, orbit controls, gentle linked-node movement and inertial rotation. Drag a node to reposition it in the current camera plane; edges follow. Selecting a node retains the existing evidence inspector. Search, relation filters, the accessible node selector and a 2D fallback remain available.
+
+The default on every visit is 3D with automatic motion, except the accessibility preference prefers-reduced-motion. Motion pauses when the page/graph is hidden. Hovering/focusing the scene stops automatic camera orbit so targets remain usable. Selecting a node holds the camera and the selected node while other nodes may settle. Manual pause freezes the scene. Dispose cancels animation and event/visibility observers on navigation.
+
+The owner clarified that reopening should continue from the previous arrangement. Remember camera/zoom and node positions per account/group in browser-local storage (at most 50 scopes), including dragged-node pins. Merge only surviving IDs; new nodes receive deterministic seeds. Switching browsers does not share layout. Unavailable/corrupt storage must not break the scene. Reset layout removes pins and persists the restored arrangement. 3D has no floor grid or dotted 2D background; the planar background appears only in 2D.
+
+The user request supersedes Spec023's no-continuous-animation constraint only for the bounded 3D view. Spatial positions and motion are presentation, not new semantic relations, model weights or proof of learning. Source scope and graph caps remain unchanged. No packages, data schemas, model calls or collector changes are required.
+
+2026-12-16 zoom adjustment: the owner requested zooming out below the former 65% floor. Camera controls now allow 10%–300%, shared by buttons and wheel input in 3D/2D. Browser-local restoration accepts the same minimum so a zoomed-out view survives reopening; reset remains 100%.
+
+Zoom verification on 2026-12-16: the two existing projection/state suites passed 8/8 tests, including inverse dragging at 10%/25% and scope-isolated persistence below 65%; the three touched browser modules passed `node --check`. Chrome on the existing local admin reproduced the original 65% floor, then reached 10% after reloading the changed modules, restored 10% after another reload and reset to 100%. Keyboard activation reached 26% and no browser error logs were captured. The upper-bound click sweep was interrupted by browser automation and is not claimed as a completed check; wheel input and mobile were not separately exercised. No service restart or deployment was needed for the served JavaScript changes.

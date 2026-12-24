@@ -1,0 +1,16 @@
+{
+  "image": "sha256:0511e3f834ebfea41066951537eaf38df5a4cbda0d1f183bfb63292038892bc9",
+  "matchedFiles": 9,
+  "base": "sha256:68431e3ba5f59894104c08fd111f0eec65190df822746aa39bd57c056f4f220e",
+  "files": {
+    "dist/index.js": "e11b01b5d9bab1419c19e2e356e36af443906f8672f869ccd99ef9f723b474d6",
+    "dist/admin/archive-rag.js": "f67c6f79e82166ada6309681d49c1c7cb3bfc39326d1089a68001eb42f279a74",
+    "dist/admin/archive-extraction.js": "d5060f2b5cedfdbfca449cf3f56331fa39fdab4ff4df0b65c4badab92db4dbb1",
+    "dist/admin/action-executor.js": "80795af3718323eb73f377ff1c317f49d799ff065285c54f2464cf2851ab1dbd",
+    "dist/admin/console-data.js": "9cbfab00ba8ec92c868e34f28f4a0cef8b15c5cc679332412f70bbedf6e94452",
+    "src/admin/web/app.js": "d4361cf2ae5eb334b52f7c353c78182ddb0450164ffd774873d9371d39c69f6e",
+    "src/admin/web/rag-lab.js": "0cefbe7fd2fe8a30399fa8fd7b3893eeb550ae0b13f3dc769fc538f3163ee3a9",
+    "src/admin/web/diagnostics.js": "2aa6dadbab882d223938365b3646da06f6fbf3fc5e50ea981e1b11ecf712aa22",
+    "dist/admin/task-monitor.js": "e19bc096dde3f64668638057e811d71877e3d333c86713c6cbe65dc27d4cc2f0"
+  }
+}

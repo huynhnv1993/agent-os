@@ -1,0 +1,41 @@
+services:
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cuc-suc-agent-os:latest
+    container_name: cuc-suc-bot
+    restart: unless-stopped
+    stop_grace_period: 180s
+    init: true
+    env_file:
+      - path: .env.docker
+        required: false
+    environment:
+      SANDBOX_ROOT: /app/workspace
+      HOME: /home/node
+      TZ: Asia/Ho_Chi_Minh
+      ADMIN_CONSOLE_ENABLED: "true"
+      ADMIN_BIND_HOST: "0.0.0.0"
+      ADMIN_PORT: "59009"
+    ports:
+      # Chỉ mở trang quản trị trên máy chạy Docker, không mở ra LAN.
+      - "127.0.0.1:59009:59009"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      # Toàn bộ dữ liệu SQLite, RULES.md, MEMORY.md, downloads/, exports/, backups/
+      - ./workspace:/app/workspace
+      # Cache vĩnh viễn cho MiniLM (384d), PhoWhisper-small, InsightFace antelopev2 (~1.5 GB)
+      - ml_models_cache:/home/node/.cache
+      # PA3 (Default Docker): Mount OAuth credentials cho Gemini CLI / Codex CLI
+      - ${GEMINI_OAUTH_DIR:-./.docker-auth/gemini}:/home/node/.gemini
+      - ${CODEX_OAUTH_DIR:-./.docker-auth/codex}:/home/node/.codex
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "5"
+
+volumes:
+  ml_models_cache:

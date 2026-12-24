@@ -1,0 +1,20 @@
+{
+  "durationMs": 11307,
+  "openedAt": 2268,
+  "preview": false,
+  "colors": [
+    "rgb(238, 242, 240)",
+    "rgb(23, 31, 28)"
+  ],
+  "scopeCount": 34,
+  "posts": [
+    "/api/chat"
+  ],
+  "errors": 0,
+  "polls": 6,
+  "pollsAfterOpen": 4,
+  "expanded": true,
+  "answerLength": 577,
+  "cited": true,
+  "sources": 12
+}

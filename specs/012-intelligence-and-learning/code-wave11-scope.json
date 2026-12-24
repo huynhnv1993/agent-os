@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-15",
+  "baselineFiles": 282,
+  "changed": [
+    "docs/architecture/2026-12-15-system-review.md",
+    "docs/architecture/2026-12-14-tools-rag-roadmap.md",
+    "docs/architecture/2026-12-14-media-request-contract-proposal.md",
+    "docs/architecture/2026-12-14-face-photo-retrieval-incident.md",
+    "docs/architecture/2026-12-14-contextual-agent-review.md",
+    "specs/012-intelligence-and-learning/verification.md",
+    "specs/012-intelligence-and-learning/tasks.md",
+    "src/tools/collector-plugins.ts",
+    "tests/disabled-groups.test.ts",
+    "src/security/sandbox-fs.ts",
+    "src/security/safe-fetch.ts",
+    "src/storage/domain-registry.ts",
+    "src/storage/analytics-engine-db.ts",
+    "src/telegram/workspace-admin-commands.ts",
+    "src/telegram/action-executor.ts",
+    "src/telegram/actions/analytics-actions.ts",
+    "README.md",
+    "ARCHITECTURE.md"
+  ],
+  "unexpected": [],
+  "newTests": [
+    "tests/canonical-sandbox.test.ts",
+    "tests/analytics-evidence.test.ts",
+    "tests/safe-fetch.test.ts"
+  ],
+  "checkedLinks": 167,
+  "missingLinks": [],
+  "completed": 19,
+  "open": 14,
+  "tests": {
+    "total": 105,
+    "passed": 105,
+    "failed": 0,
+    "pending": 0,
+    "success": true
+  },
+  "typecheck": "PASS",
+  "build": "PASS",
+  "bot": "created running=false (read-only inspection)",
+  "limits": [
+    "Scoped Windows and SQLite evidence; mock HTTP/DNS",
+    "No model/human acceptance",
+    "No transport DNS pinning proof",
+    "No deployment, schema/auth/config/package change"
+  ],
+  "allChecksPassed": true
+}

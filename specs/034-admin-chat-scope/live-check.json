@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-16T14:19:15.835Z",
+  "ok": true,
+  "modelReady": true,
+  "results": [
+    {
+      "scope": "single",
+      "status": "completed",
+      "answerCharacters": 384,
+      "citations": 32,
+      "groupsRepresented": 1,
+      "groupsSearched": 1,
+      "omittedGroups": 0,
+      "durationMs": 21869
+    },
+    {
+      "scope": "single",
+      "status": "completed",
+      "answerCharacters": 407,
+      "citations": 32,
+      "groupsRepresented": 1,
+      "groupsSearched": 1,
+      "omittedGroups": 0,
+      "durationMs": 15032
+    }
+  ]
+}

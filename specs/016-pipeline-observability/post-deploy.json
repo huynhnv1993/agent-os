@@ -1,0 +1,19 @@
+{
+  "observedAt": "2026-12-15T13:35:30.991Z",
+  "mtprotoOk": true,
+  "totals": {
+    "messages": 6590,
+    "saved": 280,
+    "pending": 495
+  },
+  "pull": {
+    "id": "f075418b-f088-4904-a3b6-660e3cbac852",
+    "group": "bot:-1005649591513",
+    "action": "pull_all",
+    "label": "Pull tất cả tin nhắn & media",
+    "status": "failed",
+    "startedAt": "2026-12-15T13:34:15.497Z",
+    "finishedAt": "2026-12-15T13:35:14.438Z",
+    "detail": "Tác vụ thất bại; kiểm tra trạng thái worker và thử lại."
+  }
+}

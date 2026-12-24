@@ -1,0 +1,202 @@
+{
+  "at": "2026-12-16T23:36:25.219Z",
+  "image": "sha256:a462d62b18c1859ac6a9bab7743a636b6679e674c56a235df86614d565fa8b6a",
+  "chrome": "159.0.8154.59",
+  "live": true,
+  "screens": {
+    "overview": {
+      "headingMs": 622,
+      "readyMs": 2549,
+      "overflow": {
+        "375": 0,
+        "1440": 0
+      }
+    },
+    "groups": {
+      "headingMs": 287,
+      "readyMs": 293,
+      "overflow": {
+        "375": 0,
+        "1440": 0
+      }
+    },
+    "chat": {
+      "headingMs": 175,
+      "readyMs": 186,
+      "overflow": {
+        "375": 0,
+        "1440": 0
+      }
+    },
+    "members": {
+      "headingMs": 162,
+      "readyMs": 2036,
+      "overflow": {
+        "375": 0,
+        "1440": 0
+      }
+    },
+    "messages": {
+      "headingMs": 132,
+      "readyMs": 4078,
+      "overflow": {
+        "375": 0,
+        "1440": 0
+      }
+    },
+    "media": {
+      "headingMs": 146,
+      "readyMs": 3026,
+      "overflow": {
+        "375": 0,
+        "1440": 0
+      }
+    },
+    "workflows": {
+      "headingMs": 207,
+      "readyMs": 414,
+      "overflow": {
+        "375": 0,
+        "1440": 0
+      }
+    },
+    "knowledge": {
+      "headingMs": 164,
+      "readyMs": 994,
+      "overflow": {
+        "375": 0,
+        "1440": 0
+      }
+    },
+    "rag": {
+      "headingMs": 147,
+      "readyMs": 984,
+      "overflow": {
+        "375": 0,
+        "1440": 0
+      }
+    },
+    "diagnostics": {
+      "headingMs": 154,
+      "readyMs": 995,
+      "overflow": {
+        "375": 0,
+        "1440": 0
+      }
+    },
+    "jobs": {
+      "headingMs": 136,
+      "readyMs": 10222,
+      "overflow": {
+        "375": 0,
+        "1440": 0
+      }
+    },
+    "tasks": {
+      "headingMs": 167,
+      "readyMs": 283,
+      "overflow": {
+        "375": 0,
+        "1440": 0
+      }
+    },
+    "config": {
+      "headingMs": 123,
+      "readyMs": 150,
+      "overflow": {
+        "375": 0,
+        "1440": 0
+      }
+    }
+  },
+  "interactions": [
+    "group-chat",
+    "chat",
+    "members",
+    "scoped-photo",
+    "messages",
+    "message-details",
+    "media",
+    "media-open",
+    "workflows",
+    "workflow-panels",
+    "knowledge",
+    "zoom",
+    "rag",
+    "diagnostics",
+    "jobs",
+    "tasks",
+    "task-pause",
+    "config",
+    "theme"
+  ],
+  "failed": [],
+  "blocked": 0,
+  "errors": 0,
+  "responses": {
+    "/api/groups": {
+      "200": 1
+    },
+    "/api/chat/groups": {
+      "200": 1
+    },
+    "/api/members": {
+      "200": 2
+    },
+    "/api/member-name": {
+      "200": 8
+    },
+    "/api/actions": {
+      "200": 6
+    },
+    "/api/avatar": {
+      "200": 7,
+      "404": 6
+    },
+    "/api/messages": {
+      "200": 1
+    },
+    "/api/media": {
+      "200": 1
+    },
+    "/api/preview": {
+      "200": 12
+    },
+    "/api/workflows": {
+      "200": 2
+    },
+    "/api/knowledge": {
+      "200": 1
+    },
+    "/api/extracted": {
+      "200": 1
+    },
+    "/api/rag": {
+      "200": 1
+    },
+    "/api/diagnostics": {
+      "200": 1
+    },
+    "/api/overview": {
+      "200": 1
+    },
+    "/api/task-monitor": {
+      "200": 1
+    },
+    "/api/config": {
+      "200": 1
+    }
+  },
+  "groups": 34,
+  "photo": {
+    "dimensions": [
+      160,
+      160
+    ],
+    "ms": 2243,
+    "scoped": true,
+    "preview": true,
+    "pageMs": 30888
+  },
+  "firstPageHasPreview": true
+}

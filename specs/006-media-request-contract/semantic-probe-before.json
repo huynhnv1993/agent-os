@@ -1,0 +1,151 @@
+{
+  "checkedAt": "2026-12-14T06:02:17.084Z",
+  "model": "gpt-6-sol",
+  "passed": false,
+  "count": 6,
+  "externalPosts": 0,
+  "results": [
+    {
+      "id": "face",
+      "passed": false,
+      "durationMs": 2886,
+      "actions": [
+        "find_media"
+      ],
+      "contract": {
+        "subjects": [
+          {
+            "kind": "person",
+            "name": "Niko Sol"
+          }
+        ],
+        "sender": {
+          "include": {
+            "kind": "person",
+            "name": "Niko Sol"
+          },
+          "exclude": []
+        },
+        "outputKind": "face"
+      }
+    },
+    {
+      "id": "role-correction",
+      "passed": false,
+      "durationMs": 2353,
+      "actions": [
+        "find_media"
+      ],
+      "contract": {
+        "subjects": [
+          {
+            "kind": "person",
+            "name": "Niko Sol"
+          }
+        ],
+        "sender": {
+          "include": {
+            "kind": "self"
+          },
+          "exclude": []
+        },
+        "outputKind": "face"
+      }
+    },
+    {
+      "id": "sender",
+      "passed": false,
+      "durationMs": 2928,
+      "actions": [
+        "find_media"
+      ],
+      "contract": {
+        "subjects": [],
+        "sender": {
+          "include": {
+            "kind": "person",
+            "name": "Niko Sol @niko_fixture"
+          },
+          "exclude": []
+        },
+        "outputKind": "original"
+      }
+    },
+    {
+      "id": "alias",
+      "passed": false,
+      "durationMs": 1938,
+      "actions": [
+        "find_media"
+      ],
+      "contract": {
+        "subjects": [
+          {
+            "kind": "person",
+            "name": "Kite"
+          }
+        ],
+        "sender": {
+          "include": {
+            "kind": "self"
+          },
+          "exclude": []
+        },
+        "outputKind": "face"
+      }
+    },
+    {
+      "id": "contextual-correction",
+      "passed": false,
+      "durationMs": 2243,
+      "actions": [
+        "find_media"
+      ],
+      "contract": {
+        "subjects": [
+          {
+            "kind": "person",
+            "name": "Niko Sol @niko_fixture"
+          }
+        ],
+        "sender": {
+          "include": {
+            "kind": "person",
+            "name": "Niko Sol @niko_fixture"
+          },
+          "exclude": []
+        },
+        "outputKind": "face"
+      }
+    },
+    {
+      "id": "explicit-exclusion",
+      "passed": false,
+      "durationMs": 1796,
+      "actions": [
+        "find_media"
+      ],
+      "contract": {
+        "subjects": [
+          {
+            "kind": "person",
+            "name": "Niko"
+          }
+        ],
+        "sender": {
+          "include": {
+            "kind": "self"
+          },
+          "exclude": [
+            {
+              "kind": "person",
+              "name": "Niko"
+            }
+          ]
+        },
+        "outputKind": "original"
+      }
+    }
+  ],
+  "limitation": "Six synthetic semantic-planning probes, not biometric accuracy or live Telegram end-to-end evidence."
+}

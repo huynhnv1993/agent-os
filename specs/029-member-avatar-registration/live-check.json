@@ -1,0 +1,68 @@
+{
+  "at": "2026-12-16T07:01:38.524Z",
+  "groupTitle": "AI khắp mọi nơi",
+  "memberCount": null,
+  "registration": null,
+  "registrationListAndTreeMatch": null,
+  "avatars": [
+    {
+      "userId": 1617979010,
+      "status": 200,
+      "mime": "image/jpeg",
+      "bytes": 8838,
+      "durationMs": 3424
+    },
+    {
+      "userId": 621659577,
+      "status": 404,
+      "mime": "application/json; charset=utf-8",
+      "bytes": 79,
+      "durationMs": 4336
+    },
+    {
+      "userId": 779676902,
+      "status": 404,
+      "mime": "application/json; charset=utf-8",
+      "bytes": 79,
+      "durationMs": 5341
+    },
+    {
+      "userId": 807645954,
+      "status": 200,
+      "mime": "image/jpeg",
+      "bytes": 7778,
+      "durationMs": 3378
+    },
+    {
+      "userId": 1842708159,
+      "status": 404,
+      "mime": "application/json; charset=utf-8",
+      "bytes": 79,
+      "durationMs": 6286
+    },
+    {
+      "userId": 1853120860,
+      "status": 503,
+      "mime": "application/json; charset=utf-8",
+      "bytes": 70,
+      "durationMs": 3882
+    },
+    {
+      "userId": 1833203737,
+      "status": 200,
+      "mime": "image/jpeg",
+      "bytes": 7384,
+      "durationMs": 3366
+    },
+    {
+      "userId": 5405762459,
+      "status": 200,
+      "mime": "image/jpeg",
+      "bytes": 6166,
+      "durationMs": 3370
+    }
+  ],
+  "telegramReadOnly": true,
+  "newRegistration": false,
+  "modelCalled": false
+}

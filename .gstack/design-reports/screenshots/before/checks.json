@@ -1,0 +1,843 @@
+{
+  "results": [
+    {
+      "view": "overview",
+      "width": 375,
+      "overflow": 0,
+      "heading": "Tổng quan dữ liệu",
+      "top": 369,
+      "small": 12,
+      "controls": 20,
+      "firstSmall": [
+        "nav-item",
+        "nav-item active",
+        "btn btn-ghost"
+      ],
+      "error": false
+    },
+    {
+      "view": "overview",
+      "width": 768,
+      "overflow": 0,
+      "heading": "Tổng quan dữ liệu",
+      "top": 232,
+      "small": 1,
+      "controls": 20,
+      "firstSmall": [
+        "btn btn-ghost"
+      ],
+      "error": false
+    },
+    {
+      "view": "overview",
+      "width": 1024,
+      "overflow": 0,
+      "heading": "Tổng quan dữ liệu",
+      "top": 215,
+      "small": 2,
+      "controls": 20,
+      "firstSmall": [
+        "btn btn-ghost"
+      ],
+      "error": false
+    },
+    {
+      "view": "overview",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "Tổng quan dữ liệu",
+      "top": 219,
+      "small": 9,
+      "controls": 20,
+      "firstSmall": [
+        "btn btn-ghost",
+        "group-name"
+      ],
+      "error": false
+    },
+    {
+      "view": "groups",
+      "width": 375,
+      "overflow": 0,
+      "heading": "Dữ liệu từng nhóm",
+      "top": 887,
+      "small": 16,
+      "controls": 25,
+      "firstSmall": [
+        "nav-item",
+        "nav-item active",
+        "btn btn-primary",
+        "btn ",
+        "INPUT"
+      ],
+      "error": false
+    },
+    {
+      "view": "groups",
+      "width": 768,
+      "overflow": 0,
+      "heading": "Dữ liệu từng nhóm",
+      "top": 644,
+      "small": 5,
+      "controls": 25,
+      "firstSmall": [
+        "btn btn-primary",
+        "btn ",
+        "INPUT"
+      ],
+      "error": false
+    },
+    {
+      "view": "groups",
+      "width": 1024,
+      "overflow": 0,
+      "heading": "Dữ liệu từng nhóm",
+      "top": 560,
+      "small": 6,
+      "controls": 25,
+      "firstSmall": [
+        "btn btn-ghost",
+        "btn btn-primary",
+        "btn ",
+        "INPUT"
+      ],
+      "error": false
+    },
+    {
+      "view": "groups",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "Dữ liệu từng nhóm",
+      "top": 564,
+      "small": 14,
+      "controls": 25,
+      "firstSmall": [
+        "btn btn-ghost",
+        "btn btn-primary",
+        "btn ",
+        "INPUT",
+        "group-name"
+      ],
+      "error": false
+    },
+    {
+      "view": "messages",
+      "width": 375,
+      "overflow": 0,
+      "heading": "Tin nhắn đã lưu",
+      "top": 849,
+      "small": 42,
+      "controls": 43,
+      "firstSmall": [
+        "nav-item",
+        "nav-item active",
+        "SELECT",
+        "btn btn-primary",
+        "btn"
+      ],
+      "error": false
+    },
+    {
+      "view": "messages",
+      "width": 768,
+      "overflow": 0,
+      "heading": "Tin nhắn đã lưu",
+      "top": 597,
+      "small": 31,
+      "controls": 43,
+      "firstSmall": [
+        "SELECT",
+        "btn btn-primary",
+        "btn",
+        "tab ",
+        "tab active"
+      ],
+      "error": false
+    },
+    {
+      "view": "messages",
+      "width": 1024,
+      "overflow": 0,
+      "heading": "Tin nhắn đã lưu",
+      "top": 489,
+      "small": 32,
+      "controls": 43,
+      "firstSmall": [
+        "btn btn-ghost",
+        "SELECT",
+        "btn btn-primary",
+        "btn",
+        "tab "
+      ],
+      "error": false
+    },
+    {
+      "view": "messages",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "Tin nhắn đã lưu",
+      "top": 493,
+      "small": 32,
+      "controls": 43,
+      "firstSmall": [
+        "btn btn-ghost",
+        "SELECT",
+        "btn btn-primary",
+        "btn",
+        "tab "
+      ],
+      "error": false
+    },
+    {
+      "view": "media",
+      "width": 375,
+      "overflow": 0,
+      "heading": "Thư viện media",
+      "top": 827,
+      "small": 23,
+      "controls": 24,
+      "firstSmall": [
+        "nav-item",
+        "nav-item active",
+        "SELECT",
+        "btn btn-primary",
+        "btn"
+      ],
+      "error": false
+    },
+    {
+      "view": "media",
+      "width": 768,
+      "overflow": 0,
+      "heading": "Thư viện media",
+      "top": 597,
+      "small": 12,
+      "controls": 24,
+      "firstSmall": [
+        "SELECT",
+        "btn btn-primary",
+        "btn",
+        "tab ",
+        "tab active"
+      ],
+      "error": false
+    },
+    {
+      "view": "media",
+      "width": 1024,
+      "overflow": 0,
+      "heading": "Thư viện media",
+      "top": 489,
+      "small": 13,
+      "controls": 24,
+      "firstSmall": [
+        "btn btn-ghost",
+        "SELECT",
+        "btn btn-primary",
+        "btn",
+        "tab "
+      ],
+      "error": false
+    },
+    {
+      "view": "media",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "Thư viện media",
+      "top": 493,
+      "small": 13,
+      "controls": 24,
+      "firstSmall": [
+        "btn btn-ghost",
+        "SELECT",
+        "btn btn-primary",
+        "btn",
+        "tab "
+      ],
+      "error": false
+    },
+    {
+      "view": "members",
+      "width": 375,
+      "overflow": 0,
+      "heading": "Hồ sơ thành viên",
+      "top": 849,
+      "small": 31,
+      "controls": 36,
+      "firstSmall": [
+        "nav-item",
+        "nav-item active",
+        "SELECT",
+        "btn btn-primary",
+        "btn"
+      ],
+      "error": false
+    },
+    {
+      "view": "members",
+      "width": 768,
+      "overflow": 0,
+      "heading": "Hồ sơ thành viên",
+      "top": 620,
+      "small": 20,
+      "controls": 36,
+      "firstSmall": [
+        "SELECT",
+        "btn btn-primary",
+        "btn",
+        "tab ",
+        "tab active"
+      ],
+      "error": false
+    },
+    {
+      "view": "members",
+      "width": 1024,
+      "overflow": 0,
+      "heading": "Hồ sơ thành viên",
+      "top": 489,
+      "small": 21,
+      "controls": 36,
+      "firstSmall": [
+        "btn btn-ghost",
+        "SELECT",
+        "btn btn-primary",
+        "btn",
+        "tab "
+      ],
+      "error": false
+    },
+    {
+      "view": "members",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "Hồ sơ thành viên",
+      "top": 493,
+      "small": 21,
+      "controls": 36,
+      "firstSmall": [
+        "btn btn-ghost",
+        "SELECT",
+        "btn btn-primary",
+        "btn",
+        "tab "
+      ],
+      "error": false
+    },
+    {
+      "view": "chat",
+      "width": 375,
+      "overflow": 0,
+      "heading": "Chat kho dữ liệu",
+      "top": 934,
+      "small": 18,
+      "controls": 19,
+      "firstSmall": [
+        "nav-item active",
+        "nav-item",
+        "btn btn-ghost",
+        "SELECT",
+        "btn"
+      ],
+      "error": false
+    },
+    {
+      "view": "chat",
+      "width": 768,
+      "overflow": 0,
+      "heading": "Chat kho dữ liệu",
+      "top": 719,
+      "small": 6,
+      "controls": 19,
+      "firstSmall": [
+        "SELECT",
+        "btn",
+        "btn btn-primary"
+      ],
+      "error": false
+    },
+    {
+      "view": "chat",
+      "width": 1024,
+      "overflow": 0,
+      "heading": "Chat kho dữ liệu",
+      "top": 687,
+      "small": 7,
+      "controls": 19,
+      "firstSmall": [
+        "btn btn-ghost",
+        "SELECT",
+        "btn",
+        "btn btn-primary"
+      ],
+      "error": false
+    },
+    {
+      "view": "chat",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "Chat kho dữ liệu",
+      "top": 690,
+      "small": 7,
+      "controls": 19,
+      "firstSmall": [
+        "btn btn-ghost",
+        "SELECT",
+        "btn",
+        "btn btn-primary"
+      ],
+      "error": false
+    },
+    {
+      "view": "knowledge",
+      "width": 375,
+      "overflow": 0,
+      "heading": "Kho tri thức",
+      "top": 894,
+      "small": 31,
+      "controls": 41,
+      "firstSmall": [
+        "nav-item",
+        "nav-item active",
+        "btn btn-ghost",
+        "SELECT",
+        "btn btn-primary"
+      ],
+      "error": false
+    },
+    {
+      "view": "knowledge",
+      "width": 768,
+      "overflow": 0,
+      "heading": "Kho tri thức",
+      "top": 664,
+      "small": 19,
+      "controls": 41,
+      "firstSmall": [
+        "SELECT",
+        "btn btn-primary",
+        "btn",
+        "tab ",
+        "tab active"
+      ],
+      "error": false
+    },
+    {
+      "view": "knowledge",
+      "width": 1024,
+      "overflow": 0,
+      "heading": "Kho tri thức",
+      "top": 533,
+      "small": 20,
+      "controls": 41,
+      "firstSmall": [
+        "btn btn-ghost",
+        "SELECT",
+        "btn btn-primary",
+        "btn",
+        "tab "
+      ],
+      "error": false
+    },
+    {
+      "view": "knowledge",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "Kho tri thức",
+      "top": 537,
+      "small": 20,
+      "controls": 41,
+      "firstSmall": [
+        "btn btn-ghost",
+        "SELECT",
+        "btn btn-primary",
+        "btn",
+        "tab "
+      ],
+      "error": false
+    },
+    {
+      "view": "rag",
+      "width": 375,
+      "overflow": 0,
+      "heading": "Kiểm tra RAG",
+      "top": 871,
+      "small": 25,
+      "controls": 28,
+      "firstSmall": [
+        "nav-item",
+        "nav-item active",
+        "btn btn-ghost",
+        "SELECT",
+        "btn btn-primary"
+      ],
+      "error": false
+    },
+    {
+      "view": "rag",
+      "width": 768,
+      "overflow": 0,
+      "heading": "Kiểm tra RAG",
+      "top": 642,
+      "small": 13,
+      "controls": 28,
+      "firstSmall": [
+        "SELECT",
+        "btn btn-primary",
+        "btn",
+        "tab ",
+        "tab active"
+      ],
+      "error": false
+    },
+    {
+      "view": "rag",
+      "width": 1024,
+      "overflow": 0,
+      "heading": "Kiểm tra RAG",
+      "top": 533,
+      "small": 14,
+      "controls": 28,
+      "firstSmall": [
+        "btn btn-ghost",
+        "SELECT",
+        "btn btn-primary",
+        "btn",
+        "tab "
+      ],
+      "error": false
+    },
+    {
+      "view": "rag",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "Kiểm tra RAG",
+      "top": 537,
+      "small": 14,
+      "controls": 28,
+      "firstSmall": [
+        "btn btn-ghost",
+        "SELECT",
+        "btn btn-primary",
+        "btn",
+        "tab "
+      ],
+      "error": false
+    },
+    {
+      "view": "diagnostics",
+      "width": 375,
+      "overflow": 0,
+      "heading": "Chẩn đoán hệ thống",
+      "top": 849,
+      "small": 24,
+      "controls": 25,
+      "firstSmall": [
+        "nav-item",
+        "btn btn-ghost",
+        "SELECT",
+        "btn btn-primary",
+        "btn"
+      ],
+      "error": false
+    },
+    {
+      "view": "diagnostics",
+      "width": 768,
+      "overflow": 0,
+      "heading": "Chẩn đoán hệ thống",
+      "top": 620,
+      "small": 13,
+      "controls": 25,
+      "firstSmall": [
+        "SELECT",
+        "btn btn-primary",
+        "btn",
+        "tab active",
+        "tab "
+      ],
+      "error": false
+    },
+    {
+      "view": "diagnostics",
+      "width": 1024,
+      "overflow": 0,
+      "heading": "Chẩn đoán hệ thống",
+      "top": 489,
+      "small": 14,
+      "controls": 25,
+      "firstSmall": [
+        "btn btn-ghost",
+        "SELECT",
+        "btn btn-primary",
+        "btn",
+        "tab active"
+      ],
+      "error": false
+    },
+    {
+      "view": "diagnostics",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "Chẩn đoán hệ thống",
+      "top": 493,
+      "small": 14,
+      "controls": 25,
+      "firstSmall": [
+        "btn btn-ghost",
+        "SELECT",
+        "btn btn-primary",
+        "btn",
+        "tab active"
+      ],
+      "error": false
+    },
+    {
+      "view": "jobs",
+      "width": 375,
+      "overflow": 0,
+      "heading": "Tiến độ thu thập",
+      "top": 849,
+      "small": 24,
+      "controls": 24,
+      "firstSmall": [
+        "nav-item",
+        "nav-item active",
+        "btn btn-ghost",
+        "SELECT",
+        "btn btn-primary"
+      ],
+      "error": false
+    },
+    {
+      "view": "jobs",
+      "width": 768,
+      "overflow": 0,
+      "heading": "Tiến độ thu thập",
+      "top": 620,
+      "small": 12,
+      "controls": 24,
+      "firstSmall": [
+        "SELECT",
+        "btn btn-primary",
+        "btn",
+        "tab ",
+        "tab active"
+      ],
+      "error": false
+    },
+    {
+      "view": "jobs",
+      "width": 1024,
+      "overflow": 0,
+      "heading": "Tiến độ thu thập",
+      "top": 489,
+      "small": 13,
+      "controls": 24,
+      "firstSmall": [
+        "btn btn-ghost",
+        "SELECT",
+        "btn btn-primary",
+        "btn",
+        "tab "
+      ],
+      "error": false
+    },
+    {
+      "view": "jobs",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "Tiến độ thu thập",
+      "top": 493,
+      "small": 13,
+      "controls": 24,
+      "firstSmall": [
+        "btn btn-ghost",
+        "SELECT",
+        "btn btn-primary",
+        "btn",
+        "tab "
+      ],
+      "error": false
+    },
+    {
+      "view": "tasks",
+      "width": 375,
+      "overflow": 0,
+      "heading": "Trung tâm tác vụ",
+      "top": 369,
+      "small": 20,
+      "controls": 27,
+      "firstSmall": [
+        "nav-item",
+        "nav-item active",
+        "btn btn-ghost",
+        "INPUT",
+        "btn"
+      ],
+      "error": false
+    },
+    {
+      "view": "tasks",
+      "width": 768,
+      "overflow": 0,
+      "heading": "Trung tâm tác vụ",
+      "top": 232,
+      "small": 8,
+      "controls": 27,
+      "firstSmall": [
+        "INPUT",
+        "btn",
+        "SELECT"
+      ],
+      "error": false
+    },
+    {
+      "view": "tasks",
+      "width": 1024,
+      "overflow": 0,
+      "heading": "Trung tâm tác vụ",
+      "top": 215,
+      "small": 9,
+      "controls": 27,
+      "firstSmall": [
+        "btn btn-ghost",
+        "INPUT",
+        "btn",
+        "SELECT"
+      ],
+      "error": false
+    },
+    {
+      "view": "tasks",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "Trung tâm tác vụ",
+      "top": 219,
+      "small": 9,
+      "controls": 27,
+      "firstSmall": [
+        "btn btn-ghost",
+        "INPUT",
+        "btn",
+        "SELECT"
+      ],
+      "error": false
+    },
+    {
+      "view": "workflows",
+      "width": 375,
+      "overflow": 0,
+      "heading": "Quy trình",
+      "top": 478,
+      "small": 14,
+      "controls": 32,
+      "firstSmall": [
+        "nav-item",
+        "nav-item active",
+        "btn btn-ghost",
+        "SELECT",
+        "SUMMARY"
+      ],
+      "error": false
+    },
+    {
+      "view": "workflows",
+      "width": 768,
+      "overflow": 0,
+      "heading": "Quy trình",
+      "top": 341,
+      "small": 2,
+      "controls": 32,
+      "firstSmall": [
+        "SELECT",
+        "SUMMARY"
+      ],
+      "error": false
+    },
+    {
+      "view": "workflows",
+      "width": 1024,
+      "overflow": 0,
+      "heading": "Quy trình",
+      "top": 324,
+      "small": 3,
+      "controls": 32,
+      "firstSmall": [
+        "btn btn-ghost",
+        "SELECT",
+        "SUMMARY"
+      ],
+      "error": false
+    },
+    {
+      "view": "workflows",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "Quy trình",
+      "top": 328,
+      "small": 3,
+      "controls": 32,
+      "firstSmall": [
+        "btn btn-ghost",
+        "SELECT",
+        "SUMMARY"
+      ],
+      "error": false
+    },
+    {
+      "view": "config",
+      "width": 375,
+      "overflow": 0,
+      "heading": "Cấu hình hệ thống",
+      "top": 369,
+      "small": 12,
+      "controls": 12,
+      "firstSmall": [
+        "nav-item",
+        "nav-item active",
+        "btn btn-ghost"
+      ],
+      "error": false
+    },
+    {
+      "view": "config",
+      "width": 768,
+      "overflow": 0,
+      "heading": "Cấu hình hệ thống",
+      "top": 210,
+      "small": 0,
+      "controls": 12,
+      "firstSmall": [],
+      "error": false
+    },
+    {
+      "view": "config",
+      "width": 1024,
+      "overflow": 0,
+      "heading": "Cấu hình hệ thống",
+      "top": 215,
+      "small": 1,
+      "controls": 12,
+      "firstSmall": [
+        "btn btn-ghost"
+      ],
+      "error": false
+    },
+    {
+      "view": "config",
+      "width": 1440,
+      "overflow": 0,
+      "heading": "Cấu hình hệ thống",
+      "top": 219,
+      "small": 1,
+      "controls": 12,
+      "firstSmall": [
+        "btn btn-ghost"
+      ],
+      "error": false
+    }
+  ],
+  "errors": [],
+  "posts": []
+}

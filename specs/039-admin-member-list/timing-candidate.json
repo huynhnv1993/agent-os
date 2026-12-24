@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-16T19:54:22.792Z",
+  "image": "sha256:861895cd26c55f59198df1b53654fd93366d464b62df326edf4bdd84e6a83d9f",
+  "mode": "candidate",
+  "network": "none",
+  "readOnly": true,
+  "timing": {
+    "directoryMs": 1952,
+    "previewMs": 1221,
+    "pageMs": 29548
+  },
+  "groups": 34,
+  "pageCount": 13,
+  "scanned": 2598,
+  "unreadable": 0,
+  "limited": false,
+  "previewCount": 8,
+  "previewScanned": 64,
+  "previewUnreadable": 0,
+  "countsConsistent": true
+}

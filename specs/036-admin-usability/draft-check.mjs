@@ -1,0 +1,100 @@
+import assert from 'node:assert/strict';
+import path from 'node:path';
+
+export async function checkChatDraft({page,origin,qa,posts}){
+  const scope=page.locator('#archive-chat-scope'),input=page.locator('#archive-chat-question');
+  const first='91:-1001',second='91:-1002';
+  const sent=[];
+  let release,arrived;
+  const pending=()=>new Promise(resolve=>{arrived=resolve});
+  const intercept=async route=>{
+    const req=route.request();
+    if(req.method()!=='POST')return route.continue();
+    const body=req.postDataJSON();
+    sent.push(body.scope);
+    const response=await route.fetch();
+    await new Promise(resolve=>{release=resolve;arrived();});
+    await route.fulfill({response});
+  };
+  await page.route('**/api/chat',intercept);
+  await page.setViewportSize({width:375,height:812});
+  await page.goto(origin+'/#chat');
+  await scope.selectOption('all');
+  const avatar=page.getByRole('button',{name:'Avatar',exact:true});
+  assert.equal(await avatar.count(),0);
+  await scope.selectOption(first);
+  assert.equal(await scope.evaluate(el=>document.activeElement===el),true);
+  assert.equal(await page.locator('[data-chat-submit]').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight),true);
+  await avatar.click();
+  assert.equal(await input.inputValue(),'Avatar của ');
+  assert.equal(await input.evaluate(el=>document.activeElement===el),true);
+  await page.locator('[data-chat-submit]').click();
+  await page.locator('[data-chat-error]').filter({hasText:'Nhập tên'}).waitFor();
+  assert.deepEqual(posts,[]);
+  await input.fill('Avatar của @demo_1');
+  const prompt=page.waitForEvent('dialog').then(dialog=>dialog.dismiss());
+  await Promise.all([prompt,page.locator('[data-chat-example]').first().click()]);
+  assert.equal(await input.inputValue(),'Avatar của @demo_1');
+  assert.equal(await page.locator('[data-chat-error]').textContent(),'');
+  const ask=async question=>{
+    const receive=pending();
+    await input.fill(question);
+    await page.locator('[data-chat-submit]').click();
+    await receive;
+    assert.equal(await page.locator('.archive-chat-question p').last().innerText(),question);
+  };
+  try{
+    const draft='Câu hỏi tiếp theo về kế hoạch';
+    await ask('Avatar của @demo_1');
+    await input.fill(draft);
+    release();
+    await page.locator('.archive-chat-avatar img').waitFor();
+    const replies=page.locator('[data-chat-part=reply] p');
+    assert.equal(await input.inputValue(),draft);
+    assert.match(await replies.first().innerText(),/Minh Anh/);
+    await page.screenshot({path:path.join(qa,'chat-draft.jpg')});
+    await page.locator('.archive-chat-avatar a').click();
+    await page.locator('#image-viewer[open] a').waitFor();
+    assert.match(await page.locator('#image-title').innerText(),/Minh Anh/);
+    await page.locator('[data-close-image]').click();
+    assert.equal(await input.inputValue(),draft);
+    assert.equal(await page.locator('#image-viewer a[href]').count(),0);
+    await ask('Avatar của @demo_2');
+    await scope.selectOption(second);
+    await input.fill('Bản nháp của nhóm thứ hai');
+    const response=page.waitForResponse(r=>r.request().method()==='POST'&&new URL(r.url()).pathname==='/api/chat');
+    release();
+    await response;
+    assert.equal(await input.inputValue(),'Bản nháp của nhóm thứ hai');
+    assert.equal(await replies.count(),0);
+    await scope.selectOption(first);
+    await replies.filter({hasText:'Nam Hà'}).waitFor();
+    assert.equal(await input.inputValue(),'');
+    // A declined reset and a failed submit must both leave the draft available.
+    const draftText='Avatar của @demo_3';
+    await input.fill(draftText);
+    const dialog=page.waitForEvent('dialog').then(d=>d.dismiss());
+    await Promise.all([dialog,page.locator('[data-chat-new]').click()]);
+    assert.equal(await input.inputValue(),draftText);
+    await page.route('**/api/chat',route=>route.fulfill({status:503,json:{error:'Tạm ngừng nhận câu hỏi'}}),{times:1});
+    await page.locator('[data-chat-submit]').click();
+    await page.getByText('Tạm ngừng nhận câu hỏi',{exact:true}).waitFor();
+    assert.equal(await input.inputValue(),draftText);
+    await ask(draftText);
+    await scope.selectOption(second);
+    await scope.selectOption(first);
+    assert.equal(await input.inputValue(),'');
+    release();
+    await replies.filter({hasText:'Nguyễn An'}).waitFor();
+    assert.equal(await page.locator('.archive-chat-turn').count(),3);
+    assert.equal(await page.locator('[data-chat-submit]').isEnabled(),true);
+    await scope.selectOption(second);
+    assert.equal(await input.inputValue(),'Bản nháp của nhóm thứ hai');
+    assert.deepEqual(sent,[first,first,first]);
+    assert.deepEqual(posts,Array(4).fill('/api/chat'));
+    console.log('Draft, pending question and scope recovery OK');
+  }finally{
+    release?.();
+    await page.unroute('**/api/chat',intercept);
+  }
+}

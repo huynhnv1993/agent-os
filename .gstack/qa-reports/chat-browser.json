@@ -1,0 +1,22 @@
+{
+  "calls": 5,
+  "posts": [
+    "/api/chat",
+    "/api/chat",
+    "/api/chat",
+    "/api/chat",
+    "/api/chat",
+    "/api/chat"
+  ],
+  "overflow": 0,
+  "errors": [],
+  "expanded": true,
+  "stable": true,
+  "colors": [
+    "rgb(17, 45, 38)",
+    "rgb(240, 244, 242)"
+  ],
+  "scopeIsolation": true,
+  "followUp": true,
+  "cancel": true
+}

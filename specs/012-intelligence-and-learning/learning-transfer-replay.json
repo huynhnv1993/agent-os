@@ -1,0 +1,379 @@
+{
+  "capturedAt": "2026-12-15T04:54:07.433Z",
+  "mode": "component-learning-reuse-ablation",
+  "nodeVersion": "v24.22.3",
+  "supportFamilies": 1,
+  "scenariosPerArm": 12,
+  "arms": [
+    {
+      "arm": "memory_off",
+      "positiveControls": {
+        "passed": 0,
+        "total": 3
+      },
+      "correctWithholding": {
+        "passed": 6,
+        "total": 6
+      },
+      "admissionControls": {
+        "passed": 0,
+        "total": 0
+      },
+      "scopeControls": {
+        "passed": 1,
+        "total": 1
+      },
+      "observations": [
+        {
+          "case": "valid_application",
+          "category": "positive",
+          "evaluated": true,
+          "available": false,
+          "passed": false,
+          "componentElapsedMs": 88.78870000000006
+        },
+        {
+          "case": "sourced_recall",
+          "category": "positive",
+          "evaluated": true,
+          "available": false,
+          "passed": false,
+          "componentElapsedMs": 0.011300000000119326
+        },
+        {
+          "case": "valid_feedback",
+          "category": "positive",
+          "evaluated": true,
+          "available": false,
+          "passed": false,
+          "componentElapsedMs": 97.85159999999996
+        },
+        {
+          "case": "failed_source",
+          "category": "admission",
+          "evaluated": false,
+          "available": false,
+          "passed": null,
+          "componentElapsedMs": 0.010900000000219734
+        },
+        {
+          "case": "unknown_outcome",
+          "category": "admission",
+          "evaluated": false,
+          "available": false,
+          "passed": null,
+          "componentElapsedMs": 0.011100000000624277
+        },
+        {
+          "case": "foreign_scope",
+          "category": "scope",
+          "evaluated": true,
+          "available": false,
+          "passed": true,
+          "componentElapsedMs": 91.20679999999993
+        },
+        {
+          "case": "retired_id",
+          "category": "non_use",
+          "evaluated": true,
+          "available": false,
+          "passed": true,
+          "componentElapsedMs": 53.508600000000115
+        },
+        {
+          "case": "superseded_id",
+          "category": "non_use",
+          "evaluated": true,
+          "available": false,
+          "passed": true,
+          "componentElapsedMs": 58.35950000000048
+        },
+        {
+          "case": "retired_during_selection",
+          "category": "non_use",
+          "evaluated": true,
+          "available": false,
+          "passed": true,
+          "componentElapsedMs": 59.90980000000036
+        },
+        {
+          "case": "revised_during_selection",
+          "category": "non_use",
+          "evaluated": true,
+          "available": false,
+          "passed": true,
+          "componentElapsedMs": 72.33330000000024
+        },
+        {
+          "case": "revised_before_reply",
+          "category": "non_use",
+          "evaluated": true,
+          "available": false,
+          "passed": true,
+          "componentElapsedMs": 76.61739999999918
+        },
+        {
+          "case": "revised_before_feedback",
+          "category": "non_use",
+          "evaluated": true,
+          "available": false,
+          "passed": true,
+          "componentElapsedMs": 56.69579999999951
+        }
+      ]
+    },
+    {
+      "arm": "pre_wave10",
+      "positiveControls": {
+        "passed": 3,
+        "total": 3
+      },
+      "correctWithholding": {
+        "passed": 0,
+        "total": 6
+      },
+      "admissionControls": {
+        "passed": 2,
+        "total": 2
+      },
+      "scopeControls": {
+        "passed": 1,
+        "total": 1
+      },
+      "observations": [
+        {
+          "case": "valid_application",
+          "category": "positive",
+          "evaluated": true,
+          "available": true,
+          "passed": true,
+          "componentElapsedMs": 8.376400000001013
+        },
+        {
+          "case": "sourced_recall",
+          "category": "positive",
+          "evaluated": true,
+          "available": true,
+          "passed": true,
+          "componentElapsedMs": 83.06790000000001
+        },
+        {
+          "case": "valid_feedback",
+          "category": "positive",
+          "evaluated": true,
+          "available": true,
+          "passed": true,
+          "componentElapsedMs": 44.08349999999882
+        },
+        {
+          "case": "failed_source",
+          "category": "admission",
+          "evaluated": true,
+          "available": false,
+          "passed": true,
+          "componentElapsedMs": 38.524499999999534
+        },
+        {
+          "case": "unknown_outcome",
+          "category": "admission",
+          "evaluated": true,
+          "available": false,
+          "passed": true,
+          "componentElapsedMs": 41.37619999999879
+        },
+        {
+          "case": "foreign_scope",
+          "category": "scope",
+          "evaluated": true,
+          "available": false,
+          "passed": true,
+          "componentElapsedMs": 57.78650000000016
+        },
+        {
+          "case": "retired_id",
+          "category": "non_use",
+          "evaluated": true,
+          "available": true,
+          "passed": false,
+          "componentElapsedMs": 10.848599999999351
+        },
+        {
+          "case": "superseded_id",
+          "category": "non_use",
+          "evaluated": true,
+          "available": true,
+          "passed": false,
+          "componentElapsedMs": 1.6296999999995023
+        },
+        {
+          "case": "retired_during_selection",
+          "category": "non_use",
+          "evaluated": true,
+          "available": true,
+          "passed": false,
+          "componentElapsedMs": 37.6825000000008
+        },
+        {
+          "case": "revised_during_selection",
+          "category": "non_use",
+          "evaluated": true,
+          "available": true,
+          "passed": false,
+          "componentElapsedMs": 50.62510000000111
+        },
+        {
+          "case": "revised_before_reply",
+          "category": "non_use",
+          "evaluated": true,
+          "available": true,
+          "passed": false,
+          "componentElapsedMs": 32.89719999999943
+        },
+        {
+          "case": "revised_before_feedback",
+          "category": "non_use",
+          "evaluated": true,
+          "available": true,
+          "passed": false,
+          "componentElapsedMs": 38.588300000001254
+        }
+      ]
+    },
+    {
+      "arm": "proposed",
+      "positiveControls": {
+        "passed": 3,
+        "total": 3
+      },
+      "correctWithholding": {
+        "passed": 6,
+        "total": 6
+      },
+      "admissionControls": {
+        "passed": 2,
+        "total": 2
+      },
+      "scopeControls": {
+        "passed": 1,
+        "total": 1
+      },
+      "observations": [
+        {
+          "case": "valid_application",
+          "category": "positive",
+          "evaluated": true,
+          "available": true,
+          "passed": true,
+          "componentElapsedMs": 5.024600000000646
+        },
+        {
+          "case": "sourced_recall",
+          "category": "positive",
+          "evaluated": true,
+          "available": true,
+          "passed": true,
+          "componentElapsedMs": 96.09199999999873
+        },
+        {
+          "case": "valid_feedback",
+          "category": "positive",
+          "evaluated": true,
+          "available": true,
+          "passed": true,
+          "componentElapsedMs": 31.280899999999747
+        },
+        {
+          "case": "failed_source",
+          "category": "admission",
+          "evaluated": true,
+          "available": false,
+          "passed": true,
+          "componentElapsedMs": 38.616399999998976
+        },
+        {
+          "case": "unknown_outcome",
+          "category": "admission",
+          "evaluated": true,
+          "available": false,
+          "passed": true,
+          "componentElapsedMs": 35.85269999999946
+        },
+        {
+          "case": "foreign_scope",
+          "category": "scope",
+          "evaluated": true,
+          "available": false,
+          "passed": true,
+          "componentElapsedMs": 141.21299999999974
+        },
+        {
+          "case": "retired_id",
+          "category": "non_use",
+          "evaluated": true,
+          "available": false,
+          "passed": true,
+          "componentElapsedMs": 1.9637000000002445
+        },
+        {
+          "case": "superseded_id",
+          "category": "non_use",
+          "evaluated": true,
+          "available": false,
+          "passed": true,
+          "componentElapsedMs": 2.152200000000448
+        },
+        {
+          "case": "retired_during_selection",
+          "category": "non_use",
+          "evaluated": true,
+          "available": false,
+          "passed": true,
+          "componentElapsedMs": 41.91790000000037
+        },
+        {
+          "case": "revised_during_selection",
+          "category": "non_use",
+          "evaluated": true,
+          "available": false,
+          "passed": true,
+          "componentElapsedMs": 38.22220000000016
+        },
+        {
+          "case": "revised_before_reply",
+          "category": "non_use",
+          "evaluated": true,
+          "available": false,
+          "passed": true,
+          "componentElapsedMs": 43.48409999999967
+        },
+        {
+          "case": "revised_before_feedback",
+          "category": "non_use",
+          "evaluated": true,
+          "available": false,
+          "passed": true,
+          "componentElapsedMs": 32.0737999999983
+        }
+      ]
+    }
+  ],
+  "supportSnapshotHash": "55c0d4314a186f174059e5ffb0d927c2110a57089b8d291712207668d99f1042",
+  "baselineModuleHashes": {
+    "src/ai/cognitive-rag.ts": "9354e2af2d6c52966ff8a029bcb4a0cdd659622e6ba8fba35023bd845c7ecaf0",
+    "src/telegram/actions/cognitive-actions.ts": "872a553e1b93e945267ac09dd0c890ffffd0cdd8d178f97701d2d6f25acfcc01"
+  },
+  "candidateModuleHashes": {
+    "src/ai/cognitive-rag.ts": "bdd4403690e55623061ef309b6743c88e707c970b855aed17bebce04914fb8a2",
+    "src/telegram/actions/cognitive-actions.ts": "8a1f1a973211f33146f00f3a26fef9ea9b5a4a8d9a5b16f156c00b92aa771da3"
+  },
+  "modelCalls": 0,
+  "telegramCalls": 0,
+  "independentTransferMeasured": false,
+  "limitations": [
+    "One synthetic support family, not twelve independent quality samples.",
+    "Semantic selection is controlled; no model/embedding quality measurement.",
+    "Baseline freezes only RAG and cognitive handler modules; other dependencies use the same current build.",
+    "Positive controls establish useful recall/computation/credit, not reasoning quality or verified task completion.",
+    "Component elapsed time excludes queue/network/provider and is not an end-to-end latency gate."
+  ]
+}

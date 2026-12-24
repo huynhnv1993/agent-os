@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-15",
+  "baselineFiles": 394,
+  "changed": [
+    "src/ai/cognitive-rag.ts",
+    "src/security/safe-fetch.ts",
+    "src/telegram/actions/intelligence-actions.ts",
+    "src/telegram/ai-query-pipeline.ts",
+    "tests/e2e-ai-pipeline.test.ts",
+    "tests/expression-service.test.ts",
+    "tests/safe-fetch.test.ts",
+    "tests/web-source-recovery.test.ts",
+    "docs/architecture/2026-12-14-contextual-agent-review.md",
+    "docs/architecture/2026-12-14-face-photo-retrieval-incident.md",
+    "docs/architecture/2026-12-14-media-request-contract-proposal.md",
+    "docs/architecture/2026-12-14-tools-rag-roadmap.md",
+    "docs/architecture/2026-12-15-system-review.md",
+    "specs/012-intelligence-and-learning/correction-retraction.md",
+    "specs/012-intelligence-and-learning/plan.md",
+    "specs/012-intelligence-and-learning/remaining-plan.md",
+    "specs/012-intelligence-and-learning/tasks.md",
+    "specs/012-intelligence-and-learning/verification.md",
+    "README.md",
+    "ARCHITECTURE.md"
+  ],
+  "unexpected": [],
+  "missing": [],
+  "runtimeFiles": [
+    "src/security/safe-fetch.ts",
+    "src/security/pinned-http.ts",
+    "src/ai/cognitive-rag.ts",
+    "src/ai/research-evidence.ts",
+    "src/telegram/ai-query-pipeline.ts",
+    "src/telegram/actions/intelligence-actions.ts"
+  ],
+  "testFiles": [
+    "tests/safe-fetch.test.ts",
+    "tests/pinned-http.test.ts",
+    "tests/research-evidence.test.ts",
+    "tests/e2e-ai-pipeline.test.ts",
+    "tests/web-source-recovery.test.ts",
+    "tests/expression-service.test.ts"
+  ],
+  "newFiles": [
+    "src/security/pinned-http.ts",
+    "src/ai/research-evidence.ts",
+    "tests/pinned-http.test.ts",
+    "tests/research-evidence.test.ts",
+    "specs/012-intelligence-and-learning/code-wave13.md",
+    "specs/012-intelligence-and-learning/pending-decisions.md",
+    "specs/012-intelligence-and-learning/verify-wave13.mjs"
+  ],
+  "checkedLinks": 240,
+  "missingLinks": [],
+  "completed": 22,
+  "open": 11,
+  "openTasks": [
+    "T007",
+    "T018",
+    "T021",
+    "T022",
+    "T024",
+    "T025",
+    "T026",
+    "T030",
+    "T031",
+    "T032",
+    "T033"
+  ],
+  "tests": {
+    "total": 234,
+    "passed": 234,
+    "failed": 0,
+    "pending": 0,
+    "files": 18,
+    "success": true
+  },
+  "typecheck": "PASS; session 11122 exit 0",
+  "build": "PASS; session 11122 exit 0",
+  "whitespace": {
+    "exitCode": 0,
+    "errors": "",
+    "newFiles": []
+  },
+  "bot": "created running=false",
+  "botInspectionExitCode": 0,
+  "unchangedBaselineFiles": 374,
+  "sourceHashes": {
+    "src/security/safe-fetch.ts": "b399f1d4f1c7f8305efa284222550a58319036ab3592bbbad0f089bdb225f35c",
+    "src/security/pinned-http.ts": "25940e7e23e3c8e57885cb710199c88bfd32f3d360554f882fdb4cf3342e241e",
+    "src/ai/cognitive-rag.ts": "703c99a7941008510f03ed3b83a1db7830d75b1f62e1aff8c4bd4e1a07935820",
+    "src/ai/research-evidence.ts": "432745c75139c88db869f0cc5510db884477c7a0acf07ac9467a3fb3cc939c18",
+    "src/telegram/ai-query-pipeline.ts": "29fbcf68b32d876472486f397d7e941e275090d2af5ce5bbd77b04f72449fd88",
+    "src/telegram/actions/intelligence-actions.ts": "ea80a52145e90a3a71c7f197a72f3810d855ccb075b4196ab6f21b135cb33814",
+    "tests/safe-fetch.test.ts": "c59eb534fa75c49e339ec412172e0f16be44821a2d6dd3c317759ee964809a2f",
+    "tests/pinned-http.test.ts": "ab888fec0aeadcf6144a268532089fc6bf4d9d4ff73dd2b676f0d3ed488e2b03",
+    "tests/research-evidence.test.ts": "c198a6cd27272578f4f8485d602bb61054b3b192cd77b438bb5811a4824b7f1b",
+    "tests/e2e-ai-pipeline.test.ts": "a9ac92d7f810aee562042da2c3750eaf2e90062033bbd09cd53a55c84f0115dc",
+    "tests/web-source-recovery.test.ts": "4736449c50a46a7e4a340a1569799b85aca2b65ec1cb88632ec458103a3518f6",
+    "tests/expression-service.test.ts": "61dff0e8f9d93d1d72097f48051fe632dfa570357b67705a731e32056d30422b"
+  },
+  "limits": [
+    "Controlled native request fixtures; no live TLS/provider acceptance",
+    "No model/human or independent transfer evidence",
+    "T021/T026 partial; pending decisions documented",
+    "No schema, constitution, package, production config, Git history or deployment changes"
+  ],
+  "allChecksPassed": true
+}

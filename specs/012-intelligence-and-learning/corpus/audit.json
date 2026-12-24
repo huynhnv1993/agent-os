@@ -1,0 +1,31 @@
+{
+  "corpusHash": "d5417480e0a26d31e1fe17dee5008fc8c01321a7afaf7bbacdbd4d73df646d84",
+  "families": 120,
+  "counts": {
+    "development": {
+      "evidence": 14,
+      "correction": 8,
+      "learning": 12,
+      "context": 12,
+      "interaction": 14,
+      "fault": 10,
+      "diversity": 8,
+      "capability": 2
+    },
+    "heldout": {
+      "context": 8,
+      "interaction": 6,
+      "evidence": 6,
+      "learning": 8,
+      "correction": 4,
+      "diversity": 4,
+      "fault": 2,
+      "capability": 2
+    }
+  },
+  "futureSourcesExcluded": 1,
+  "errors": [],
+  "nearDuplicates": [],
+  "contextualHeldout": 24,
+  "limitation": "Synthetic scenarios; lexical shingles do not establish semantic independence or model quality."
+}

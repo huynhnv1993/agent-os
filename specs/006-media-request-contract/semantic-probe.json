@@ -1,0 +1,127 @@
+{
+  "checkedAt": "2026-12-14T06:04:05.176Z",
+  "model": "gpt-6-sol",
+  "passed": true,
+  "count": 6,
+  "externalPosts": 0,
+  "results": [
+    {
+      "id": "face",
+      "passed": true,
+      "durationMs": 2427,
+      "actions": [
+        "find_media"
+      ],
+      "contract": {
+        "subjects": [
+          {
+            "kind": "person",
+            "name": "@niko_fixture"
+          }
+        ],
+        "sender": null,
+        "outputKind": "face"
+      }
+    },
+    {
+      "id": "role-correction",
+      "passed": true,
+      "durationMs": 1932,
+      "actions": [
+        "find_media"
+      ],
+      "contract": {
+        "subjects": [
+          {
+            "kind": "person",
+            "name": "@niko_fixture"
+          }
+        ],
+        "sender": null,
+        "outputKind": "face"
+      }
+    },
+    {
+      "id": "sender",
+      "passed": true,
+      "durationMs": 1896,
+      "actions": [
+        "find_media"
+      ],
+      "contract": {
+        "subjects": [],
+        "sender": {
+          "include": {
+            "kind": "person",
+            "name": "@niko_fixture"
+          },
+          "exclude": []
+        },
+        "outputKind": "original"
+      }
+    },
+    {
+      "id": "alias",
+      "passed": true,
+      "durationMs": 2093,
+      "actions": [
+        "find_media"
+      ],
+      "contract": {
+        "subjects": [
+          {
+            "kind": "person",
+            "name": "@niko_fixture"
+          }
+        ],
+        "sender": null,
+        "outputKind": "face"
+      }
+    },
+    {
+      "id": "contextual-correction",
+      "passed": true,
+      "durationMs": 2441,
+      "actions": [
+        "find_media"
+      ],
+      "contract": {
+        "subjects": [
+          {
+            "kind": "person",
+            "name": "@niko_fixture"
+          }
+        ],
+        "sender": null,
+        "outputKind": "face"
+      }
+    },
+    {
+      "id": "explicit-exclusion",
+      "passed": true,
+      "durationMs": 2561,
+      "actions": [
+        "find_media"
+      ],
+      "contract": {
+        "subjects": [
+          {
+            "kind": "person",
+            "name": "@niko_fixture"
+          }
+        ],
+        "sender": {
+          "include": null,
+          "exclude": [
+            {
+              "kind": "person",
+              "name": "@niko_fixture"
+            }
+          ]
+        },
+        "outputKind": "original"
+      }
+    }
+  ],
+  "limitation": "Six synthetic semantic-planning probes, not biometric accuracy or live Telegram end-to-end evidence."
+}

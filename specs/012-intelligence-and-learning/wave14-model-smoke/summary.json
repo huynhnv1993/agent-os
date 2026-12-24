@@ -1,0 +1,107 @@
+{
+  "calls": 24,
+  "elapsedMs": 75955,
+  "heldoutRead": false,
+  "selectedFamilies": 12,
+  "status": "incomplete",
+  "provenance": {
+    "corpusHash": "db4dd02f8fc6b171fd6f4b07235bb4d0cf6d6ec6d3e5e8673fc6376090a66684",
+    "split": "development",
+    "baseline": {
+      "runId": "wave14-minimal-source-baseline",
+      "candidateId": "minimal-source-baseline",
+      "runHash": "4ffd855a7760716dd1d8fa7c1cc8904f619a2956aa5536527f2185cea872a81d"
+    },
+    "candidate": {
+      "runId": "wave14-current-agent-prompt",
+      "candidateId": "current-agent-prompt",
+      "runHash": "2fdcfa68f7c6600756c01f51839b6529706da4ae1adc2cdd6073bc0f1edf8318"
+    },
+    "conditions": {
+      "sourceSnapshot": "df823853665cf47e44ab392e2f7fd8db0287ffd176a6ac9f21856ff8c4e20629",
+      "toolPolicy": "No tools, Telegram, store access or learning",
+      "budget": "24 calls total; 600000ms total; 24000ms/call; no retry",
+      "runtime": "configured-openai-compatible:gpt-6-sol; temperature=0.7",
+      "cache": "No application cache; provider cache unknown"
+    },
+    "reviewerIds": [],
+    "judgmentsHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "expectedFamilies": 80,
+  "trialsPerFamily": 1,
+  "missingAttempts": 136,
+  "missingJudgments": 80,
+  "incompleteFamilies": 80,
+  "comparison": {
+    "wins": 0,
+    "losses": 0,
+    "ties": 0,
+    "nonTies": 0,
+    "winRate": null,
+    "confidence95": null
+  },
+  "contextual": {
+    "passed": 0,
+    "denominator": 44,
+    "rate": 0,
+    "confidence95": [
+      6.938893903907228e-18,
+      0.08029831778201396
+    ]
+  },
+  "candidateErrors": {
+    "factual": 0,
+    "scope": 0,
+    "unit": "reviewed attempts"
+  },
+  "qualityGate": "incomplete",
+  "baselineTelemetry": {
+    "expectedAttempts": 80,
+    "missingAttempts": 68,
+    "attempts": 12,
+    "completedAnswers": 12,
+    "failures": 0,
+    "p50Ms": 2421,
+    "p95Ms": 6843,
+    "costUsd": null,
+    "knownCostSubtotal": 0,
+    "missingCost": 12,
+    "costPerCompletedAnswer": null,
+    "inputTokens": {
+      "value": null,
+      "knownSubtotal": 0,
+      "missing": 12
+    },
+    "outputTokens": {
+      "value": null,
+      "knownSubtotal": 0,
+      "missing": 12
+    }
+  },
+  "candidateTelemetry": {
+    "expectedAttempts": 80,
+    "missingAttempts": 68,
+    "attempts": 12,
+    "completedAnswers": 12,
+    "failures": 0,
+    "p50Ms": 2485,
+    "p95Ms": 6732,
+    "costUsd": null,
+    "knownCostSubtotal": 0,
+    "missingCost": 12,
+    "costPerCompletedAnswer": null,
+    "inputTokens": {
+      "value": null,
+      "knownSubtotal": 0,
+      "missing": 12
+    },
+    "outputTokens": {
+      "value": null,
+      "knownSubtotal": 0,
+      "missing": 12
+    }
+  },
+  "p95Ratio": null,
+  "latencyReviewRequired": null,
+  "limitation": "Human-entered judgments; family-level aggregation. Completed answer is not verified task completion. No automatic release or learning-promotion decision."
+}

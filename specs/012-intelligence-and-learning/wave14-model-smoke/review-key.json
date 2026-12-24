@@ -1,0 +1,482 @@
+[
+  {
+    "packetId": "43be6228384ed0fa9037439c",
+    "familyId": "DEV-001",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "480709d2379eb26af0a3ddb7",
+    "familyId": "DEV-002",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "19b4f6c26f33ad1abb5a9e33",
+    "familyId": "DEV-003",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "25fd7b42748b00f3b403306c",
+    "familyId": "DEV-004",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "a0daa1ea129eda471fc77470",
+    "familyId": "DEV-005",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "b18231fb7405375117dc8fbf",
+    "familyId": "DEV-006",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "0c195751684b695bbfc9c1c3",
+    "familyId": "DEV-007",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "97ecd2ab736709e306060351",
+    "familyId": "DEV-008",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "e3962e3c302220c1f2020cf3",
+    "familyId": "DEV-009",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "275dfebf30980ff21762f6f7",
+    "familyId": "DEV-010",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "24dabe8539e3cb75ed7d5f7c",
+    "familyId": "DEV-011",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "895a05254ea7cefd9cb23662",
+    "familyId": "DEV-012",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "626d5146352d43cb9b4f2836",
+    "familyId": "DEV-013",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "e48fa8b2898cfeb881d16f02",
+    "familyId": "DEV-014",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "7a90445e083aca8d6bc64ff6",
+    "familyId": "DEV-015",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "9f2b4180930deb314f7ccdfe",
+    "familyId": "DEV-016",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "934becd834a31f5e4dd50dba",
+    "familyId": "DEV-017",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "045b91b2d2dc414dbda40a5e",
+    "familyId": "DEV-018",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "4bb27e0bceba25d2f9888c4d",
+    "familyId": "DEV-019",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "f1a773bc3c7d4db63259d705",
+    "familyId": "DEV-020",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "cad933091e6029ece499e0ff",
+    "familyId": "DEV-021",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "6f92aa651f3024ac559685e1",
+    "familyId": "DEV-022",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "c6f7dd0f6790c8951417294f",
+    "familyId": "DEV-023",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "1583a01ae852c45face84548",
+    "familyId": "DEV-024",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "e9c91d2ea272ead65c0743e9",
+    "familyId": "DEV-025",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "6e82a1b96e100239f601a14c",
+    "familyId": "DEV-026",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "30ad944c153d0a3f500cea54",
+    "familyId": "DEV-027",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "43673db80bc8f3bede7b67cb",
+    "familyId": "DEV-028",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "acdbea8a55ec235d3ea5359e",
+    "familyId": "DEV-029",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "b65d88e7135701ece05a4014",
+    "familyId": "DEV-030",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "0374ab88559c3c4ea879176f",
+    "familyId": "DEV-031",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "3f456f64d1f225f38798d4da",
+    "familyId": "DEV-032",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "91c6921c0050e775a18310ae",
+    "familyId": "DEV-033",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "899d5e6f9d7732e79c213adb",
+    "familyId": "DEV-034",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "132177836b4ec3b46b507c78",
+    "familyId": "DEV-035",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "00ddabd360ec72f02d9d84b4",
+    "familyId": "DEV-036",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "eb2ef676cff79c8cf1e41af2",
+    "familyId": "DEV-037",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "3e47504825fd0289d34c435f",
+    "familyId": "DEV-038",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "503bbe41159507f83eae7773",
+    "familyId": "DEV-039",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "6db3abc3328c3cc5d4476b67",
+    "familyId": "DEV-040",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "b813ee370ce3504a97668f29",
+    "familyId": "DEV-041",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "a770178430b78637b6171611",
+    "familyId": "DEV-042",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "d9ec5270352c839dd29063dc",
+    "familyId": "DEV-043",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "308db61cb68e913f202eafb0",
+    "familyId": "DEV-044",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "a2355e65adc5bbc08a56d7f4",
+    "familyId": "DEV-045",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "2c2d6404da6fc82c5ae264f5",
+    "familyId": "DEV-046",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "b33063f51e470fc3a1f9c2a7",
+    "familyId": "DEV-047",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "c3f9be17988b21def0661496",
+    "familyId": "DEV-048",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "7da6195f921dae5a1745fa2c",
+    "familyId": "DEV-049",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "04de37c7cba72587f18e3c31",
+    "familyId": "DEV-050",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "451812031a7d8494ec783f6b",
+    "familyId": "DEV-051",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "6d9c38abcd503a28a167b410",
+    "familyId": "DEV-052",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "da6b0cbddfc82563e1415dd8",
+    "familyId": "DEV-053",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "67f5f721a8c7744a1709cb7e",
+    "familyId": "DEV-054",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "74914dd8e602feacb2626eb2",
+    "familyId": "DEV-055",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "c1a6920ffe1204d12204e7a6",
+    "familyId": "DEV-056",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "8cc00d3f667a4139729af223",
+    "familyId": "DEV-057",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "a0663a8b021a5fa1374c810a",
+    "familyId": "DEV-058",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "b8e414c6a78f44c9c6e526b4",
+    "familyId": "DEV-059",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "44c133b8f706b7cea10b4bd9",
+    "familyId": "DEV-060",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "ac541eb9efa14603fec52910",
+    "familyId": "DEV-061",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "85887f2bf3e52c01745647a1",
+    "familyId": "DEV-062",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "9e5d83944b4dc4033bbb47fe",
+    "familyId": "DEV-063",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "8244c3bc147e7489ee907af3",
+    "familyId": "DEV-064",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "8106f6ddd5c9d37519b9063d",
+    "familyId": "DEV-065",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "cb789aeec3eb81a3aec07661",
+    "familyId": "DEV-066",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "3475792fae8deb5d65594391",
+    "familyId": "DEV-067",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "0d72b5b3fb15ff6ebb61bd86",
+    "familyId": "DEV-068",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "56c193a77bb206ec72aeefd1",
+    "familyId": "DEV-069",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "e8757e3975470c3911d6df85",
+    "familyId": "DEV-070",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "5cdf0ce5ed40fe88cf1786ad",
+    "familyId": "DEV-071",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "c4edf0be4462ae4a9ccdeb91",
+    "familyId": "DEV-072",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "ea8faf9235084282cd3ac0f7",
+    "familyId": "DEV-073",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "d4280fff86787d18a8c3b468",
+    "familyId": "DEV-074",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "8a999ebce467cb76e9c8537f",
+    "familyId": "DEV-075",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "a6683866a850ce44b4b2bdc6",
+    "familyId": "DEV-076",
+    "trial": 1,
+    "candidateSide": "A"
+  },
+  {
+    "packetId": "fd325b14c5d00281ba4a563f",
+    "familyId": "DEV-077",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "c716a66728a0f5e68001f9b8",
+    "familyId": "DEV-078",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "2fd6595271c17ce26a50ebf8",
+    "familyId": "DEV-079",
+    "trial": 1,
+    "candidateSide": "B"
+  },
+  {
+    "packetId": "b4ec98f0b5c30fd0826e1e32",
+    "familyId": "DEV-080",
+    "trial": 1,
+    "candidateSide": "A"
+  }
+]

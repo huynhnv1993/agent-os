@@ -1,0 +1,2472 @@
+{
+  "observedAt": "2026-12-15T13:19:20.282Z",
+  "mode": "read-only-no-provider-no-publication",
+  "groupCount": 34,
+  "enabledGroupVisible": true,
+  "totals": {
+    "messages": 6472,
+    "savedMedia": 240,
+    "pendingMedia": 526,
+    "assets": 72,
+    "links": 55,
+    "profiles": 13
+  },
+  "ragProbe": {
+    "hits": 10,
+    "trace": [
+      {
+        "id": "normalize",
+        "status": "done",
+        "count": 2,
+        "detail": "Chuẩn hóa từ khóa và đọc các hiệu chỉnh kiến thức.",
+        "durationMs": 15.98
+      },
+      {
+        "id": "knowledge",
+        "status": "done",
+        "count": 5,
+        "detail": "Đã tìm KB đang hiệu lực, confidence >= 0.75.",
+        "durationMs": 3.15
+      },
+      {
+        "id": "qa",
+        "status": "done",
+        "count": 5,
+        "detail": "Đã tìm Q&A, loại thành viên từ chối phân tích.",
+        "durationMs": 4.84
+      },
+      {
+        "id": "decisions",
+        "status": "done",
+        "count": 0,
+        "detail": "Đã lọc quyết định còn mở theo từ khóa.",
+        "durationMs": 1.27
+      },
+      {
+        "id": "documents",
+        "status": "done",
+        "count": 3,
+        "detail": "Đã tìm đoạn tài liệu, link và ghi chú ảnh.",
+        "durationMs": 4
+      },
+      {
+        "id": "vector",
+        "status": "skipped",
+        "count": 0,
+        "detail": "Lượt này không cung cấp vector câu hỏi; không chạy tìm kiếm ngữ nghĩa.",
+        "durationMs": 0.09
+      },
+      {
+        "id": "rank",
+        "status": "done",
+        "count": 10,
+        "detail": "Xếp hạng 13 ứng viên theo RRF, trọng số nguồn, độ mới và độ tin cậy.",
+        "durationMs": 3.93
+      },
+      {
+        "id": "context",
+        "status": "done",
+        "count": 3662,
+        "durationMs": 6.58,
+        "detail": "Đóng gói bằng chứng theo giới hạn 4.000 ký tự; chỉ xem thử, chưa gửi tới model."
+      },
+      {
+        "id": "generation",
+        "status": "skipped",
+        "durationMs": 0,
+        "count": 0,
+        "detail": "Chế độ kiểm thử chỉ đọc: không gọi model, không gửi Telegram, không ghi học hỏi."
+      },
+      {
+        "id": "publication",
+        "status": "skipped",
+        "durationMs": 0,
+        "count": 0,
+        "detail": "Chế độ kiểm thử chỉ đọc: không gọi model, không gửi Telegram, không ghi học hỏi."
+      },
+      {
+        "id": "learning",
+        "status": "skipped",
+        "durationMs": 0,
+        "count": 0,
+        "detail": "Chế độ kiểm thử chỉ đọc: không gọi model, không gửi Telegram, không ghi học hỏi."
+      }
+    ]
+  },
+  "groups": [
+    {
+      "chatId": -1003734473873,
+      "archived": true,
+      "messages": 400,
+      "media": {
+        "saved": 0,
+        "pending": 73,
+        "deferred": 0,
+        "unavailable": 1
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -1003902002661,
+      "archived": true,
+      "messages": 400,
+      "media": {
+        "saved": 39,
+        "pending": 0,
+        "deferred": 0,
+        "unavailable": 1
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -1001654386588,
+      "archived": true,
+      "messages": 302,
+      "media": {
+        "saved": 1,
+        "pending": 28,
+        "deferred": 0,
+        "unavailable": 2
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -1005649591513,
+      "archived": true,
+      "messages": 301,
+      "media": {
+        "saved": 0,
+        "pending": 24,
+        "deferred": 0,
+        "unavailable": 2
+      },
+      "rag": {
+        "totalEmbeddings": 342,
+        "kbCount": 24,
+        "qaCount": 136,
+        "decisionCount": 7,
+        "docChunkCount": 113,
+        "imageNoteCount": 2
+      },
+      "knowledge": {
+        "assets": 33,
+        "links": 19
+      },
+      "memberRows": 4,
+      "profiles": 3,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "observed"
+        },
+        {
+          "id": "extraction",
+          "status": "observed"
+        },
+        {
+          "id": "decisions",
+          "status": "observed"
+        },
+        {
+          "id": "index",
+          "status": "observed"
+        },
+        {
+          "id": "graph",
+          "status": "observed"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -1002372586536,
+      "archived": true,
+      "messages": 300,
+      "media": {
+        "saved": 6,
+        "pending": 0,
+        "deferred": 0,
+        "unavailable": 3
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -4023504511,
+      "archived": true,
+      "messages": 300,
+      "media": {
+        "saved": 20,
+        "pending": 25,
+        "deferred": 0,
+        "unavailable": 1
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -4030232691,
+      "archived": true,
+      "messages": 300,
+      "media": {
+        "saved": 0,
+        "pending": 38,
+        "deferred": 0,
+        "unavailable": 8
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -4220631493,
+      "archived": true,
+      "messages": 300,
+      "media": {
+        "saved": 0,
+        "pending": 0,
+        "deferred": 0,
+        "unavailable": 1
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -4262626354,
+      "archived": true,
+      "messages": 300,
+      "media": {
+        "saved": 20,
+        "pending": 151,
+        "deferred": 0,
+        "unavailable": 0
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -4530478786,
+      "archived": true,
+      "messages": 300,
+      "media": {
+        "saved": 0,
+        "pending": 0,
+        "deferred": 0,
+        "unavailable": 0
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -4643129874,
+      "archived": true,
+      "messages": 300,
+      "media": {
+        "saved": 20,
+        "pending": 5,
+        "deferred": 0,
+        "unavailable": 3
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -5249724792,
+      "archived": true,
+      "messages": 300,
+      "media": {
+        "saved": 0,
+        "pending": 54,
+        "deferred": 0,
+        "unavailable": 13
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -5291402059,
+      "archived": true,
+      "messages": 300,
+      "media": {
+        "saved": 11,
+        "pending": 0,
+        "deferred": 0,
+        "unavailable": 1
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -947207212,
+      "archived": true,
+      "messages": 300,
+      "media": {
+        "saved": 20,
+        "pending": 13,
+        "deferred": 0,
+        "unavailable": 3
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -953539364,
+      "archived": true,
+      "messages": 300,
+      "media": {
+        "saved": 0,
+        "pending": 16,
+        "deferred": 0,
+        "unavailable": 8
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -996549794,
+      "archived": true,
+      "messages": 300,
+      "media": {
+        "saved": 0,
+        "pending": 35,
+        "deferred": 0,
+        "unavailable": 4
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -5293061693,
+      "archived": true,
+      "messages": 282,
+      "media": {
+        "saved": 0,
+        "pending": 37,
+        "deferred": 0,
+        "unavailable": 4
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -967456881,
+      "archived": true,
+      "messages": 257,
+      "media": {
+        "saved": 19,
+        "pending": 13,
+        "deferred": 1,
+        "unavailable": 2
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -1003944555192,
+      "archived": true,
+      "messages": 156,
+      "media": {
+        "saved": 28,
+        "pending": 3,
+        "deferred": 0,
+        "unavailable": 3
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -5570670528,
+      "archived": true,
+      "messages": 146,
+      "media": {
+        "saved": 12,
+        "pending": 0,
+        "deferred": 0,
+        "unavailable": 1
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -804478535,
+      "archived": true,
+      "messages": 138,
+      "media": {
+        "saved": 9,
+        "pending": 0,
+        "deferred": 0,
+        "unavailable": 0
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -4640855834,
+      "archived": true,
+      "messages": 99,
+      "media": {
+        "saved": 0,
+        "pending": 10,
+        "deferred": 0,
+        "unavailable": 0
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -4087478038,
+      "archived": true,
+      "messages": 67,
+      "media": {
+        "saved": 6,
+        "pending": 0,
+        "deferred": 0,
+        "unavailable": 0
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -4089907784,
+      "archived": true,
+      "messages": 66,
+      "media": {
+        "saved": 6,
+        "pending": 0,
+        "deferred": 0,
+        "unavailable": 1
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -5330679576,
+      "archived": true,
+      "messages": 62,
+      "media": {
+        "saved": 2,
+        "pending": 0,
+        "deferred": 0,
+        "unavailable": 2
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -1001907231589,
+      "archived": true,
+      "messages": 57,
+      "media": {
+        "saved": 8,
+        "pending": 0,
+        "deferred": 0,
+        "unavailable": 0
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -4020310538,
+      "archived": true,
+      "messages": 40,
+      "media": {
+        "saved": 5,
+        "pending": 0,
+        "deferred": 0,
+        "unavailable": 2
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -4567472612,
+      "archived": true,
+      "messages": 29,
+      "media": {
+        "saved": 3,
+        "pending": 0,
+        "deferred": 0,
+        "unavailable": 0
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -5290954864,
+      "archived": true,
+      "messages": 28,
+      "media": {
+        "saved": 4,
+        "pending": 0,
+        "deferred": 0,
+        "unavailable": 0
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -1005874208026,
+      "archived": true,
+      "messages": 20,
+      "media": {
+        "saved": 1,
+        "pending": 0,
+        "deferred": 0,
+        "unavailable": 2
+      },
+      "rag": {
+        "totalEmbeddings": 0,
+        "kbCount": 0,
+        "qaCount": 0,
+        "decisionCount": 0,
+        "docChunkCount": 0,
+        "imageNoteCount": 0
+      },
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 1,
+      "profiles": 1,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "observed"
+        },
+        {
+          "id": "extraction",
+          "status": "empty"
+        },
+        {
+          "id": "decisions",
+          "status": "empty"
+        },
+        {
+          "id": "index",
+          "status": "empty"
+        },
+        {
+          "id": "graph",
+          "status": "empty"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -5398624508,
+      "archived": true,
+      "messages": 17,
+      "media": {
+        "saved": 0,
+        "pending": 0,
+        "deferred": 0,
+        "unavailable": 0
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -5589080613,
+      "archived": true,
+      "messages": 5,
+      "media": {
+        "saved": 0,
+        "pending": 0,
+        "deferred": 0,
+        "unavailable": 0
+      },
+      "rag": null,
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 0,
+      "profiles": 0,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "observed"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "missing"
+        },
+        {
+          "id": "extraction",
+          "status": "missing"
+        },
+        {
+          "id": "decisions",
+          "status": "missing"
+        },
+        {
+          "id": "index",
+          "status": "missing"
+        },
+        {
+          "id": "graph",
+          "status": "missing"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -1005900104310,
+      "archived": false,
+      "messages": 0,
+      "media": {
+        "saved": 0,
+        "pending": 0,
+        "deferred": 0,
+        "unavailable": 0
+      },
+      "rag": {
+        "totalEmbeddings": 494,
+        "kbCount": 36,
+        "qaCount": 151,
+        "decisionCount": 3,
+        "docChunkCount": 292,
+        "imageNoteCount": 2
+      },
+      "knowledge": {
+        "assets": 39,
+        "links": 36
+      },
+      "memberRows": 11,
+      "profiles": 8,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "missing"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "observed"
+        },
+        {
+          "id": "extraction",
+          "status": "observed"
+        },
+        {
+          "id": "decisions",
+          "status": "observed"
+        },
+        {
+          "id": "index",
+          "status": "observed"
+        },
+        {
+          "id": "graph",
+          "status": "observed"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    },
+    {
+      "chatId": -5581664132,
+      "archived": false,
+      "messages": 0,
+      "media": {
+        "saved": 0,
+        "pending": 0,
+        "deferred": 0,
+        "unavailable": 0
+      },
+      "rag": {
+        "totalEmbeddings": 0,
+        "kbCount": 0,
+        "qaCount": 0,
+        "decisionCount": 0,
+        "docChunkCount": 0,
+        "imageNoteCount": 0
+      },
+      "knowledge": {
+        "assets": 0,
+        "links": 0
+      },
+      "memberRows": 1,
+      "profiles": 1,
+      "memberRowsLimited": false,
+      "checks": [
+        {
+          "id": "connection",
+          "status": "blocked"
+        },
+        {
+          "id": "archive",
+          "status": "missing"
+        },
+        {
+          "id": "archive-analysis",
+          "status": "limited"
+        },
+        {
+          "id": "worker",
+          "status": "blocked"
+        },
+        {
+          "id": "profiles",
+          "status": "observed"
+        },
+        {
+          "id": "extraction",
+          "status": "empty"
+        },
+        {
+          "id": "decisions",
+          "status": "empty"
+        },
+        {
+          "id": "index",
+          "status": "empty"
+        },
+        {
+          "id": "graph",
+          "status": "empty"
+        },
+        {
+          "id": "automation",
+          "status": "unverified"
+        },
+        {
+          "id": "domain-action",
+          "status": "unsupported"
+        },
+        {
+          "id": "generation",
+          "status": "unverified"
+        }
+      ]
+    }
+  ]
+}

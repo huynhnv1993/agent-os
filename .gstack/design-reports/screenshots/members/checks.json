@@ -1,0 +1,31 @@
+{
+  "checks": [
+    "recent-320",
+    "recent-375",
+    "recent-768",
+    "recent-1024",
+    "recent-1440",
+    "tree-retained",
+    "completed-dark",
+    "avatar-retained-and-removed",
+    "retry-mobile",
+    "matched-late",
+    "access-401",
+    "access-403",
+    "access-404",
+    "access-409",
+    "switched-group",
+    "tree-and-list-cancelled",
+    "cursor-return-and-cancel",
+    "sender-link",
+    "refresh-expired",
+    "empty-final"
+  ],
+  "errors": [],
+  "writes": [],
+  "chrome": "159.0.8154.59",
+  "scopedPhotos": true,
+  "serverCancellation": true,
+  "reads": 34,
+  "avatarReads": 43
+}
