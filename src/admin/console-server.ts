@@ -15,6 +15,7 @@ import type { WorkflowModel } from "../workflows/model.js";
 import { EgressSanitizer } from "../security/egress-sanitizer.js";
 import type { ModelSettings } from "./model-settings.js";
 import { buildStageRoutingView, invokeStageProvider, saveStageRoutingConfig, stageRoutingConfigSchema } from "../ai/stage-router.js";
+import { buildTelegramSettingsView, resetTelegramSettingsFile, saveTelegramSettingsUpdate, testTelegramBotToken } from "./telegram-settings.js";
 
 export function createConsoleServer(data: ConsoleData, webRoot: string, chatModel?: WorkflowModel,
   sanitizer = new EgressSanitizer(), modelSettings?: ModelSettings) {
@@ -203,6 +204,52 @@ export function createConsoleServer(data: ConsoleData, webRoot: string, chatMode
       }
       if (url.pathname === "/api/config") {
         json(200, { ...data.configuration(), model: modelSettings?.view() ?? null }); return;
+      }
+      if (url.pathname === "/api/config/telegram") {
+        if (request.method === "GET") {
+          json(200, buildTelegramSettingsView());
+          return;
+        }
+        if (request.method === "POST") {
+          if (request.headers.origin !== `http://${host}`) throw new ConsoleError(403, "Origin không hợp lệ cho thao tác ghi.");
+          const chunks: Buffer[] = []; let size = 0;
+          for await (const chunk of request) {
+            size += (chunk as Buffer).length;
+            if (size > 32768) throw new ConsoleError(413, "Payload quá lớn.");
+            chunks.push(chunk as Buffer);
+          }
+          const body = JSON.parse(Buffer.concat(chunks).toString("utf8")) as {
+            action?: string;
+            telegramBotToken?: string;
+            botWakeName?: string;
+            ownerTelegramIds?: string;
+            mtprotoEnabled?: boolean;
+            telegramApiId?: string;
+            telegramApiHash?: string;
+            telegramSessionString?: string;
+          };
+          if (body.action === "test") {
+            const result = await testTelegramBotToken(body.telegramBotToken);
+            json(result.ok ? 200 : 400, result);
+            return;
+          }
+          if (body.action === "reset") {
+            resetTelegramSettingsFile();
+            json(200, { ok: true, settings: buildTelegramSettingsView(), restartRequired: true });
+            return;
+          }
+          saveTelegramSettingsUpdate({
+            ...(body.telegramBotToken?.trim() ? { telegramBotToken: body.telegramBotToken.trim() } : {}),
+            ...(body.botWakeName?.trim() ? { botWakeName: body.botWakeName.trim() } : {}),
+            ...(body.ownerTelegramIds !== undefined ? { ownerTelegramIds: body.ownerTelegramIds.trim() } : {}),
+            ...(typeof body.mtprotoEnabled === "boolean" ? { mtprotoEnabled: body.mtprotoEnabled } : {}),
+            ...(body.telegramApiId?.trim() ? { telegramApiId: body.telegramApiId.trim() } : {}),
+            ...(body.telegramApiHash?.trim() ? { telegramApiHash: body.telegramApiHash.trim() } : {}),
+            ...(body.telegramSessionString?.trim() ? { telegramSessionString: body.telegramSessionString.trim() } : {}),
+          });
+          json(200, { ok: true, settings: buildTelegramSettingsView(), restartRequired: true });
+          return;
+        }
       }
       if (url.pathname === "/api/config/routing") {
         if (request.method === "GET") {

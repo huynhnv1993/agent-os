@@ -1,6 +1,7 @@
 import path from "node:path";
 import dotenv from "dotenv";
 import { z } from "zod";
+import { applyTelegramSettingsOverrides } from "../admin/telegram-settings.js";
 import { loadAccountArchiveConfig, type AccountArchiveConfig } from "./account-archive.js";
 
 dotenv.config();
@@ -173,7 +174,8 @@ export interface AppConfig {
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
-  const parsed = rawEnvSchema.safeParse(env);
+  const effectiveEnv = env === process.env ? applyTelegramSettingsOverrides(env) : env;
+  const parsed = rawEnvSchema.safeParse(effectiveEnv);
   if (!parsed.success) {
     const details = parsed.error.issues
       .map((issue) => `  - ${issue.path.join(".") || "env"}: ${issue.message}`)

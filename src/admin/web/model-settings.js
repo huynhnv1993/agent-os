@@ -14,6 +14,7 @@ export function mountModelSettings(root, data, esc) {
   const labels={ACCOUNT_ARCHIVE_ENABLED:'Lưu trữ theo tài khoản',ACCOUNT_ARCHIVE_INTERVAL_SECONDS:'Khoảng nghỉ giữa chu kỳ (giây)',ACCOUNT_ARCHIVE_CYCLE_SECONDS:'Ngân sách mềm mỗi chu kỳ (giây)',ACCOUNT_ARCHIVE_PAGE_SIZE:'Tin nhắn mỗi trang',ACCOUNT_ARCHIVE_PAGES_PER_GROUP:'Số trang mỗi nhóm / chu kỳ',ACCOUNT_ARCHIVE_GROUPS_PER_CYCLE:'Nhóm mỗi chu kỳ',ACCOUNT_ARCHIVE_MAX_FILE_MB:'Giới hạn mỗi tệp (MiB)',ACCOUNT_ARCHIVE_MEDIA_MB_PER_CYCLE:'Ngân sách media / chu kỳ (MiB)',ACCOUNT_ARCHIVE_MEDIA_FILES_PER_CYCLE:'Tệp media / chu kỳ',ACCOUNT_ARCHIVE_MIN_FREE_MB:'Dung lượng phải chừa lại (MiB)',MTPROTO_ENABLED:'Kết nối tài khoản Telegram'};
   root.innerHTML = `<section id="model-settings" aria-label="Model AI"></section>
     <section id="stage-routing" aria-label="Điều phối đa Provider theo khâu" style="margin-top:20px"></section>
+    <section id="telegram-settings" aria-label="Cấu hình Telegram Bot & Tài khoản" style="margin-top:20px"></section>
     <details class="config-more"><summary>Thu thập dữ liệu và chính sách nhóm <span>Chỉ đọc</span></summary>
     <div class="section-title"><h2>Thu thập & tài nguyên</h2></div><div class="config-list">${Object.entries(data.values).filter(([key])=>key!=='AI_CLI_PROVIDER').map(([key,value])=>`<div class="config-row"><div><strong>${esc(labels[key]||key)}</strong><small>${esc(key)}</small></div><code>${esc(value==='true'?'Đang bật':value==='false'?'Đang tắt':value)}</code></div>`).join('')}</div><div class="section-title"><h2>Chính sách nhóm</h2></div><div class="config-list"><div class="config-row"><strong>Nhóm bị loại trừ</strong><span>${esc(data.disabled.join(', ')||'Không có')}</span></div><div class="config-row"><strong>Danh sách cho phép</strong><span>${data.allowlist.length?esc(data.allowlist.join(', ')):'Các nhóm tài khoản tham gia, trừ nhóm bị loại trừ'}</span></div></div></details>`;
   const panel = root.querySelector('#model-settings');
@@ -354,6 +355,125 @@ export function mountModelSettings(root, data, esc) {
     if (dirty || busy) { event.preventDefault(); event.returnValue = true; }
   }, { signal });
   const stop = () => { lifecycle.abort(); clearTimeout(expiryTimer); key.value = ''; };
+  const tgRoot = root.querySelector('#telegram-settings');
+  if (tgRoot) {
+    void (async () => {
+      try {
+        const res = await fetch('/api/config/telegram', { credentials: 'same-origin' });
+        if (!res.ok) return;
+        let tg = await res.json();
+        const renderTg = (statusMsg = '', isErr = false) => {
+          tgRoot.innerHTML = `<div style="border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface)">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+              <div><h2 style="margin:0">Cấu hình Telegram (Bot & Tài khoản MTProto)</h2><p class="note" style="margin:4px 0 0">Lưu an toàn vào <code>${esc(tg.filePath)}</code> (để trống ô mật nếu muốn giữ nguyên khóa cũ). Cần restart container sau khi đổi Bot/Tài khoản.</p></div>
+              ${tg.hasOverrideFile ? '<button type="button" class="btn btn-ghost" id="tg-reset">Khôi phục từ .env</button>' : ''}
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:12px">
+              <div class="field"><label for="tg-token">Bot Token <span class="note">(${esc(tg.botTokenHint)})</span></label>
+                <input id="tg-token" type="password" autocomplete="new-password" placeholder="Để trống để giữ nguyên token hiện tại">
+              </div>
+              <div class="field"><label for="tg-wake">Tên gọi Bot (BOT_WAKE_NAME)</label>
+                <input id="tg-wake" type="text" value="${esc(tg.botWakeName)}">
+              </div>
+              <div class="field"><label for="tg-owners">Owner Telegram IDs (cách nhau dấu phẩy)</label>
+                <input id="tg-owners" type="text" value="${esc(tg.ownerTelegramIds)}" placeholder="vd: 123456789">
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;margin:10px 0 8px">
+              <input id="tg-mtproto" type="checkbox" ${tg.mtprotoEnabled ? 'checked' : ''}>
+              <label for="tg-mtproto"><strong>Bật tài khoản Telegram MTProto (Observer / Sync lịch sử / Tải Media)</strong></label>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:12px">
+              <div class="field"><label for="tg-api-id">TELEGRAM_API_ID</label>
+                <input id="tg-api-id" type="text" value="${esc(tg.telegramApiId)}" placeholder="vd: 12345678">
+              </div>
+              <div class="field"><label for="tg-api-hash">TELEGRAM_API_HASH <span class="note">(${tg.hasApiHash ? 'Đã lưu' : 'Chưa có'})</span></label>
+                <input id="tg-api-hash" type="password" autocomplete="new-password" placeholder="Để trống để giữ nguyên">
+              </div>
+              <div class="field"><label for="tg-session">TELEGRAM_SESSION_STRING <span class="note">(${tg.hasSessionString ? 'Đã lưu' : 'Chưa có'})</span></label>
+                <input id="tg-session" type="password" autocomplete="new-password" placeholder="Để trống để giữ nguyên">
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <button type="button" class="btn" id="tg-test">Kiểm tra Bot Token</button>
+              <button type="button" class="btn btn-primary" id="tg-save">Lưu cấu hình Telegram</button>
+              <span id="tg-status" class="note" role="status" style="${isErr ? 'color:#d93025' : ''}">${esc(statusMsg)}</span>
+            </div>
+            <details style="margin-top:14px">
+              <summary style="cursor:pointer;font-weight:600">📖 Hướng dẫn tạo Bot, lấy API ID/Hash và Session String</summary>
+              <ol class="note" style="line-height:1.7;margin:8px 0 0;padding-left:20px">
+                <li><strong>Tạo / đổi Bot Token:</strong> Mở Telegram tìm <code>@BotFather</code> → gõ <code>/newbot</code> (hoặc <code>/mybots</code> → chọn bot → <code>API Token</code> → <code>Revoke</code> để đổi token mới). Dán vào ô <em>Bot Token</em> rồi bấm <strong>Kiểm tra Bot Token</strong>.</li>
+                <li><strong>Lấy Owner Telegram ID:</strong> Nhắn <code>/start</code> cho <code>@userinfobot</code> để lấy dãy số ID cá nhân, điền vào ô <em>Owner Telegram IDs</em>.</li>
+                <li><strong>Lấy API_ID &amp; API_HASH:</strong> Truy cập <code>https://my.telegram.org</code> → đăng nhập số điện thoại tài khoản Telegram → chọn <em>API development tools</em> → tạo App mới để copy <code>App api_id</code> và <code>App api_hash</code>.</li>
+                <li><strong>Tạo Session String (MTProto):</strong> Trên máy host (Windows PowerShell) tại thư mục dự án, chạy lệnh <code>npm run auth:observer</code> → nhập SĐT &amp; mã OTP Telegram để lấy chuỗi session rồi dán vào <em>TELEGRAM_SESSION_STRING</em>.</li>
+                <li><strong>Áp dụng thay đổi:</strong> Sau khi bấm <em>Lưu cấu hình Telegram</em>, chạy <code>docker compose restart bot</code> để bot và MTProto khởi động lại bằng thông tin mới.</li>
+              </ol>
+            </details>
+          </div>`;
+          const getPayload = () => ({
+            telegramBotToken: tgRoot.querySelector('#tg-token')?.value.trim() || undefined,
+            botWakeName: tgRoot.querySelector('#tg-wake')?.value.trim() || undefined,
+            ownerTelegramIds: tgRoot.querySelector('#tg-owners')?.value.trim() ?? '',
+            mtprotoEnabled: Boolean(tgRoot.querySelector('#tg-mtproto')?.checked),
+            telegramApiId: tgRoot.querySelector('#tg-api-id')?.value.trim() || undefined,
+            telegramApiHash: tgRoot.querySelector('#tg-api-hash')?.value.trim() || undefined,
+            telegramSessionString: tgRoot.querySelector('#tg-session')?.value.trim() || undefined,
+          });
+          tgRoot.querySelector('#tg-test')?.addEventListener('click', async () => {
+            const st = tgRoot.querySelector('#tg-status');
+            if (st) st.textContent = 'Đang kiểm tra Bot Token với Telegram API...';
+            try {
+              const r = await fetch('/api/config/telegram', {
+                method: 'POST', credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'test', telegramBotToken: tgRoot.querySelector('#tg-token')?.value.trim() || undefined }),
+              });
+              const d = await r.json();
+              if (!r.ok || !d.ok) throw new Error(d.error || 'Token không hợp lệ');
+              if (st) st.textContent = `✅ Token hợp lệ: @${d.username} (${d.firstName}, ID ${d.botId})`;
+            } catch (e) {
+              if (st) st.textContent = '❌ ' + (e?.message || 'Lỗi kiểm tra token');
+            }
+          });
+          tgRoot.querySelector('#tg-save')?.addEventListener('click', async () => {
+            const st = tgRoot.querySelector('#tg-status');
+            if (st) st.textContent = 'Đang lưu...';
+            try {
+              const r = await fetch('/api/config/telegram', {
+                method: 'POST', credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(getPayload()),
+              });
+              const d = await r.json();
+              if (!r.ok) throw new Error(d.error || 'Lưu thất bại');
+              tg = d.settings;
+              renderTg('✅ Đã lưu! Chạy `docker compose restart bot` để áp dụng Bot/Tài khoản mới.');
+            } catch (e) {
+              if (st) st.textContent = '❌ ' + (e?.message || 'Lỗi lưu cấu hình');
+            }
+          });
+          tgRoot.querySelector('#tg-reset')?.addEventListener('click', async () => {
+            try {
+              const r = await fetch('/api/config/telegram', {
+                method: 'POST', credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'reset' }),
+              });
+              const d = await r.json();
+              if (!r.ok) throw new Error(d.error || 'Không thể khôi phục');
+              tg = d.settings;
+              renderTg('✅ Đã khôi phục dùng lại biến .env (cần restart container).');
+            } catch (e) {
+              renderTg('❌ ' + (e?.message || 'Lỗi khôi phục'), true);
+            }
+          });
+        };
+        renderTg();
+      } catch {
+        // Ignore if endpoint unavailable
+      }
+    })();
+  }
   stop.hasChanges = () => dirty || busy;
   return stop;
 }
