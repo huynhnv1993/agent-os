@@ -117,10 +117,51 @@ export function mountChannelsPanel(root, esc) {
     render();
   }
 
+  function getTelegramRoleMeta(acc) {
+    const role = acc?.publicFields?.role;
+    if (role === 'mtproto') {
+      return {
+        label: 'Telegram · MTProto',
+        hint: 'Tài khoản User API (MTProto Observer) để đọc lịch sử tin nhắn & tải media nhóm.',
+        publicFields: [
+          { key: 'mtprotoEnabled', label: 'Bật MTProto Observer', type: 'checkbox' },
+          { key: 'telegramApiId', label: 'TELEGRAM_API_ID', placeholder: 'vd: 12345678' },
+        ],
+        secretFields: [
+          { key: 'apiHash', label: 'TELEGRAM_API_HASH' },
+          { key: 'sessionString', label: 'TELEGRAM_SESSION_STRING' },
+        ],
+        guide: [
+          'Đăng nhập <code>https://my.telegram.org</code> → <em>API development tools</em> để lấy <code>API_ID</code> &amp; <code>API_HASH</code>.',
+          'Chạy <code>npm run auth:observer</code> tại máy host để lấy <code>TELEGRAM_SESSION_STRING</code>.',
+          'Sau khi cập nhật, restart container để áp dụng: <code>docker compose restart agent-os</code>.',
+        ],
+      };
+    }
+    if (role === 'bot') {
+      return {
+        label: 'Telegram · Bot API',
+        hint: 'Bot Token chính dùng để nhận lệnh và trả lời trong nhóm Telegram.',
+        publicFields: [
+          { key: 'botWakeName', label: 'Tên gọi Bot', placeholder: 'vd: Agent OS' },
+          { key: 'ownerTelegramIds', label: 'Owner Telegram IDs', placeholder: 'vd: 123456789' },
+        ],
+        secretFields: [
+          { key: 'botToken', label: 'Bot Token' },
+        ],
+        guide: [
+          'Mở <code>@BotFather</code> trên Telegram → <code>/newbot</code> (hoặc <code>/mybots</code> → <code>Revoke</code>) để lấy Bot Token.',
+          'Nhắn <code>/start</code> cho <code>@userinfobot</code> để lấy Owner Telegram ID.',
+        ],
+      };
+    }
+    return PLATFORM_META.telegram;
+  }
+
   function renderForm() {
     if (!editing) return '';
     const p = editing.platform;
-    const meta = PLATFORM_META[p] || PLATFORM_META.telegram;
+    const meta = p === 'telegram' ? getTelegramRoleMeta(editing) : (PLATFORM_META[p] || PLATFORM_META.telegram);
     const pubHtml = meta.publicFields
       .map((f) => {
         const val = editing.publicFields?.[f.key] ?? '';
@@ -183,15 +224,26 @@ export function mountChannelsPanel(root, esc) {
       .map((a) => {
         const isDelConfirm = pendingDelete === a.key;
         const canToggleDelete = a.mode === 'isolated';
-        return `<tr>
-          <td><span class="ch-badge ch-${esc(a.platform)}">${esc(PLATFORM_META[a.platform]?.label || a.platform)}</span></td>
+        const role = a.publicFields?.role;
+      const badgeLabel =
+        a.platform === 'telegram'
+          ? role === 'mtproto'
+            ? 'Telegram · MTProto'
+            : role === 'bot'
+              ? 'Telegram · Bot API'
+              : 'Telegram'
+          : PLATFORM_META[a.platform]?.label || a.platform;
+      return `<tr>
+          <td><span class="ch-badge ch-${esc(a.platform)}">${esc(badgeLabel)}</span></td>
           <td><strong>${esc(a.displayName)}</strong><br><small class="note"><code>${esc(a.accountId)}</code></small></td>
           <td>${a.mode === 'isolated' ? '<span class="ch-tag">Cô lập</span>' : '<span class="ch-tag legacy">Legacy</span>'}</td>
           <td class="number">${esc(a.groupCount)} / ${esc(a.memberCount)}</td>
           <td>${
             canToggleDelete
               ? `<label class="ch-check"><input type="checkbox" data-ch-toggle="${esc(a.key)}" ${a.enabled ? 'checked' : ''}> <span>${a.enabled ? 'Bật' : 'Tắt'}</span></label>`
-              : '<span class="note">Đang chạy</span>'
+              : a.enabled
+                ? '<span class="note">Đang chạy</span>'
+                : '<span class="note">Đang tắt</span>'
           }</td>
           <td><div class="ch-row-actions">
             <button type="button" class="btn" data-ch-edit="${esc(a.key)}">Sửa</button>
@@ -231,7 +283,7 @@ export function mountChannelsPanel(root, esc) {
   }
 
   function collectFormPayload() {
-    const publicFields = {};
+    const publicFields = { ...(editing.publicFields?.role ? { role: editing.publicFields.role } : {}) };
     root.querySelectorAll('[data-ch-pub]').forEach((el) => {
       const k = el.getAttribute('data-ch-pub');
       publicFields[k] = el.type === 'checkbox' ? (el.checked ? 'true' : 'false') : el.value.trim();

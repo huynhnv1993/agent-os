@@ -7,6 +7,7 @@ import { renderRagLab } from "./rag-lab.js";
 import { mountTaskCenter } from "./task-center.js";
 import { mountArchiveChat } from "./chat.js";
 import { mountModelSettings } from "./model-settings.js";
+import { mountForgeView } from "./forge-ui.js";
 let stopModelSettings, stopArchiveChat, chatAll = false;
 function selectGroup(key) { selected = key; chatAll = false; knowledgeAll = false; }
 const $ = s => document.querySelector(s);
@@ -30,7 +31,8 @@ let loadMemberNames;
 let knowledgeAll=false;
 const navToggle = $('#nav-toggle');
 const navItems = [...document.querySelectorAll('#workspace-nav [data-view]')];
-const route = () => navItems.find(item => item.dataset.view === location.hash.slice(1))?.dataset.view || 'overview';
+const SUB_ROUTES = new Set(['messages','media','rag','forge','jobs','workflows','diagnostics']);
+const route = () => { const h = location.hash.slice(1); return navItems.find(item => item.dataset.view === h)?.dataset.view || (SUB_ROUTES.has(h) ? h : 'overview'); };
 let snapshot, view = route(), selected = '', before = null, mediaAfter = null, search = '', generation = 0;
 let overviewRequest = 0, jobRequest = 0, bulkPending = false;
 let groupFilter = '', bulkRead, jobRead, directoryProblem = '', refreshing = false;
@@ -127,6 +129,7 @@ const titles = {
   members: ['Hồ sơ thành viên','Chọn một người để xem ảnh và hồ sơ.'],
   rag: ['Kiểm tra RAG','Thử tìm nguồn để biết AI có thể dùng dữ liệu nào khi trả lời.'],
   knowledge: ['Kho tri thức','Khám phá các chủ đề và lần theo liên kết đến bằng chứng.'],
+  forge: ['Công cụ & Công thức','Tạo, chạy thử an toàn (Sandbox) và bật/tắt công cụ cho bot tái sử dụng.'],
   jobs: ['Tiến độ thu thập','Kiểm tra lịch sử, tin mới và các tệp đang chờ.'],
   workflows: ['Quy trình','Kiểm tra dữ liệu của nhóm và thiết lập cách bot trả lời trên Telegram.'],
   diagnostics: ['Chẩn đoán hệ thống','Kiểm tra kết nối và xem dữ liệu dừng ở bước nào.'],
@@ -171,7 +174,6 @@ function context() {
         <details id="job-history" hidden><summary></summary><div class="job-list"></div></details>
       </div>
     </details>
-    <div class="tabs" role="group" aria-label="Nội dung nhóm">${[['messages','Tin nhắn'],['media','Media'],['members','Thành viên'],['knowledge','Tri thức'],['rag','RAG'],['jobs','Tiến độ'],['diagnostics','Chẩn đoán']].map(([key,title])=>`<button class="tab ${view===key?'active':''}" data-view="${key}" ${view===key?'aria-current="page"':''}>${title}</button>`).join('')}</div>
   </div>`;
 }
 function bulkControls() {
@@ -607,6 +609,7 @@ async function render() {
   const VIEW_PARENT = {
     groups: 'groups', messages: 'groups', media: 'groups',
     knowledge: 'knowledge', rag: 'knowledge',
+    knowledge: 'knowledge', rag: 'knowledge', forge: 'knowledge',
     tasks: 'tasks', jobs: 'tasks', workflows: 'tasks', diagnostics: 'tasks',
   };
   const SUBNAV_GROUPS = {
@@ -618,6 +621,7 @@ async function render() {
     knowledge: [
       ['knowledge', 'Kho tri thức'],
       ['rag', 'Kiểm tra RAG'],
+      ['forge', 'Công cụ & DSL'],
     ],
     tasks: [
       ['tasks', 'Trung tâm tác vụ'],
@@ -741,10 +745,39 @@ async function render() {
       saveLocation();
     });return;
   }
-  if (view==='overview') {content.innerHTML=overview(); requestStats(ticket); return;}
+  if (view==='overview') {
+    content.innerHTML=`<div id="setup-wizard-slot"></div>` + overview();
+    requestStats(ticket);
+    void (async () => {
+      try {
+        const sr = await fetch('/api/setup-status', { credentials: 'same-origin' });
+        if (!sr.ok || ticket !== generation) return;
+        const s = await sr.json();
+        const slot = document.getElementById('setup-wizard-slot');
+        if (!slot || !s?.needsSetup) return;
+        const steps = Object.values(s.steps || {});
+        slot.innerHTML = `<section class="fg-card" style="margin-bottom:16px;border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.06)">
+          <div class="fg-card-head">
+            <div>
+              <h2>Thiết lập ban đầu (Setup Wizard)</h2>
+              <p>Hệ thống chưa có đủ cấu hình AI Provider hoặc Telegram Bot. Hoàn thành từng bước trong màn <b>Cấu hình</b>:</p>
+            </div>
+            <a class="btn btn-primary" href="#config">Mở Cấu hình →</a>
+          </div>
+          <div class="fg-flow">${steps.map((st, i) => `<div><b>${st.ready ? '✓' : (i + 1) + '.'} ${esc(st.label)}</b><span>${st.ready ? 'Đã sẵn sàng' : 'Cần cấu hình'}</span></div>`).join('')}</div>
+        </section>`;
+      } catch { /* non-fatal */ }
+    })();
+    return;
+  }
   if (view==='tasks') {
     content.innerHTML=`${heading('Trung tâm tác vụ','Xem việc đang chạy, việc chờ xử lý và kết quả gần nhất.')}<div id="task-center"></div>`;
     stopTaskCenter=mountTaskCenter($('#task-center'),api);return;
+  }
+  if (view==='forge') {
+    await mountForgeView(content);
+    ensureSubnav();
+    return;
   }
   if (view==='groups') {
     content.innerHTML=`${heading(...titles.groups)}

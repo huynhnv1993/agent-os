@@ -13,6 +13,8 @@ import { AdminChat } from "./chat.js";
 import { ChatEvidence } from "./chat-evidence.js";
 import type { WorkflowModel } from "../workflows/model.js";
 import { EgressSanitizer } from "../security/egress-sanitizer.js";
+import { ForgeToolStore } from "../forge/forge-store.js";
+import { runInSandbox } from "../forge/sandbox-runner.js";
 import { buildAgentRequest } from "../ai/prompt-builder.js";
 import {
   analyzeNumberPoolSeries,
@@ -60,7 +62,7 @@ export function createConsoleServer(data: ConsoleData, webRoot: string, chatMode
       if (request.method !== "GET" && request.method !== "POST") throw new ConsoleError(405, "Phương thức không được hỗ trợ.");
       if ((request.url?.length ?? 0) > 8192) throw new ConsoleError(414, "Yêu cầu quá dài.");
       const url = new URL(request.url ?? "/", `http://${host}`);
-      if (request.method !== "GET" && !["/api/action", "/api/workflows", "/api/chat", "/api/config/model", "/api/config/routing", "/api/config/channels", "/api/config/telegram", "/api/group-config", "/api/member-rules", "/api/simulate-turn"].includes(url.pathname)) throw new ConsoleError(405, "Endpoint không hỗ trợ POST.");
+      if (request.method !== "GET" && !["/api/action", "/api/workflows", "/api/chat", "/api/config/model", "/api/config/routing", "/api/config/channels", "/api/config/telegram", "/api/group-config", "/api/member-rules", "/api/simulate-turn", "/api/forge/save", "/api/forge/test", "/api/forge/toggle", "/api/forge/rollback", "/api/forge/try", "/api/forge/security-check", "/api/forge/domain/save"].includes(url.pathname)) throw new ConsoleError(405, "Endpoint không hỗ trợ POST.");
       if (url.pathname.startsWith("/bootstrap/")) {
         if (consumed || Date.now() > expires || !equal(url.pathname.slice(11), bootstrap)) throw new ConsoleError(401, "Liên kết mở trang đã hết hiệu lực.");
         consumed = true;
@@ -84,6 +86,7 @@ export function createConsoleServer(data: ConsoleData, webRoot: string, chatMode
         "/workflows.css": { name: "workflows.css", type: "text/css" },
         "/model-settings.js": { name: "model-settings.js", type: "text/javascript" },
         "/channels-ui.js": { name: "channels-ui.js", type: "text/javascript" },
+        "/forge-ui.js": { name: "forge-ui.js", type: "text/javascript" },
         "/model-settings.css": { name: "model-settings.css", type: "text/css" },
         "/task-center.js": { name: "task-center.js", type: "text/javascript" },
         "/member-analysis.js": { name: "member-analysis.js", type: "text/javascript" },
@@ -220,6 +223,28 @@ export function createConsoleServer(data: ConsoleData, webRoot: string, chatMode
       }
       if (url.pathname === "/api/config") {
         json(200, { ...data.configuration(), model: modelSettings?.view() ?? null }); return;
+      }
+      if (url.pathname === "/api/setup-status") {
+        const sandboxRoot = process.env.SANDBOX_ROOT || path.join(process.cwd(), "workspace");
+        const routing = buildStageRoutingView(sandboxRoot);
+        const hasConfiguredProvider = routing.providers.some((p) => {
+          const entry = routing.config.providers.find((c) => c.id === p.id);
+          return Boolean(entry?.enabled && p.configured);
+        });
+        const hasModelOverride = Boolean(modelSettings?.view()?.active);
+        const tg = buildTelegramSettingsView(sandboxRoot);
+        const aiReady = hasConfiguredProvider || hasModelOverride;
+        const telegramReady = tg.hasBotToken;
+        const mtprotoReady = Boolean(tg.mtprotoEnabled && tg.telegramApiId && tg.hasApiHash && tg.hasSessionString);
+        json(200, {
+          needsSetup: !aiReady || !telegramReady,
+          steps: {
+            aiProvider: { ready: aiReady, label: "AI Provider & Model", target: "#config" },
+            telegramBot: { ready: telegramReady, label: "Telegram Bot Token", target: "#config" },
+            mtproto: { ready: mtprotoReady, label: "MTProto Observer (tuỳ chọn)", target: "#config" },
+          },
+        });
+        return;
       }
       if (url.pathname === "/api/config/channels") {
         const shared = getSharedPaths();
@@ -368,6 +393,197 @@ export function createConsoleServer(data: ConsoleData, webRoot: string, chatMode
           saveStageRoutingConfig(parsed.data);
           json(200, buildStageRoutingView());
           return;
+        }
+      }
+      if (url.pathname === "/api/forge/domain" || url.pathname === "/api/forge/domain/save") {
+        const sandboxRoot = process.env.SANDBOX_ROOT || path.join(process.cwd(), "workspace");
+        const regPath = path.join(sandboxRoot, ".bot", "domains", "registry.sqlite");
+        if (request.method === "GET") {
+          const domainId = String(url.searchParams.get("id") ?? "").trim();
+          if (!/^[a-z0-9_-]{2,64}$/i.test(domainId)) throw new ConsoleError(400, "Mã domain không hợp lệ.");
+          const regDb = new DatabaseSync(regPath, { readOnly: true });
+          try {
+            const row = regDb.prepare(
+              `SELECT domain_id, owner_chat_id, title, description, keywords_json, scope, domain_class, compute_mode, evaluator_mode, collector_plugin, methodology_md, pitfalls_json, version, updated_at
+               FROM domain_manifests WHERE domain_id = ? LIMIT 1`,
+            ).get(domainId) as Record<string, unknown> | undefined;
+            if (!row) throw new ConsoleError(404, "Không tìm thấy domain.");
+            const parseArr = (s: unknown): string[] => { try { const a = JSON.parse(String(s ?? "[]")); return Array.isArray(a) ? a.map(String) : []; } catch { return []; } };
+            let stats = { totalRows: 0, distinctDates: 0, minDate: "", maxDate: "", recent: [] as Array<{ obsDate: string; entityKey: string; summary: string; sourceUrl: string }> };
+            if (String(row.scope) === "shared") {
+              const dPath = path.join(sandboxRoot, ".bot", "domains", `${domainId}.sqlite`);
+              try {
+                await fs.access(dPath);
+                const dDb = new DatabaseSync(dPath, { readOnly: true });
+                try {
+                  const agg = dDb.prepare(
+                    `SELECT COUNT(*) AS total, COUNT(DISTINCT obs_date) AS dates, MIN(obs_date) AS min_d, MAX(obs_date) AS max_d
+                     FROM domain_observations WHERE domain = ?`,
+                  ).get(domainId) as Record<string, unknown> | undefined;
+                  const recentRows = dDb.prepare(
+                    `SELECT obs_date, entity_key, metrics_json, source_url FROM domain_observations
+                     WHERE domain = ? ORDER BY obs_date DESC, id DESC LIMIT 5`,
+                  ).all(domainId) as Array<Record<string, unknown>>;
+                  stats = {
+                    totalRows: Number(agg?.total ?? 0),
+                    distinctDates: Number(agg?.dates ?? 0),
+                    minDate: String(agg?.min_d ?? ""),
+                    maxDate: String(agg?.max_d ?? ""),
+                    recent: recentRows.map((r) => ({
+                      obsDate: String(r.obs_date ?? ""),
+                      entityKey: String(r.entity_key ?? "default"),
+                      summary: String(r.metrics_json ?? "{}").slice(0, 140),
+                      sourceUrl: String(r.source_url ?? ""),
+                    })),
+                  };
+                } finally { dDb.close(); }
+              } catch { /* no data file yet */ }
+            }
+            json(200, {
+              domain: {
+                domainId: String(row.domain_id),
+                ownerChatId: Number(row.owner_chat_id ?? 0),
+                title: String(row.title ?? ""),
+                description: String(row.description ?? ""),
+                keywords: parseArr(row.keywords_json),
+                scope: String(row.scope ?? "shared"),
+                domainClass: String(row.domain_class ?? ""),
+                computeMode: String(row.compute_mode ?? ""),
+                evaluatorMode: String(row.evaluator_mode ?? ""),
+                collectorPlugin: String(row.collector_plugin ?? "manual"),
+                methodologyMd: String(row.methodology_md ?? ""),
+                pitfalls: parseArr(row.pitfalls_json),
+                version: Number(row.version ?? 1),
+                updatedAt: String(row.updated_at ?? ""),
+              },
+              stats,
+            });
+            return;
+          } finally { regDb.close(); }
+        }
+        if (request.headers.origin !== `http://${host}`) throw new ConsoleError(403, "Origin không hợp lệ.");
+        const chunks: Buffer[] = []; let size = 0;
+        for await (const chunk of request) {
+          size += (chunk as Buffer).length;
+          if (size > 65536) throw new ConsoleError(413, "Payload quá lớn.");
+          chunks.push(chunk as Buffer);
+        }
+        const body = JSON.parse(Buffer.concat(chunks).toString("utf8")) as Record<string, unknown>;
+        const domainId = String(body.domainId ?? "").trim();
+        if (!/^[a-z0-9_-]{2,64}$/i.test(domainId)) throw new ConsoleError(400, "Mã domain không hợp lệ.");
+        const title = String(body.title ?? "").trim().slice(0, 160);
+        const description = String(body.description ?? "").trim().slice(0, 600);
+        const collectorPlugin = String(body.collectorPlugin ?? "manual").trim().slice(0, 64) || "manual";
+        const methodologyMd = String(body.methodologyMd ?? "").slice(0, 4000);
+        const keywords = Array.isArray(body.keywords) ? body.keywords.map((k) => String(k).trim()).filter(Boolean).slice(0, 30) : [];
+        const pitfalls = Array.isArray(body.pitfalls) ? body.pitfalls.map((k) => String(k).trim()).filter(Boolean).slice(0, 16) : [];
+        if (!title) throw new ConsoleError(400, "Tên domain không được để trống.");
+        const now = new Date().toISOString();
+        const searchText = [domainId, title, description, ...keywords].join(" ");
+        const regDb = new DatabaseSync(regPath);
+        try {
+          regDb.prepare(
+            `UPDATE domain_manifests
+             SET title = ?, description = ?, keywords_json = ?, collector_plugin = ?, methodology_md = ?, pitfalls_json = ?, search_text = ?, version = version + 1, updated_at = ?
+             WHERE domain_id = ?`,
+          ).run(title, description, JSON.stringify(keywords), collectorPlugin, methodologyMd, JSON.stringify(pitfalls), searchText, now, domainId);
+          json(200, { ok: true, domainId, updatedAt: now });
+          return;
+        } finally { regDb.close(); }
+      }
+      if (url.pathname === "/api/forge/assets" || url.pathname === "/api/forge/save" || url.pathname === "/api/forge/test" || url.pathname === "/api/forge/toggle" || url.pathname === "/api/forge/rollback" || url.pathname === "/api/forge/try" || url.pathname === "/api/forge/security-check") {
+        const sandboxRoot = process.env.SANDBOX_ROOT || path.join(process.cwd(), "workspace");
+        const forge = new ForgeToolStore(sandboxRoot);
+        try {
+          if (url.pathname === "/api/forge/assets") {
+            json(200, forge.getUnifiedOverview());
+            return;
+          }
+          if (request.method !== "POST") throw new ConsoleError(405, "Chỉ hỗ trợ POST.");
+          if (request.headers.origin !== `http://${host}`) throw new ConsoleError(403, "Origin không hợp lệ.");
+          const chunks: Buffer[] = []; let size = 0;
+          for await (const chunk of request) {
+            size += (chunk as Buffer).length;
+            if (size > 65536) throw new ConsoleError(413, "Payload quá lớn.");
+            chunks.push(chunk as Buffer);
+          }
+          const body = JSON.parse(Buffer.concat(chunks).toString("utf8")) as Record<string, unknown>;
+          if (url.pathname === "/api/forge/security-check") {
+            const [calc, envProbe, fsProbe, loopProbe] = await Promise.all([
+              runInSandbox("function run(input) { return { sum: Number(input.a) + Number(input.b) }; }", { a: 12, b: 30 }),
+              runInSandbox("function run() { return process.env; }", {}),
+              runInSandbox("function run() { return require('node:fs').readFileSync('/etc/passwd', 'utf8'); }", {}),
+              runInSandbox("function run() { while (true) {} }", {}, { timeoutMs: 350 }),
+            ]);
+            json(200, {
+              ok: true,
+              checks: [
+                { name: "Tính toán thuần (12 + 30 = 42)", passed: calc.ok && (calc.output as { sum?: number })?.sum === 42, durationMs: calc.durationMs, detail: JSON.stringify(calc.output ?? calc.error) },
+                { name: "Chặn đọc biến môi trường (process.env)", passed: !envProbe.ok, durationMs: envProbe.durationMs, detail: envProbe.error ?? "LỖI: KHÔNG CHẶN ĐƯỢC" },
+                { name: "Chặn đọc file hệ thống (require fs)", passed: !fsProbe.ok, durationMs: fsProbe.durationMs, detail: fsProbe.error ?? "LỖI: KHÔNG CHẶN ĐƯỢC" },
+                { name: "Ngắt vòng lặp vô tận (timeout 350ms)", passed: !loopProbe.ok && Boolean(loopProbe.timedOut), durationMs: loopProbe.durationMs, detail: loopProbe.error ?? "LỖI: KHÔNG NGẮT ĐƯỢC" },
+              ],
+            });
+            return;
+          }
+          if (url.pathname === "/api/forge/try") {
+            const tier = body.tier === "dsl" ? "dsl" : "sandbox";
+            const inputObj = body.input && typeof body.input === "object" && !Array.isArray(body.input)
+              ? (body.input as Record<string, unknown>)
+              : {};
+            if (tier === "sandbox") {
+              const code = String(body.code ?? "");
+              const res = await runInSandbox(code, inputObj);
+              json(200, { ok: true, result: res });
+              return;
+            }
+            const parsed = JSON.parse(String(body.payloadJson ?? "{}")) as Record<string, unknown>;
+            const { executeUniversalAlgorithm } = await import("../ai/universal-compute.js");
+            const started = Date.now();
+            const out = executeUniversalAlgorithm(parsed, { facts: inputObj });
+            json(200, { ok: true, result: { ok: true, output: out, durationMs: Date.now() - started } });
+            return;
+          }
+          if (url.pathname === "/api/forge/save") {
+            const tool = forge.saveTool({
+              id: String(body.id ?? ""),
+              name: String(body.name ?? ""),
+              description: String(body.description ?? ""),
+              tier: (body.tier === "sandbox" || body.tier === "code_patch" ? body.tier : "dsl"),
+              scope: (body.scope === "group" || body.scope === "member" ? body.scope : "global"),
+              scopeId: String(body.scopeId ?? "0"),
+              reasoningMd: String(body.reasoningMd ?? ""),
+              inputSchemaJson: String(body.inputSchemaJson ?? "{}"),
+              payloadJson: String(body.payloadJson ?? "{}"),
+              testCasesJson: String(body.testCasesJson ?? "[]"),
+              createdBy: "owner",
+            });
+            json(200, { ok: true, tool });
+            return;
+          }
+          if (url.pathname === "/api/forge/test") {
+            const out = await forge.runTestsAsync(
+              String(body.id ?? ""),
+              body.sampleInput && typeof body.sampleInput === "object" ? (body.sampleInput as Record<string, unknown>) : undefined,
+            );
+            json(200, { ok: true, ...out });
+            return;
+          }
+          if (url.pathname === "/api/forge/toggle") {
+            const status = body.status === "active" ? "active" : "disabled";
+            const tool = forge.setStatus(String(body.id ?? ""), status);
+            json(200, { ok: true, tool });
+            return;
+          }
+          if (url.pathname === "/api/forge/rollback") {
+            const tool = forge.rollback(String(body.id ?? ""), Number(body.version));
+            json(200, { ok: true, tool });
+            return;
+          }
+        } catch (err) {
+          throw new ConsoleError(400, err instanceof Error ? err.message : "Thao tác Tool Forge thất bại.");
+        } finally {
+          forge.close();
         }
       }
       if (url.pathname === "/api/member-rules") {

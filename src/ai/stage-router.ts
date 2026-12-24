@@ -90,11 +90,11 @@ export function defaultStageRoutingConfig(): StageRoutingConfig {
     enabled: false,
     providers: [
       { id: "agy-bridge", label: "Antigravity Bridge (Host)", enabled: true, model: envPrimaryModel, baseUrl: envBridgeUrl },
-      { id: "claude-bridge", label: "Claude Bridge (Host)", enabled: true, model: "claude-sonnet-4-20250514", baseUrl: envBridgeUrl },
+      { id: "claude-bridge", label: "Claude Bridge (Host)", enabled: true, model: "sonnet", baseUrl: envBridgeUrl },
       { id: "openai-compatible", label: "OpenAI-Compatible / Proxy", enabled: Boolean(process.env.OPENAI_API_KEY), model: envOpenAiModel, baseUrl: envOpenAiUrl },
       { id: "gemini-api", label: "Gemini API (Google)", enabled: Boolean(process.env.GEMINI_API_KEY), model: "gemini-2.5-flash", baseUrl: GEMINI_API_BASE },
       { id: "gemini-proxy", label: "Gemini Proxy", enabled: false, model: "gemini-2.5-flash", baseUrl: "" },
-      { id: "claude-api", label: "Claude API (Anthropic)", enabled: Boolean(process.env.ANTHROPIC_API_KEY), model: "claude-sonnet-4-20250514", baseUrl: ANTHROPIC_API_BASE },
+      { id: "claude-api", label: "Claude API (Anthropic)", enabled: Boolean(process.env.ANTHROPIC_API_KEY), model: "claude-sonnet-4-5", baseUrl: ANTHROPIC_API_BASE },
     ],
     stages: {
       chat_primary: { primaryId: "agy-bridge", fallbackId: "claude-bridge" },

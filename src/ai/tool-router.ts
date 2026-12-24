@@ -90,6 +90,9 @@ const TOOL_TO_GROUP_MAP: Record<string, ToolGroupName> = {
   adapt_and_apply_asset: "cognitive",
   recombine_assets: "cognitive",
   run_decision_algorithm: "cognitive",
+  propose_tool: "cognitive",
+  approve_tool: "cognitive",
+  run_forge_tool: "cognitive",
 };
 
 /**
@@ -412,9 +415,13 @@ export function buildRoutedToolSpec(input: ToolRoutingInput): RoutedToolSelectio
           {"type":"adapt_and_apply_asset","assetId":"cog_xxx hoặc vlt_xxx","newContext":"bối cảnh bài toán mới","customParams":{"key":"value"},"options":[{"name":"Phương án A","scores":{"cost":8,"speed":9}}],"facts":{"latency_ms":900}},
           {"type":"recombine_assets","parentIds":["cog_a","cog_b"],"title":"Tên tài sản lai mới","assetType":"playbook","domain":"general","problemArchetype":"Dạng bài toán","coreMechanism":"Cơ chế kết hợp cốt lõi"},
           {"type":"run_decision_algorithm","dsl":{"mode":"weighted_decision_matrix","criteria":[{"key":"cost","weight":4,"direction":"minimize"},{"key":"speed","weight":6,"direction":"maximize"}]},"options":[{"name":"A","scores":{"cost":100,"speed":9}},{"name":"B","scores":{"cost":60,"speed":7}}],"saveAsTitle":"Khung chọn giải pháp (tùy chọn)"},
+          {"type":"propose_tool","id":"slug_tool_moi","name":"Tên tool","description":"Công dụng","tier":"sandbox","scope":"group","reasoningMd":"Lập luận & giả định","payload":{"code":"function run(input) { return input.a + input.b; }","testCases":[{"name":"t1","input":{"a":1,"b":2},"expected":3}]},"autoApprove":false},
+          {"type":"approve_tool","id":"slug_tool_moi"},
+          {"type":"run_forge_tool","id":"slug_tool_moi","input":{"a":1,"b":2}},
         );
         guidanceLines.push(
           "KHO TÀI SẢN TRI THỨC TỰ TIẾN HÓA (`search_cognitive_assets`, `enrich_cognitive_asset`, `adapt_and_apply_asset`, `recombine_assets`, `run_decision_algorithm`): Khi cần tra cứu/tùy biến/vận dụng giải thuật, quy trình, ý tưởng, khung tư duy đã tiến hóa (nhóm + Global Vault), hãy gọi `search_cognitive_assets` hoặc `adapt_and_apply_asset` (tự kiểm tra biên thất bại & chạy CPU nếu có DSL). Khi so sánh nhiều phương án có trọng số, phân loại cây luật if/then, hoặc tính công thức toán học nhiều bước (`formula_pipeline` hỗ trợ `+ - * / ^ min max avg clamp if round`), HÃY GỌI `run_decision_algorithm` để CPU tính chính xác tuyệt đối và lưu thành tài sản tái sử dụng!",
+          "TOOL FORGE TỰ SINH TOOL (`propose_tool`, `approve_tool`, `run_forge_tool`): Khi người dùng yêu cầu tạo công cụ/hàm xử lý mới tái sử dụng được, gọi `propose_tool` kèm `payload` (DSL JSON hoặc `{code, testCases}` thuần JS — không `require/import/process/fetch`). Mặc định lưu dạng `draft` và tự chạy test. NẾU người gọi là Bot Owner và đã nói đồng ý/duyệt luôn trong chat, đặt `autoApprove: true` (hoặc gọi `approve_tool`) để hệ thống tự kích hoạt ngay sau khi 100% test PASS — không cần vào Web Admin. Dùng `run_forge_tool` để chạy các tool đang `active`.",
         );
         break;
     }

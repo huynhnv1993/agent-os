@@ -447,6 +447,27 @@ export const aiActionSchema = z.discriminatedUnion("type", [
     domainRules: z.array(z.string().trim().min(4).max(260)).max(8).optional(),
     failureBoundaries: z.array(z.string().trim().min(4).max(260)).max(8).optional(),
   }),
+  z.object({
+    type: z.literal("propose_tool"),
+    id: z.string().trim().min(2).max(64).regex(/^[a-z0-9][a-z0-9_-]*$/i),
+    name: z.string().trim().min(2).max(120),
+    description: z.string().trim().min(4).max(400),
+    tier: z.enum(["dsl", "sandbox"]).default("sandbox"),
+    scope: z.enum(["global", "group", "member"]).optional(),
+    reasoningMd: z.string().trim().max(2000).optional(),
+    payload: z.record(z.string(), z.unknown()),
+    autoApprove: z.boolean().optional().describe("Chỉ có hiệu lực khi người gọi là Bot Owner và đã đồng ý duyệt luôn trong chat; vẫn bắt buộc 100% test cases PASS."),
+  }).describe("Propose a reusable Tool Forge asset (DSL or isolated pure-JS sandbox function with testCases). Draft by default; auto-activates ONLY when the Bot Owner explicitly approves in chat AND all testCases pass."),
+  z.object({
+    type: z.literal("approve_tool"),
+    id: z.string().trim().min(2).max(64),
+  }).describe("Bot Owner ONLY: approve and activate a Tool Forge draft/tested tool after verifying 100% testCases pass.")
+    .meta({ requiresExplicitUserIntent: true }),
+  z.object({
+    type: z.literal("run_forge_tool"),
+    id: z.string().trim().min(2).max(64),
+    input: z.record(z.string(), z.unknown()).default({}),
+  }).describe("Execute an active Tool Forge DSL or sandbox tool with JSON input."),
 ]);
 
 export type AiAction = z.infer<typeof aiActionSchema>;

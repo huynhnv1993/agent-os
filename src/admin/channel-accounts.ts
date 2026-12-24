@@ -129,28 +129,49 @@ export function listChannelAccounts(sandboxRoot?: string): ChannelAccountView[] 
       if (dirs[0]) legacyAccountId = dirs[0].name;
     }
     const tgView = buildTelegramSettingsView(sandboxRoot);
-    views.unshift({
-      key: `telegram:${legacyAccountId}`,
-      platform: "telegram",
-      accountId: legacyAccountId,
-      displayName: tgView.botWakeName || "Telegram Bot",
-      enabled: true,
-      mode: "legacy",
-      groupCount: countSubdirs(path.join(botRoot, "groups")),
-      memberCount: countSubdirs(path.join(botRoot, "members")),
-      publicFields: {
-        botWakeName: tgView.botWakeName,
-        ownerTelegramIds: tgView.ownerTelegramIds,
-        mtprotoEnabled: tgView.mtprotoEnabled ? "true" : "false",
-        telegramApiId: tgView.telegramApiId,
+    const groupCount = countSubdirs(path.join(botRoot, "groups"));
+    const memberCount = countSubdirs(path.join(botRoot, "members"));
+    views.unshift(
+      {
+        key: "telegram:bot:default",
+        platform: "telegram",
+        accountId: "bot-default",
+        displayName: tgView.botWakeName || "Telegram Bot",
+        enabled: true,
+        mode: "legacy",
+        groupCount,
+        memberCount,
+        publicFields: {
+          role: "bot",
+          botWakeName: tgView.botWakeName,
+          ownerTelegramIds: tgView.ownerTelegramIds,
+        },
+        secretStatus: {
+          botToken: { present: tgView.hasBotToken, hint: tgView.botTokenHint },
+        },
+        updatedAt: tgView.updatedAt,
       },
-      secretStatus: {
-        botToken: { present: tgView.hasBotToken, hint: tgView.botTokenHint },
-        apiHash: { present: tgView.hasApiHash, hint: tgView.hasApiHash ? "Đã cấu hình" : "Chưa cấu hình" },
-        sessionString: { present: tgView.hasSessionString, hint: tgView.hasSessionString ? "Đã cấu hình" : "Chưa cấu hình" },
+      {
+        key: `telegram:mtproto:${legacyAccountId}`,
+        platform: "telegram",
+        accountId: legacyAccountId,
+        displayName: "MTProto Observer",
+        enabled: tgView.mtprotoEnabled,
+        mode: "legacy",
+        groupCount,
+        memberCount,
+        publicFields: {
+          role: "mtproto",
+          mtprotoEnabled: tgView.mtprotoEnabled ? "true" : "false",
+          telegramApiId: tgView.telegramApiId,
+        },
+        secretStatus: {
+          apiHash: { present: tgView.hasApiHash, hint: tgView.hasApiHash ? "Đã cấu hình" : "Chưa cấu hình" },
+          sessionString: { present: tgView.hasSessionString, hint: tgView.hasSessionString ? "Đã cấu hình" : "Chưa cấu hình" },
+        },
+        updatedAt: tgView.updatedAt,
       },
-      updatedAt: tgView.updatedAt,
-    });
+    );
   }
 
   return views;
@@ -188,7 +209,14 @@ export function upsertChannelAccount(
       },
       sandboxRoot,
     );
-    const updated = listChannelAccounts(sandboxRoot).find((a) => a.platform === "telegram" && a.mode === "legacy");
+    const isMtproto = publicFields.role === "mtproto" || input.accountId !== "bot-default";
+    const updated =
+      listChannelAccounts(sandboxRoot).find(
+        (a) =>
+          a.platform === "telegram" &&
+          a.mode === "legacy" &&
+          (isMtproto ? a.publicFields.role === "mtproto" : a.publicFields.role === "bot"),
+      ) ?? listChannelAccounts(sandboxRoot).find((a) => a.platform === "telegram" && a.mode === "legacy");
     if (!updated) throw new Error("Không tìm thấy tài khoản Telegram legacy sau khi lưu.");
     return updated;
   }
@@ -265,6 +293,20 @@ export async function testChannelAccount(
   sandboxRoot?: string,
 ): Promise<{ ok: boolean; detail: string }> {
   if (input.platform === "telegram") {
+    const isLegacyMtproto = input.mode === "legacy" && Boolean(input.accountId) && input.accountId !== "bot-default";
+    if (isLegacyMtproto) {
+      const tgView = buildTelegramSettingsView(sandboxRoot);
+      const ok = Boolean(tgView.telegramApiId && tgView.hasApiHash && tgView.hasSessionString);
+      return ok
+        ? {
+            ok: true,
+            detail: `MTProto Observer đầy đủ (API_ID ${tgView.telegramApiId}, API_HASH & SESSION_STRING đã lưu, trạng thái: ${tgView.mtprotoEnabled ? "Đang bật" : "Đang tắt"}).`,
+          }
+        : {
+            ok: false,
+            detail: "Thiếu TELEGRAM_API_ID, TELEGRAM_API_HASH hoặc TELEGRAM_SESSION_STRING cho MTProto Observer.",
+          };
+    }
     let token = input.secrets?.botToken?.trim();
     if (!token && input.accountId && input.mode !== "legacy") {
       const creds = readJsonSafe<Record<string, string>>(

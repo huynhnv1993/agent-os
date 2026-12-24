@@ -37,6 +37,7 @@ import { handleFaceAction } from "./actions/face-actions.js";
 import { handleImageAnnotateAction } from "./actions/image-annotate-action.js";
 import { handleIntelligenceAction } from "./actions/intelligence-actions.js";
 import { handleSearchPhotosAction } from "./actions/photo-search-action.js";
+import { ForgeToolStore } from "../forge/forge-store.js";
 import type {
   ActionExecutionContext,
   ActionExecutionSummary,
@@ -1266,6 +1267,69 @@ export class ActionExecutor {
               observations,
               isAdmin,
             });
+            break;
+          }
+
+          case "propose_tool":
+          case "approve_tool":
+          case "run_forge_tool": {
+            const isOwner = execCtx.role === "owner";
+            const forge = new ForgeToolStore(this.sandbox.rootDir);
+            try {
+              if (action.type === "propose_tool") {
+                const requestedScope = action.scope ?? "group";
+                const effectiveScope = !isOwner && requestedScope === "global" ? "group" : requestedScope;
+                const scopeId =
+                  effectiveScope === "global"
+                    ? "0"
+                    : effectiveScope === "member"
+                      ? String(execCtx.userId)
+                      : String(execCtx.chatId);
+                const saved = forge.saveTool({
+                  id: action.id,
+                  name: action.name,
+                  description: action.description,
+                  tier: action.tier,
+                  scope: effectiveScope,
+                  scopeId,
+                  reasoningMd: action.reasoningMd ?? "",
+                  payloadJson: JSON.stringify(action.payload),
+                  createdBy: execCtx.username ? `@${execCtx.username}` : String(execCtx.userId),
+                });
+                const tested = await forge.runTestsAsync(saved.id);
+                const allPassed = tested.report.total > 0 && tested.report.passed === tested.report.total;
+                let finalTool = tested.tool;
+                let autoApproved = false;
+                if (isOwner && action.autoApprove && allPassed) {
+                  finalTool = forge.setStatus(saved.id, "active");
+                  autoApproved = true;
+                }
+                const summary = autoApproved
+                  ? `✅ Đã tạo, test PASS ${tested.report.passed}/${tested.report.total} và tự động kích hoạt tool "${finalTool.id}" (v${finalTool.version}) theo sự đồng ý của Bot Owner.`
+                  : `🧪 Đã tạo tool "${finalTool.id}" (v${finalTool.version}, status=${finalTool.status}, test=${tested.report.passed}/${tested.report.total} PASS).${isOwner ? ` Reply đồng ý để kích hoạt hoặc dùng approve_tool.` : " Chờ Bot Owner duyệt để kích hoạt."}`;
+                lines.push(summary);
+                observations.push({ tool: "propose_tool", status: allPassed ? "success" : "partial", output: summary });
+              } else if (action.type === "approve_tool") {
+                if (!isOwner) {
+                  const msg = "⛔ Chỉ Bot Owner mới có quyền duyệt kích hoạt tool.";
+                  lines.push(msg);
+                  observations.push({ tool: "approve_tool", status: "denied", output: msg });
+                } else {
+                  const res = await forge.approveToolByOwner(action.id, true);
+                  const msg = `✅ Bot Owner đã duyệt & kích hoạt tool "${res.tool.id}" (v${res.tool.version}, test=${res.report?.passed ?? 0}/${res.report?.total ?? 0} PASS).`;
+                  lines.push(msg);
+                  observations.push({ tool: "approve_tool", status: "success", output: msg });
+                }
+              } else {
+                const res = await forge.executeTool(action.id, action.input ?? {});
+                const outStr = JSON.stringify(res.output);
+                const msg = `⚙️ Kết quả tool "${res.tool.id}" (${res.durationMs}ms): ${outStr.slice(0, 1200)}`;
+                lines.push(msg);
+                observations.push({ tool: "run_forge_tool", status: "success", output: outStr.slice(0, 2000) });
+              }
+            } finally {
+              forge.close();
+            }
             break;
           }
         }

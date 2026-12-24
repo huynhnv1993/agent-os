@@ -132,19 +132,65 @@ export function mountModelSettings(root, data, esc) {
     const isBridge = item.provider === 'agy-bridge' || item.provider === 'claude-bridge';
     const isClaude = item.provider === 'claude-api';
     const direct = item.provider === 'gemini-api' || isBridge, openai = item.provider === 'openai-compatible';
-    model.value = item.model || (item.provider === 'agy-bridge' ? 'gemini-4-hydrogen-low' : (isClaude || item.provider === 'claude-bridge') ? 'claude-sonnet-4-20250514' : '');
-    model.placeholder = openai ? 'Mã model hoặc nhà cung cấp/model' : (isClaude || item.provider === 'claude-bridge') ? 'claude-sonnet-4-20250514' : 'Mã model Gemini';
+    model.value = item.model || (item.provider === 'agy-bridge' ? 'gemini-4-hydrogen-low' : (isClaude || item.provider === 'claude-bridge') ? 'sonnet' : '');
+    model.placeholder = openai ? 'Mã model hoặc nhà cung cấp/model' : (isClaude || item.provider === 'claude-bridge') ? 'sonnet' : 'Mã model Gemini';
     url.value = item.baseUrl || (isClaude ? 'https://api.anthropic.com' : '');
     url.required = !direct && !isClaude;
     url.disabled = direct;
     find('url-field').hidden = direct;
     find('name-field').classList.toggle('model-wide', direct);
     url.placeholder = openai ? 'https://proxy.example/v1' : isClaude ? 'https://api.anthropic.com' : 'https://proxy.example/v1beta';
-    panel.querySelector('#provider-tip').textContent = isBridge ? 'Kết nối Antigravity Bridge trên máy chủ (không cần API key).'
+    panel.querySelector('#provider-tip').textContent = item.provider === 'claude-bridge' ? 'Kết nối Claude Code CLI trên máy chủ qua host-bridge (không cần API key).'
+      : item.provider === 'agy-bridge' ? 'Kết nối Antigravity CLI (agy) trên máy chủ qua host-bridge (không cần API key).'
       : isClaude ? 'Anthropic Messages API (hoặc Claude proxy) với khóa x-api-key.'
       : direct ? 'Khóa Google AI Studio · ' + new URL(item.baseUrl).host
       : openai ? 'Chat Completions với khóa Bearer, kể cả proxy Gemini.'
       : 'Giao thức generateContent với khóa x-goog-api-key.';
+    const guides = {
+      'agy-bridge': [
+        'Đảm bảo daemon đang chạy trên máy host: <code>npm run host-bridge</code> (cổng <code>18923</code>).',
+        'Nếu gặp lỗi xác thực hoặc hết phiên: đăng nhập lại Antigravity CLI (<code>agy</code>) trên máy host.',
+        'Model gợi ý: <code>gemini-4-hydrogen-low</code>, <code>gemini-4-hydrogen-medium</code>, <code>gemini-4-hydrogen-high</code>.',
+      ],
+      'claude-bridge': [
+        '<strong>Lưu ý:</strong> dùng <code>claude.exe</code> (Claude Code CLI), <strong>không</strong> nối trực tiếp app Claude Desktop GUI.',
+        'Đảm bảo daemon đang chạy trên máy host: <code>npm run host-bridge</code> (cổng <code>18923</code>).',
+        'Nếu báo lỗi OAuth / hết phiên: mở PowerShell chạy <code>claude auth login</code> (hoặc <code>claude</code> → <code>/login</code>).',
+        'Dùng alias mới: <code>sonnet</code>, <code>opus</code>, <code>haiku</code> (tránh <code>claude-sonnet-4-20250514</code> đã ngừng hỗ trợ).',
+      ],
+      'claude-api': [
+        'Lấy API key từ <code>console.anthropic.com</code> → <em>API Keys</em>.',
+        'Mặc định gọi <code>https://api.anthropic.com</code>. Nếu dùng proxy tương thích Anthropic, điền Base URL riêng.',
+        'Model gợi ý: <code>claude-sonnet-4-5</code> hoặc <code>claude-opus-4-5</code>.',
+      ],
+      'gemini-api': [
+        'Tạo khóa miễn phí/trả phí tại Google AI Studio (<code>aistudio.google.com/apikey</code>).',
+        'Dán API key vào ô trên rồi bấm <strong>Tải danh sách model</strong> hoặc <strong>Kiểm tra kết nối</strong>.',
+      ],
+      'gemini-proxy': [
+        'Điền Base URL kết thúc bằng <code>/v1beta</code> (bỏ phần <code>/models/…</code>).',
+        'Nếu bot chạy trong Docker còn proxy chạy trên máy chủ, thay <code>localhost</code> bằng <code>host.docker.internal</code>.',
+      ],
+      'openai-compatible': [
+        'Điền Base URL kết thúc bằng <code>/v1</code> (bỏ <code>/chat/completions</code>).',
+        'Nhập Bearer API key từ OpenAI hoặc proxy tương thích (OpenRouter, LiteLLM, vLLM…).',
+        'Nếu proxy ở máy host và bot ở Docker, dùng <code>host.docker.internal</code> thay cho <code>localhost</code>.',
+      ],
+    };
+    let guideBox = panel.querySelector('#provider-guide');
+    if (!guideBox) {
+      guideBox = document.createElement('details');
+      guideBox.id = 'provider-guide';
+      guideBox.className = 'ch-guide';
+      guideBox.style.marginTop = '12px';
+      const scopeNote = panel.querySelector('.model-scope');
+      if (scopeNote) scopeNote.before(guideBox);
+      else form.append(guideBox);
+    }
+    const steps = guides[item.provider] || [];
+    guideBox.hidden = steps.length === 0;
+    guideBox.open = isBridge;
+    guideBox.innerHTML = `<summary>📖 Hướng dẫn cấu hình &amp; đăng nhập (${item.provider})</summary><ol>${steps.map(s => `<li>${s}</li>`).join('')}</ol>`;
     key.required = !isBridge;
     key.disabled = isBridge;
     key.closest('.field').hidden = isBridge;

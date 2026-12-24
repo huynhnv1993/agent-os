@@ -166,9 +166,11 @@ export class ModelSettings {
     if (input.provider === "claude-api" || input.provider === "claude-bridge") {
       return {
         models: [
-          "claude-sonnet-4-20250514",
-          "claude-3-7-sonnet-20250219",
-          "claude-3-5-haiku-20241022",
+          "sonnet",
+          "opus",
+          "haiku",
+          "claude-sonnet-4-5",
+          "claude-opus-4-5",
         ],
       };
     }
@@ -229,7 +231,10 @@ export class ModelSettings {
             body: JSON.stringify({ prompt, provider: "claude", model }),
             signal: AbortSignal.timeout(this.config.aiCliTimeoutMs),
           });
-          if (!res.ok) throw new Error(`Claude Bridge trả về lỗi HTTP ${res.status}.`);
+          if (!res.ok) {
+            const detail = await res.text().catch(() => "");
+            throw new Error(`Claude Bridge lỗi HTTP ${res.status}${detail ? `: ${detail.slice(0, 200)}` : "."}`);
+          }
           const data = (await res.json()) as { text?: string; durationMs?: number };
           return { text: data.text ?? "", provider: "claude" as const, durationMs: data.durationMs ?? 0 };
         },

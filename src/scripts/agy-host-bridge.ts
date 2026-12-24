@@ -39,7 +39,7 @@ function runHostClaudeCli(prompt: string, model?: string): Promise<{ text: strin
     child.on("close", (code) => {
       const stdout = Buffer.concat(chunks).toString("utf8").trim();
       const stderr = Buffer.concat(errChunks).toString("utf8").trim();
-      if (code !== 0) {
+      if (code !== 0 && (!stdout || !/SessionEnd hook/i.test(stderr))) {
         reject(new Error(stderr || `claude exited with code ${code}`));
         return;
       }
