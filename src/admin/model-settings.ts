@@ -220,24 +220,27 @@ export class ModelSettings {
     if (provider === "claude-bridge") {
       const bridgeUrl = (baseUrl || "http://host.docker.internal:18923").replace(/\/+$/, "");
       const token = process.env.AGY_BRIDGE_TOKEN;
+      const runGenerate = async (prompt: string) => {
+        const res = await fetch(`${bridgeUrl}/v1/generate`, {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            ...(token ? { authorization: `Bearer ${token}` } : {}),
+          },
+          body: JSON.stringify({ prompt, provider: "claude", model }),
+          signal: AbortSignal.timeout(this.config.aiCliTimeoutMs),
+        });
+        if (!res.ok) {
+          const detail = await res.text().catch(() => "");
+          throw new Error(`Claude Bridge lỗi HTTP ${res.status}${detail ? `: ${detail.slice(0, 200)}` : "."}`);
+        }
+        const data = (await res.json()) as { text?: string; durationMs?: number };
+        return { text: data.text ?? "", provider: "claude" as const, durationMs: data.durationMs ?? 0 };
+      };
       return {
-        generate: async (prompt: string) => {
-          const res = await fetch(`${bridgeUrl}/v1/generate`, {
-            method: "POST",
-            headers: {
-              "content-type": "application/json",
-              ...(token ? { authorization: `Bearer ${token}` } : {}),
-            },
-            body: JSON.stringify({ prompt, provider: "claude", model }),
-            signal: AbortSignal.timeout(this.config.aiCliTimeoutMs),
-          });
-          if (!res.ok) {
-            const detail = await res.text().catch(() => "");
-            throw new Error(`Claude Bridge lỗi HTTP ${res.status}${detail ? `: ${detail.slice(0, 200)}` : "."}`);
-          }
-          const data = (await res.json()) as { text?: string; durationMs?: number };
-          return { text: data.text ?? "", provider: "claude" as const, durationMs: data.durationMs ?? 0 };
-        },
+        hasReadOnlyModel: true,
+        generate: runGenerate,
+        generateReadOnly: async (prompt: string) => ({ text: (await runGenerate(prompt)).text }),
       } as unknown as CliModelProvider;
     }
     const { apiKey } = this.credentials(profile);
@@ -249,10 +252,12 @@ export class ModelSettings {
         timeoutMs: this.config.aiCliTimeoutMs,
       });
       return {
+        hasReadOnlyModel: true,
         generate: async (prompt: string) => {
           const res = await claude.generate(prompt);
           return { text: res.text, provider: "claude" as const, durationMs: res.durationMs };
         },
+        generateReadOnly: async (prompt: string) => ({ text: (await claude.generate(prompt)).text }),
       } as unknown as CliModelProvider;
     }
     const options = { model, timeoutMs: this.config.aiCliTimeoutMs, workingDir: "", post: postConfiguredModel };
@@ -274,14 +279,23 @@ export class ModelSettings {
     if (!candidate.apiKey && saved?.baseUrl === candidate.baseUrl && saved.apiKey) candidate.apiKey = saved.apiKey;
     const provider = this.createProvider(candidate);
     const started = Date.now();
+    const isBridge = candidate.provider === "agy-bridge" || candidate.provider === "claude-bridge";
+    const testTimeoutMs = isBridge ? 60_000 : 15_000;
     try {
-      const result = await provider.generateReadOnly(testPrompt, {
-        phase: "final", messages: [{ role: "user", content: testPrompt }], allowedActions: [],
-        signal: AbortSignal.any([signal, AbortSignal.timeout(15_000)]),
-      });
+      const result = candidate.provider === "agy-bridge"
+        ? await provider.generate(testPrompt, { tier: "fast", sessionKey: "admin:model-test" })
+        : await provider.generateReadOnly(testPrompt, {
+            phase: "final", messages: [{ role: "user", content: testPrompt }], allowedActions: [],
+            signal: AbortSignal.any([signal, AbortSignal.timeout(testTimeoutMs)]),
+          });
       signal.throwIfAborted();
       if (containsToolPayload(result.text)) throw new ModelResponseError();
-    } catch (error) { throw probeFailure(error); }
+    } catch (error) {
+      if (isBridge && error instanceof Error && !/abort|timeout/i.test(error.name)) {
+        throw new ConsoleError(502, error.message.slice(0, 260));
+      }
+      throw probeFailure(error);
+    }
     const receipt = randomUUID();
     this.tested = { profile: candidate, receipt, expires: Date.now() + testValidityMs };
     this.expiry = setTimeout(() => this.clearTest(), testValidityMs);

@@ -24,30 +24,151 @@ const generateReqSchema = z.object({
   conversationTitle: z.string().trim().max(200).optional(),
 });
 
-function runHostClaudeCli(prompt: string, model?: string): Promise<{ text: string; durationMs: number }> {
-  const start = Date.now();
-  return new Promise((resolve, reject) => {
+class PersistentClaudeWorker {
+  private child: ReturnType<typeof spawn> | null = null;
+  private currentModel: string | undefined;
+  private buf = "";
+  private stderrTail = "";
+  private pending: {
+    resolve: (v: { text: string; durationMs: number }) => void;
+    reject: (e: Error) => void;
+    timer: ReturnType<typeof setTimeout>;
+    started: number;
+  } | null = null;
+  private queue: Promise<void> = Promise.resolve();
+
+  private stop(): void {
+    if (this.pending) {
+      clearTimeout(this.pending.timer);
+      this.pending.reject(new Error(this.stderrTail || "Claude worker stopped unexpectedly."));
+      this.pending = null;
+    }
+    if (this.child) {
+      try {
+        this.child.stdin?.end();
+        this.child.kill();
+      } catch { /* ignore */ }
+      this.child = null;
+    }
+    this.buf = "";
+    this.stderrTail = "";
+  }
+
+  private ensureStarted(model?: string): ReturnType<typeof spawn> {
+    if (this.child && !this.child.killed && this.child.exitCode === null && this.currentModel === model) {
+      return this.child;
+    }
+    this.stop();
     const bin = process.platform === "win32" ? "claude.exe" : "claude";
-    const args = ["-p", "-", "--output-format", "text"];
+    const args = [
+      "-p",
+      "--input-format",
+      "stream-json",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--no-session-persistence",
+      "--setting-sources",
+      "",
+    ];
     if (model) args.push("--model", model);
     const child = spawn(bin, args, { stdio: ["pipe", "pipe", "pipe"], windowsHide: true });
-    const chunks: Buffer[] = [];
-    const errChunks: Buffer[] = [];
-    child.stdout.on("data", (d: Buffer) => chunks.push(d));
-    child.stderr.on("data", (d: Buffer) => errChunks.push(d));
-    child.on("error", reject);
-    child.on("close", (code) => {
-      const stdout = Buffer.concat(chunks).toString("utf8").trim();
-      const stderr = Buffer.concat(errChunks).toString("utf8").trim();
-      if (code !== 0 && (!stdout || !/SessionEnd hook/i.test(stderr))) {
-        reject(new Error(stderr || `claude exited with code ${code}`));
-        return;
+    this.child = child;
+    this.currentModel = model;
+
+    child.stdout?.setEncoding("utf8");
+    child.stdout?.on("data", (chunk: string) => {
+      this.buf += chunk;
+      let idx = this.buf.indexOf("\n");
+      while (idx !== -1) {
+        const line = this.buf.slice(0, idx).trim();
+        this.buf = this.buf.slice(idx + 1);
+        idx = this.buf.indexOf("\n");
+        if (!line || !line.startsWith("{")) continue;
+        try {
+          const msg = JSON.parse(line) as { type?: string; result?: unknown; is_error?: boolean; subtype?: string };
+          if (msg.type === "result" && this.pending) {
+            const p = this.pending;
+            this.pending = null;
+            clearTimeout(p.timer);
+            const text = typeof msg.result === "string" ? msg.result.trim() : "";
+            if (msg.is_error) {
+              p.reject(new Error(text || this.stderrTail || `Claude returned error (${msg.subtype ?? "unknown"})`));
+            } else {
+              p.resolve({
+                text: text || "(Claude CLI không trả về nội dung.)",
+                durationMs: Date.now() - p.started,
+              });
+            }
+          }
+        } catch { /* ignore non-JSON lines */ }
       }
-      resolve({ text: stdout || "(Claude CLI không trả về nội dung.)", durationMs: Date.now() - start });
     });
-    child.stdin.write(prompt);
-    child.stdin.end();
-  });
+
+    child.stderr?.setEncoding("utf8");
+    child.stderr?.on("data", (chunk: string) => {
+      this.stderrTail = (this.stderrTail + chunk).slice(-1000).trim();
+    });
+
+    child.on("close", () => {
+      if (this.child === child) this.child = null;
+      if (this.pending) {
+        const p = this.pending;
+        this.pending = null;
+        clearTimeout(p.timer);
+        p.reject(new Error(this.stderrTail || "Claude worker exited before returning result."));
+      }
+    });
+
+    child.on("error", (err) => {
+      if (this.child === child) this.child = null;
+      if (this.pending) {
+        const p = this.pending;
+        this.pending = null;
+        clearTimeout(p.timer);
+        p.reject(err);
+      }
+    });
+
+    return child;
+  }
+
+  public generate(prompt: string, model?: string, timeoutMs = 90_000): Promise<{ text: string; durationMs: number }> {
+    const task = this.queue.then(
+      () =>
+        new Promise<{ text: string; durationMs: number }>((resolve, reject) => {
+          const started = Date.now();
+          let child: ReturnType<typeof spawn>;
+          try {
+            child = this.ensureStarted(model);
+          } catch (err) {
+            reject(err instanceof Error ? err : new Error(String(err)));
+            return;
+          }
+          const timer = setTimeout(() => {
+            if (this.pending) {
+              this.pending = null;
+              this.stop();
+              reject(new Error(`Claude worker timed out after ${timeoutMs}ms.`));
+            }
+          }, timeoutMs);
+          this.pending = { resolve, reject, timer, started };
+          const payload = JSON.stringify({ type: "user", message: { role: "user", content: prompt } }) + "\n";
+          child.stdin?.write(payload);
+        }),
+    );
+    this.queue = task.then(
+      () => undefined,
+      () => undefined,
+    );
+    return task;
+  }
+}
+
+const claudeWorker = new PersistentClaudeWorker();
+
+function runHostClaudeCli(prompt: string, model?: string): Promise<{ text: string; durationMs: number }> {
+  return claudeWorker.generate(prompt, model);
 }
 
 const resetReqSchema = z.object({

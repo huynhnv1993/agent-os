@@ -378,13 +378,23 @@ export function createConsoleServer(data: ConsoleData, webRoot: string, chatMode
             provider?: { id: string; label: string; enabled: boolean; model: string; baseUrl?: string };
           };
           if (raw.action === "test" && raw.provider) {
-            const out = await invokeStageProvider(
-              raw.provider as never,
-              "Reply with the word OK only.",
-              { timeoutMs: 25_000 },
-            );
-            json(200, { ok: true, durationMs: out.durationMs, sample: out.text.slice(0, 80) });
-            return;
+            try {
+              const out = await invokeStageProvider(
+                raw.provider as never,
+                "Reply with the word OK only.",
+                { timeoutMs: 60_000 },
+              );
+              json(200, { ok: true, durationMs: out.durationMs, sample: out.text.slice(0, 80) });
+              return;
+            } catch (err) {
+              const msg = err instanceof Error ? err.message : String(err);
+              const hint = /oauth|authenticate|login/i.test(msg)
+                ? " (Gợi ý: mở PowerShell trên máy host và chạy: claude auth login)"
+                : /retired/i.test(msg)
+                  ? " (Gợi ý: đổi mã model sang alias mới như sonnet, opus hoặc haiku)"
+                  : "";
+              throw new ConsoleError(502, `${msg.slice(0, 260)}${hint}`);
+            }
           }
           const parsed = stageRoutingConfigSchema.safeParse(raw.config ?? raw);
           if (!parsed.success) {
