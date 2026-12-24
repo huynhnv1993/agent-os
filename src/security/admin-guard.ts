@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import path from "node:path";
+
 export interface ChatMemberLike {
   status: string;
   can_post_messages?: boolean;
@@ -71,10 +74,29 @@ export class AdminGuard {
 
   public isGroupAllowed(chatId: number): boolean {
     if (this.disabledGroupIds.has(chatId)) return false;
+    if (this.isDisabledInFile(chatId)) return false;
     if (this.allowedGroupIds.size === 0) {
       return true;
     }
     return this.allowedGroupIds.has(chatId);
+  }
+
+  private disabledFileMtimeMs = -1;
+  private disabledFileSet = new Set<number>();
+  private isDisabledInFile(chatId: number): boolean {
+    try {
+      const root = process.env.SANDBOX_ROOT || path.join(process.cwd(), "workspace");
+      const file = path.join(root, ".bot", "disabled-groups.json");
+      const stat = fs.statSync(file);
+      if (stat.mtimeMs !== this.disabledFileMtimeMs) {
+        const raw = JSON.parse(fs.readFileSync(file, "utf8")) as unknown;
+        this.disabledFileSet = new Set(Array.isArray(raw) ? raw.map(Number).filter(Number.isFinite) : []);
+        this.disabledFileMtimeMs = stat.mtimeMs;
+      }
+      return this.disabledFileSet.has(chatId);
+    } catch {
+      return false;
+    }
   }
 
   private async getChatMemberCached(

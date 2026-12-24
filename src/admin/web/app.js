@@ -545,7 +545,7 @@ function groupTable(groups) {
     return `<tr data-scope="${esc(g.key)}">
       <td><button class="group-name" data-group="${esc(g.key)}"><span class="avatar" aria-hidden="true">${esc(Array.from(g.title)[0]?.toUpperCase())}</span><span><strong>${esc(g.title)}</strong><small>${esc(source)} · ${esc(g.chatId)}</small></span></button></td>
       <td class="number">${messages}</td><td>${media}</td><td class="optional">${index}</td><td class="optional number">${latest}</td>
-      <td><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" data-config-group="${esc(g.key)}">Cấu hình</button><button class="btn group-chat" data-chat-group="${esc(g.key)}" aria-label="Hỏi kho dữ liệu của ${esc(g.title)} · ${esc(source)}">Hỏi nhóm <span aria-hidden="true">↗</span></button></div></td>
+      <td><div class="group-row-actions"><button class="btn" data-config-group="${esc(g.key)}">Cấu hình</button><button class="btn group-chat" data-chat-group="${esc(g.key)}" aria-label="Hỏi kho dữ liệu của ${esc(g.title)} · ${esc(source)}">Hỏi nhóm <span aria-hidden="true">↗</span></button></div></td>
     </tr>`;
   });
   return `<div class="table-wrap group-list"><table><thead><tr><th>Nhóm / nguồn</th><th>Tin nhắn</th><th>Media đã lưu</th><th class="optional">Chỉ mục</th><th class="optional">Tin mới nhất</th><th>Hỏi đáp</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
@@ -604,19 +604,109 @@ async function render() {
   stopArchiveChat?.();stopArchiveChat=undefined;
   const ticket=++generation;
   saveLocation();
-  const active = navItems.find(item => item.dataset.view === view);
-  const label = active.querySelector('span').textContent;
+  const VIEW_PARENT = {
+    groups: 'groups', messages: 'groups', media: 'groups',
+    knowledge: 'knowledge', rag: 'knowledge',
+    tasks: 'tasks', jobs: 'tasks', workflows: 'tasks', diagnostics: 'tasks',
+  };
+  const SUBNAV_GROUPS = {
+    groups: [
+      ['groups', 'Danh sách nhóm'],
+      ['messages', 'Tin nhắn'],
+      ['media', 'Thư viện media'],
+    ],
+    knowledge: [
+      ['knowledge', 'Kho tri thức'],
+      ['rag', 'Kiểm tra RAG'],
+    ],
+    tasks: [
+      ['tasks', 'Trung tâm tác vụ'],
+      ['jobs', 'Tiến độ thu thập'],
+      ['workflows', 'Quy trình'],
+      ['diagnostics', 'Chẩn đoán'],
+    ],
+  };
+  const activeParent = VIEW_PARENT[view] || view;
+  const active = navItems.find(item => item.dataset.view === activeParent) || navItems[0];
+  const label = active ? active.querySelector('span').textContent : view;
+  const ensureSubnav = () => {
+    const existing = content.querySelector('#view-subnav');
+    const groupTabs = SUBNAV_GROUPS[activeParent];
+    if (!groupTabs) { existing?.remove(); return; }
+    const bar = document.createElement('nav');
+    bar.id = 'view-subnav';
+    bar.className = 'subnav-strip';
+    bar.setAttribute('aria-label', 'Phân mục');
+    bar.innerHTML = groupTabs.map(([id, text]) => `<a class="subnav-tab ${view===id?'active':''}" href="#${id}">${esc(text)}</a>`).join('');
+    if (existing) existing.replaceWith(bar);
+    else content.prepend(bar);
+  };
   for (const item of navItems) {
     item.classList.toggle('active', item === active);
     if (item === active) item.setAttribute('aria-current','page');
     else item.removeAttribute('aria-current');
   }
-  document.title = label + ' · Cục Súc';
+  document.title = label + ' · Agent OS';
   $('.crumb-active').textContent = label;
   $('#nav-section').textContent = ['chat','overview'].includes(view) ? 'Không gian làm việc'
     : ['config','jobs','tasks','workflows','diagnostics'].includes(view) ? 'Vận hành' : 'Kho dữ liệu';
   content.dataset.page = view;
   const conn = $('#connection');
+  let cachedAccounts = [];
+  const renderChannelPopover = () => {
+    let pop = $('#ch-popover');
+    if (pop) { pop.remove(); return; }
+    const wrap = conn?.closest('.top-actions');
+    if (!wrap) return;
+    pop = document.createElement('div');
+    pop.id = 'ch-popover';
+    pop.className = 'ch-popover';
+    const items = cachedAccounts.map(a => `<div class="ch-popover-item">
+      <div><span class="ch-popover-dot ${a.enabled?'on':'off'}"></span><strong>${esc(a.displayName)}</strong><small>${esc(a.platform)} · ${esc(a.accountId)} · ${a.mode==='isolated'?'Cô lập':'Legacy'}</small></div>
+      <span>${a.enabled?'Bật':'Tắt'}</span>
+    </div>`).join('');
+    pop.innerHTML = `<div class="ch-popover-head"><span>Trạng thái tài khoản kênh</span><span class="note">${cachedAccounts.length} kênh</span></div>
+      ${items || '<p class="note" style="margin:6px 0">Chưa có tài khoản nào.</p>'}
+      <div class="ch-popover-foot"><button type="button" class="btn btn-primary" id="ch-pop-manage">Quản lý kênh →</button></div>`;
+    wrap.appendChild(pop);
+    pop.querySelector('#ch-pop-manage')?.addEventListener('click', () => {
+      pop.remove();
+      location.hash = 'config';
+      setTimeout(() => document.querySelector('[data-cfg-tab="channels"]')?.click(), 60);
+    });
+    const onOutside = (ev) => {
+      if (!pop.contains(ev.target) && ev.target !== conn) {
+        pop.remove();
+        document.removeEventListener('click', onOutside);
+      }
+    };
+    setTimeout(() => document.addEventListener('click', onOutside), 0);
+  };
+  if (conn && !conn.dataset.boundChannelsClick) {
+    conn.dataset.boundChannelsClick = '1';
+    conn.addEventListener('click', () => renderChannelPopover());
+  }
+  const updateChannelBadge = () => {
+    if (!conn) return;
+    fetch('/api/config/channels', { credentials: 'same-origin', signal: AbortSignal.timeout(8000) })
+      .then(r => (r.ok ? r.json() : null))
+      .then(info => {
+        cachedAccounts = info?.accounts || [];
+        if (!cachedAccounts.length) {
+          conn.textContent = 'Chưa có kênh';
+          conn.className = 'status-pill';
+          return;
+        }
+        const activeCount = cachedAccounts.filter(a => a.enabled).length;
+        conn.textContent = `${activeCount}/${cachedAccounts.length} kênh bật`;
+        conn.className = activeCount > 0 ? 'status-pill ok' : 'status-pill';
+      })
+      .catch(() => {
+        conn.textContent = 'Xem kênh';
+      });
+  };
+  updateChannelBadge();
+  setTimeout(ensureSubnav, 0);
   if (view === 'config') {
     conn.textContent = 'Quản trị cục bộ';
     conn.className = 'status-pill';
@@ -634,8 +724,7 @@ async function render() {
     return;
   }
   if (!snapshot && view !== 'chat') {
-    conn.textContent = 'Đang kết nối…';
-    conn.className = 'status-pill';
+    updateChannelBadge();
     content.innerHTML = `${heading(view==='tasks'?'Trung tâm tác vụ':titles[view][0],'Đang đọc danh sách nhóm…')}
       <div class="loading" aria-busy="true"><div class="skeleton wide"></div><div class="skeleton tall"></div></div>`;
     await load();
@@ -1006,29 +1095,53 @@ document.addEventListener('click',event=>{
     panel.innerHTML = '<div class="loading"><div class="skeleton"></div></div>';
     void (async () => {
       try {
-        const cfg = await api(`/api/group-config?key=${encodeURIComponent(gKey)}`);
+        const cfg = await api('group-config', { key: gKey });
         const p = cfg.profile || {};
-        panel.innerHTML = `<section class="card" style="padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
-            <div><h3 style="margin:0">Cấu hình & Profile nhóm: ${esc(p.title || gKey)}</h3><small class="note">Chat ID: ${esc(cfg.chatId)} · Alias: ${esc(p.alias || 'Chưa đặt')} · Voice Echo: ${esc(p.voiceEchoMode)} · Face Guard: ${esc(p.faceGuardMode)}</small></div>
-            <label style="display:flex;align-items:center;gap:8px;font-weight:600"><input type="checkbox" id="gc-enabled" ${cfg.enabled ? 'checked' : ''}> Bật Bot trong nhóm</label>
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px">
-            <div class="field"><label for="gc-mode">Chế độ trò chuyện (chatMode)</label>
-              <select id="gc-mode">${['strict','followup','lurker','social','party'].map(m=>`<option value="${m}" ${p.chatMode===m?'selected':''}>${m}</option>`).join('')}</select>
+        const groupInfo = snapshot.groups.find(x => x.key === gKey);
+        const title = p.title || groupInfo?.title || gKey;
+        panel.innerHTML = `<section class="gc-card" aria-label="Cấu hình nhóm">
+          <div class="gc-head">
+            <div>
+              <h3 class="gc-title">${esc(title)}</h3>
+              <p class="gc-meta">Chat ID: <code>${esc(cfg.chatId)}</code> · Alias: ${esc(p.alias || 'Chưa đặt')} · Voice Echo: ${esc(p.voiceEchoMode)} · Face Guard: ${esc(p.faceGuardMode)}</p>
             </div>
-            <div class="field"><label for="gc-model">Model ưu tiên</label>
-              <select id="gc-model">${['agy','proxy'].map(m=>`<option value="${m}" ${p.preferredModel===m?'selected':''}>${m}</option>`).join('')}</select>
+            <label class="gc-switch"><input type="checkbox" id="gc-enabled" ${cfg.enabled ? 'checked' : ''}><span id="gc-enabled-label">${cfg.enabled ? 'Bot đang BẬT' : 'Bot đang TẮT'}</span></label>
+          </div>
+          <div class="gc-body">
+            <div class="gc-grid">
+              <div class="gc-field"><label for="gc-mode">Chế độ trò chuyện</label>
+                <select id="gc-mode">${['strict','followup','lurker','social','party'].map(m=>`<option value="${m}" ${p.chatMode===m?'selected':''}>${m}</option>`).join('')}</select>
+              </div>
+              <div class="gc-field"><label for="gc-model">Model ưu tiên</label>
+                <select id="gc-model">${['agy','proxy'].map(m=>`<option value="${m}" ${p.preferredModel===m?'selected':''}>${m}</option>`).join('')}</select>
+              </div>
+            </div>
+            <div class="gc-field"><label for="gc-rules">RULES.md của nhóm (chỉnh sửa trực tiếp)</label>
+              <textarea id="gc-rules" rows="9" placeholder="Mỗi quy tắc một dòng bắt đầu bằng dấu - ...">${esc(cfg.rulesMd || '')}</textarea>
+            </div>
+            <div class="gc-field">
+              <label>Thành viên đã ghi nhận (${(cfg.members || []).length})</label>
+              <div class="gc-members">${
+                (cfg.members || []).length
+                  ? (cfg.members || []).map(m => `<a class="gc-member-chip" href="#members" title="Xem hồ sơ & rule riêng"><span>${esc(m.displayName)}${m.username ? ` (@${esc(m.username.replace(/^@/,''))})` : ''}</span>${m.hasPersonalRules ? '<span class="chip-rule">Rule</span>' : ''}</a>`).join('')
+                  : '<span class="note">Chưa có danh sách thành viên trong MEMBERS.json.</span>'
+              }</div>
             </div>
           </div>
-          <div class="field" style="margin-bottom:12px"><label for="gc-rules">RULES.md của nhóm (chỉnh sửa trực tiếp)</label>
-            <textarea id="gc-rules" rows="8" style="width:100%;font-family:monospace;padding:8px">${esc(cfg.rulesMd || '')}</textarea>
-          </div>
-          <div style="display:flex;gap:10px;align-items:center">
-            <button type="button" class="btn btn-primary" id="gc-save" data-gc-key="${esc(gKey)}">Lưu cấu hình nhóm</button>
-            <span id="gc-status" class="note" role="status"></span>
+          <div class="gc-foot">
+            <label class="ch-check" style="color:var(--ink-secondary)"><input type="checkbox" id="gc-notify" checked> <span>Gửi thông báo vào nhóm khi đổi trạng thái bật/tắt</span></label>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <span id="gc-status" class="note" role="status">Áp dụng ngay, không cần restart.</span>
+              <button type="button" class="btn btn-ghost" id="gc-close">Đóng</button>
+              <button type="button" class="btn btn-primary" id="gc-save" data-gc-key="${esc(gKey)}">Lưu cấu hình nhóm</button>
+            </div>
           </div>
         </section>`;
+        panel.querySelector('#gc-enabled')?.addEventListener('change', (e) => {
+          const lbl = panel.querySelector('#gc-enabled-label');
+          if (lbl) lbl.textContent = e.target.checked ? 'Bot đang BẬT' : 'Bot đang TẮT';
+        });
+        panel.querySelector('#gc-close')?.addEventListener('click', () => { panel.innerHTML = ''; });
         panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       } catch (err) {
         panel.innerHTML = `<p class="directory-warning">${esc(err?.message || 'Không tải được cấu hình nhóm.')}</p>`;
@@ -1044,20 +1157,163 @@ document.addEventListener('click',event=>{
     if (st) st.textContent = 'Đang lưu...';
     void (async () => {
       try {
-        await api('/api/group-config', {
+        const saveRes = await fetch('/api/group-config', {
           method: 'POST',
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             key: gKey,
             enabled: Boolean($('#gc-enabled')?.checked),
+            notifyGroup: Boolean($('#gc-notify')?.checked),
             chatMode: $('#gc-mode')?.value,
             preferredModel: $('#gc-model')?.value,
             rulesMd: $('#gc-rules')?.value ?? '',
           }),
         });
-        if (st) st.textContent = '✅ Đã lưu thành công!';
+        const saveData = await saveRes.json().catch(() => ({}));
+        if (!saveRes.ok) throw new Error(saveData.error || 'Lưu thất bại');
+        if (st) st.textContent = saveData.notified ? '✅ Đã lưu & gửi thông báo vào nhóm!' : '✅ Đã lưu thành công!';
       } catch (err) {
         if (st) st.textContent = '❌ ' + (err?.message || 'Lưu thất bại');
+      } finally {
+        button.disabled = false;
+      }
+    })();
+    return;
+  }
+  if (button.hasAttribute('data-member-rules')) {
+    const uid = button.getAttribute('data-member-rules');
+    const box = document.getElementById(`member-rules-${uid}`);
+    if (!uid || !box) return;
+    if (box.innerHTML.trim()) { box.innerHTML = ''; return; }
+    box.innerHTML = '<p class="note">Đang tải rule riêng...</p>';
+    void (async () => {
+      try {
+        const res = await api('member-rules', { user: uid });
+        box.innerHTML = `<div class="member-rules-box">
+          <strong>Rule riêng (.bot/members/${esc(uid)}/RULES.md)</strong>
+          <textarea rows="6" id="mr-text-${esc(uid)}" placeholder="Chưa có rule riêng cho thành viên này. Mỗi dòng bắt đầu bằng dấu - ...">${esc(res.rulesMd || '')}</textarea>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button type="button" class="btn btn-primary" data-save-member-rules="${esc(uid)}">Lưu rule riêng</button>
+            <span class="note" id="mr-status-${esc(uid)}"></span>
+          </div>
+        </div>`;
+      } catch (err) {
+        box.innerHTML = `<p class="note is-error">${esc(err?.message || 'Không tải được rule riêng.')}</p>`;
+      }
+    })();
+    return;
+  }
+  if (button.hasAttribute('data-save-member-rules')) {
+    const uid = button.getAttribute('data-save-member-rules');
+    const st = document.getElementById(`mr-status-${uid}`);
+    const txt = document.getElementById(`mr-text-${uid}`)?.value ?? '';
+    if (st) st.textContent = 'Đang lưu...';
+    void (async () => {
+      try {
+        const r = await fetch('/api/member-rules', {
+          method: 'POST', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId: uid, rulesMd: txt }),
+        });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(d.error || 'Lưu thất bại');
+        if (st) st.textContent = '✅ Đã lưu rule riêng!';
+      } catch (err) {
+        if (st) st.textContent = '❌ ' + (err?.message || 'Lưu thất bại');
+      }
+    })();
+    return;
+  }
+  if (button.hasAttribute('data-member-sim')) {
+    const uid = button.getAttribute('data-member-sim');
+    const name = button.getAttribute('data-member-sim-name') || '';
+    const groupKey = button.getAttribute('data-member-sim-group') || selected || '';
+    const box = document.getElementById(`member-sim-${uid}`);
+    if (!uid || !box) return;
+    if (box.innerHTML.trim()) { box.innerHTML = ''; return; }
+    const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    box.innerHTML = `<section class="sim-card" aria-label="Test giả lập vai trò">
+      <div class="sim-head">
+        <div class="sim-title">Test giả lập vai trò <span class="sim-badge">Dry-run</span></div>
+        <span class="sim-sub">Không gửi Telegram · Dùng bộ nhớ &amp; rule thật của ${esc(name || uid)} · Chưa gọi tool/DB ngoài</span>
+      </div>
+      <div class="sim-body">
+        <div class="sim-grid">
+          <div class="sim-field">
+            <label for="sim-time-${esc(uid)}">Thời gian giả lập (giờ Việt Nam)</label>
+            <input type="text" id="sim-time-${esc(uid)}" value="${esc(today)} 16:05 (giờ Việt Nam UTC+7)" placeholder="Trống = giờ hiện tại" />
+          </div>
+          <div class="sim-field">
+            <label for="sim-msg-${esc(uid)}">Tin nhắn thử nghiệm</label>
+            <input type="text" id="sim-msg-${esc(uid)}" placeholder="Nhập tin nhắn cần test (vd: Vào việc)" />
+          </div>
+        </div>
+        <div class="sim-actions">
+          <button type="button" class="btn btn-primary" data-run-member-sim="${esc(uid)}" data-sim-name="${esc(name)}" data-sim-group="${esc(groupKey)}">Chạy thử</button>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);cursor:pointer">
+            <input type="checkbox" id="sim-domain-${esc(uid)}" checked />
+            Nạp dữ liệu domain thật (read-only)
+          </label>
+          <span class="sim-status" id="sim-status-${esc(uid)}" role="status"></span>
+        </div>
+        <div class="sim-result" id="sim-result-${esc(uid)}" hidden>
+          <div class="sim-meta" id="sim-meta-${esc(uid)}"></div>
+          <pre class="sim-reply" id="sim-out-${esc(uid)}"></pre>
+        </div>
+      </div>
+    </section>`;
+    const msgInput = document.getElementById(`sim-msg-${uid}`);
+    msgInput?.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter' && !ev.shiftKey) {
+        ev.preventDefault();
+        box.querySelector(`[data-run-member-sim="${CSS.escape(uid)}"]`)?.click();
+      }
+    });
+    msgInput?.focus();
+    return;
+  }
+  if (button.hasAttribute('data-run-member-sim')) {
+    const uid = button.getAttribute('data-run-member-sim');
+    const name = button.getAttribute('data-sim-name') || '';
+    const groupKey = button.getAttribute('data-sim-group') || selected || '';
+    const timeVn = document.getElementById(`sim-time-${uid}`)?.value ?? '';
+    const message = document.getElementById(`sim-msg-${uid}`)?.value ?? '';
+    const includeDomainData = document.getElementById(`sim-domain-${uid}`)?.checked !== false;
+    const st = document.getElementById(`sim-status-${uid}`);
+    const resultBox = document.getElementById(`sim-result-${uid}`);
+    const meta = document.getElementById(`sim-meta-${uid}`);
+    const out = document.getElementById(`sim-out-${uid}`);
+    if (!message.trim()) {
+      if (st) { st.className = 'sim-status is-err'; st.textContent = 'Nhập nội dung tin nhắn trước khi chạy thử.'; }
+      return;
+    }
+    button.disabled = true;
+    if (st) { st.className = 'sim-status'; st.textContent = 'Đang chạy giả lập...'; }
+    if (resultBox) resultBox.hidden = true;
+    void (async () => {
+      try {
+        const r = await fetch('/api/simulate-turn', {
+          method: 'POST', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ groupKey, userId: uid, callerName: name, timeVn, message, includeDomainData }),
+        });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(d.error || 'Giả lập thất bại');
+        const chips = [];
+        if (d.providerUsed) chips.push(`<span class="sim-chip is-provider">${esc(d.providerUsed)}</span>`);
+        if (d.latencyMs !== undefined) chips.push(`<span class="sim-chip">${esc(d.latencyMs)} ms</span>`);
+        if (d.loaded?.groupRules) chips.push('<span class="sim-chip">Group RULES</span>');
+        if (d.loaded?.groupMemory) chips.push('<span class="sim-chip">Group MEMORY</span>');
+        if (d.loaded?.memberRules) chips.push('<span class="sim-chip">Member RULES</span>');
+        if (d.loaded?.memberMemory) chips.push('<span class="sim-chip">Member MEMORY</span>');
+        if (d.loaded?.domain) chips.push(`<span class="sim-chip is-provider">Domain: ${esc(d.loaded.domain.domainId)} (${esc(d.loaded.domain.sampleCount)} kỳ → ${esc(d.loaded.domain.latestDate)})</span>`);
+        if (st) { st.className = 'sim-status is-ok'; st.textContent = 'Hoàn tất giả lập.'; }
+        if (meta) meta.innerHTML = chips.join('');
+        if (out) out.textContent = d.reply || '(Phản hồi trống)';
+        if (resultBox) resultBox.hidden = false;
+      } catch (err) {
+        if (st) { st.className = 'sim-status is-err'; st.textContent = err?.message || 'Giả lập thất bại'; }
       } finally {
         button.disabled = false;
       }

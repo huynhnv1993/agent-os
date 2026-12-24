@@ -24,7 +24,7 @@ export function renderChatTurn(turn) {
   const preview = result?.status === "generating" && result.citations?.[0];
   return `<article class="archive-chat-turn">
     <div class="archive-chat-question"><span>Bạn</span><p>${esc(turn.question)}</p></div>
-    <div class="archive-chat-answer"><span>Cục Súc · Kho dữ liệu</span>
+    <div class="archive-chat-answer"><span>Agent OS · Kho dữ liệu</span>
       <div data-chat-part="reply">${renderChatReply(result)}</div>
       <p class="note" role="status" data-chat-part="status">${esc(turn.error || result?.detail || "Đang tiếp nhận câu hỏi…")}</p>
       <div class="archive-chat-elapsed" hidden></div>

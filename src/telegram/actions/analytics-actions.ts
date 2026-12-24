@@ -4,6 +4,7 @@ import { ensureDefaultPlaybooks } from "../../ai/default-playbooks.js";
 import {
   analyzeNumberPoolSeries,
   analyzeNumericSeries,
+  buildNumberPoolNeighborGaps,
   runWalkForwardBacktest,
   strategyDslSchema,
 } from "../../ai/strategy-compute.js";
@@ -429,11 +430,28 @@ async function executeAnalyticsAction(
           analysisComputed = true;
           metricsSnapshot.topPicks = calc.topPicks.map((p) => p.num);
           metricsSnapshot.backtestHitRate = bt.strategyHitRate;
+          const gapItems = Object.entries(calc.gapByItem)
+            .filter(([, g]) => g >= 10)
+            .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+            .map(([num]) => buildNumberPoolNeighborGaps(calc.gapByItem, num))
+            .filter((x): x is NonNullable<typeof x> => x !== null);
+          const detailTargets = gapItems.length > 0
+            ? gapItems
+            : calc.longestGaps.map((p) => buildNumberPoolNeighborGaps(calc.gapByItem, p.num)).filter((x): x is NonNullable<typeof x> => x !== null);
           sections.push(
             `[TÍNH TOÁN CODE THẬT — cửa sổ ${calc.windowUsed} kỳ, chiến lược=${activeStrategy?.name ?? action.style ?? "balanced"}]`,
             `- Top điểm cao nhất: ${calc.topPicks.map((p) => `${p.num} (tần suất=${p.freq}, gan=${p.gapDays}d, điểm=${p.score})`).join(" | ")}`,
             `- Top nóng nhất: ${calc.hottest.map((p) => `${p.num}(${p.freq})`).join(", ")}`,
             `- Top gan nhất: ${calc.longestGaps.map((p) => `${p.num}(${p.gapDays}d)`).join(", ")}`,
+            ...(detailTargets.length > 0
+              ? [
+                  `- Chi tiết gan & lân cận (từ ma trận 00..99, 0 = đã về kỳ mới nhất):`,
+                  ...detailTargets.map(
+                    (d) =>
+                      `  - ${d.num} (${d.gapDays}) · Trước ${d.prev.num} (${d.prev.gapDays}) · Sau ${d.next.num} (${d.next.gapDays}) · Lộn ${d.reverse.num} (${d.reverse.gapDays})`,
+                  ),
+                ]
+              : []),
             `- Xác suất ngẫu nhiên lý thuyết (1 số/27 giải): ${(calc.theoreticalRandomHitRatePerPick * 100).toFixed(2)}%`,
             `- Backtest ngoài mẫu: ${bt.summary}`,
           );

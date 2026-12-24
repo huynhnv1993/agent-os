@@ -1,3 +1,5 @@
+import { mountChannelsPanel } from './channels-ui.js';
+
 const names = {
   'gemini-api': 'Gemini API · Google',
   'gemini-proxy': 'Gemini Proxy',
@@ -12,11 +14,34 @@ const cleanRoot = value => value.trim().replace(/\/+$/, '');
 
 export function mountModelSettings(root, data, esc) {
   const labels={ACCOUNT_ARCHIVE_ENABLED:'Lưu trữ theo tài khoản',ACCOUNT_ARCHIVE_INTERVAL_SECONDS:'Khoảng nghỉ giữa chu kỳ (giây)',ACCOUNT_ARCHIVE_CYCLE_SECONDS:'Ngân sách mềm mỗi chu kỳ (giây)',ACCOUNT_ARCHIVE_PAGE_SIZE:'Tin nhắn mỗi trang',ACCOUNT_ARCHIVE_PAGES_PER_GROUP:'Số trang mỗi nhóm / chu kỳ',ACCOUNT_ARCHIVE_GROUPS_PER_CYCLE:'Nhóm mỗi chu kỳ',ACCOUNT_ARCHIVE_MAX_FILE_MB:'Giới hạn mỗi tệp (MiB)',ACCOUNT_ARCHIVE_MEDIA_MB_PER_CYCLE:'Ngân sách media / chu kỳ (MiB)',ACCOUNT_ARCHIVE_MEDIA_FILES_PER_CYCLE:'Tệp media / chu kỳ',ACCOUNT_ARCHIVE_MIN_FREE_MB:'Dung lượng phải chừa lại (MiB)',MTPROTO_ENABLED:'Kết nối tài khoản Telegram'};
-  root.innerHTML = `<section id="model-settings" aria-label="Model AI"></section>
-    <section id="stage-routing" aria-label="Điều phối đa Provider theo khâu" style="margin-top:20px"></section>
-    <section id="telegram-settings" aria-label="Cấu hình Telegram Bot & Tài khoản" style="margin-top:20px"></section>
-    <details class="config-more"><summary>Thu thập dữ liệu và chính sách nhóm <span>Chỉ đọc</span></summary>
-    <div class="section-title"><h2>Thu thập & tài nguyên</h2></div><div class="config-list">${Object.entries(data.values).filter(([key])=>key!=='AI_CLI_PROVIDER').map(([key,value])=>`<div class="config-row"><div><strong>${esc(labels[key]||key)}</strong><small>${esc(key)}</small></div><code>${esc(value==='true'?'Đang bật':value==='false'?'Đang tắt':value)}</code></div>`).join('')}</div><div class="section-title"><h2>Chính sách nhóm</h2></div><div class="config-list"><div class="config-row"><strong>Nhóm bị loại trừ</strong><span>${esc(data.disabled.join(', ')||'Không có')}</span></div><div class="config-row"><strong>Danh sách cho phép</strong><span>${data.allowlist.length?esc(data.allowlist.join(', ')):'Các nhóm tài khoản tham gia, trừ nhóm bị loại trừ'}</span></div></div></details>`;
+  root.innerHTML = `<nav class="cfg-tabs" role="tablist" aria-label="Phân mục cấu hình">
+      <button type="button" class="cfg-tab active" role="tab" aria-selected="true" data-cfg-tab="model">AI &amp; Model</button>
+      <button type="button" class="cfg-tab" role="tab" aria-selected="false" data-cfg-tab="routing">Điều phối (Routing)</button>
+      <button type="button" class="cfg-tab" role="tab" aria-selected="false" data-cfg-tab="channels">Kênh &amp; Tài khoản</button>
+      <button type="button" class="cfg-tab" role="tab" aria-selected="false" data-cfg-tab="system">Hệ thống</button>
+    </nav>
+    <div class="cfg-pane" data-cfg-pane="model"><section id="model-settings" aria-label="Model AI"></section></div>
+    <div class="cfg-pane" data-cfg-pane="routing" hidden><section id="stage-routing" aria-label="Điều phối đa Provider theo khâu"></section></div>
+    <div class="cfg-pane" data-cfg-pane="channels" hidden><section id="channels-crud" aria-label="Kênh & Tài khoản đa nền tảng"></section></div>
+    <div class="cfg-pane" data-cfg-pane="system" hidden><div class="config-more" style="margin-top:0">
+    <div class="section-title"><h2>Thu thập & tài nguyên</h2></div><div class="config-list">${Object.entries(data.values).filter(([key])=>key!=='AI_CLI_PROVIDER').map(([key,value])=>`<div class="config-row"><div><strong>${esc(labels[key]||key)}</strong><small>${esc(key)}</small></div><code>${esc(value==='true'?'Đang bật':value==='false'?'Đang tắt':value)}</code></div>`).join('')}</div><div class="section-title"><h2>Chính sách nhóm</h2></div><div class="config-list"><div class="config-row"><strong>Nhóm bị loại trừ</strong><span>${esc(data.disabled.join(', ')||'Không có')}</span></div><div class="config-row"><strong>Danh sách cho phép</strong><span>${data.allowlist.length?esc(data.allowlist.join(', ')):'Các nhóm tài khoản tham gia, trừ nhóm bị loại trừ'}</span></div></div></div></div>`;
+  const tabButtons = [...root.querySelectorAll('[data-cfg-tab]')];
+  const panes = [...root.querySelectorAll('[data-cfg-pane]')];
+  const activateTab = (tabId) => {
+    for (const btn of tabButtons) {
+      const on = btn.getAttribute('data-cfg-tab') === tabId;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    for (const pane of panes) {
+      pane.hidden = pane.getAttribute('data-cfg-pane') !== tabId;
+    }
+  };
+  for (const btn of tabButtons) {
+    btn.addEventListener('click', () => activateTab(btn.getAttribute('data-cfg-tab')));
+  }
+  const channelsCrudRoot = root.querySelector('#channels-crud');
+  if (channelsCrudRoot) mountChannelsPanel(channelsCrudRoot, esc);
   const panel = root.querySelector('#model-settings');
   let state = data.model;
   if (!state) {
@@ -355,6 +380,30 @@ export function mountModelSettings(root, data, esc) {
     if (dirty || busy) { event.preventDefault(); event.returnValue = true; }
   }, { signal });
   const stop = () => { lifecycle.abort(); clearTimeout(expiryTimer); key.value = ''; };
+  const chRoot = root.querySelector('#channels-overview');
+  if (chRoot) {
+    void (async () => {
+      try {
+        const res = await fetch('/api/config/channels', { credentials: 'same-origin' });
+        if (!res.ok) return;
+        const info = await res.json();
+        const rows = (info.channels || []).map(c => `<tr>
+          <td><strong>${esc(c.platform)}</strong></td>
+          <td><code>${esc(c.accountId)}</code></td>
+          <td>${c.mode === 'isolated' ? 'Cô lập (channels/)' : 'Tương thích cũ (legacy)'}</td>
+          <td class="number">${esc(c.groupCount)}</td>
+          <td class="number">${esc(c.memberCount)}</td>
+        </tr>`).join('');
+        chRoot.innerHTML = `<div style="border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface)">
+          <h2 style="margin:0 0 6px">Kênh &amp; Tài khoản (Multi-Channel Isolation)</h2>
+          <p class="note" style="margin:0 0 10px">Mỗi cặp <code>(platform, accountId)</code> được cô lập dữ liệu riêng. Tri thức chung dùng tại <code>${esc(info.sharedDir || '')}</code>. Để chuyển dữ liệu cũ sang cấu trúc cô lập, chạy <code>npm run migrate:tenants</code> (preview) hoặc <code>npm run migrate:tenants -- --apply</code>.</p>
+          <div class="table-wrap"><table><thead><tr><th>Nền tảng</th><th>Account / Bot ID</th><th>Chế độ lưu trữ</th><th>Số nhóm</th><th>Số thành viên</th></tr></thead><tbody>${rows || '<tr><td colspan="5" class="note">Chưa có kênh nào được phát hiện.</td></tr>'}</tbody></table></div>
+        </div>`;
+      } catch {
+        // Ignore if endpoint unavailable
+      }
+    })();
+  }
   const tgRoot = root.querySelector('#telegram-settings');
   if (tgRoot) {
     void (async () => {

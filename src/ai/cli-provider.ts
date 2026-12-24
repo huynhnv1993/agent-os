@@ -7,6 +7,7 @@ import { AgyCliProvider } from "./agy-provider.js";
 import type { AiGenerationContext } from "./generation-context.js";
 import { GeminiAcpWorker } from "./gemini-acp-worker.js";
 import { OpenAiCompatibleChatProvider } from "./openai-chat-provider.js";
+import { extractTextFromImages } from "./local-ocr.js";
 import { dispatchViaStageRouter } from "./stage-router.js";
 import { generateGeminiContent } from "./gemini-api.js";
 import { GEMINI_API_BASE, type ModelPost } from "./model-http.js";
@@ -478,11 +479,22 @@ export class CliModelProvider {
       return this.generateViaGeminiRestApi(prompt, options?.context);
     }
     if (options?.context?.images?.length) {
-      if (!this.failoverProvider) {
+      if (this.failoverProvider) {
+        const fallback = await this.failoverProvider.generate(prompt, options.context);
+        return { text: fallback.text, provider: "proxy", durationMs: fallback.durationMs, usedFailover: true };
+      }
+      if (!this.bridgeClient) {
         throw new Error("Adapter hiện tại chưa hỗ trợ ảnh thật và chưa cấu hình provider dự phòng hỗ trợ ảnh.");
       }
-      const fallback = await this.failoverProvider.generate(prompt, options.context);
-      return { text: fallback.text, provider: "proxy", durationMs: fallback.durationMs, usedFailover: true };
+      const ocrText = await extractTextFromImages(
+        options.context.images.map((img) => ({
+          data: img.base64,
+          mimeType: img.mimeType,
+        })),
+      );
+      prompt = ocrText
+        ? `${prompt}\n\n[TEXT TRONG ẢNH (OCR)]:\n${ocrText}\n\n[LƯU Ý HỆ THỐNG]: Đã trích xuất chữ trong ảnh bằng OCR local. Hãy kết hợp text OCR này với caption, ngữ cảnh và kết quả Face ID để trả lời tự nhiên; không bịa chi tiết hình ảnh không có trong OCR.`
+        : `${prompt}\n\n[LƯU Ý HỆ THỐNG]: Lượt này có ${options.context.images.length} ảnh đính kèm (OCR không đọc được chữ rõ). Hãy trả lời tự nhiên dựa trên caption, ngữ cảnh và kết quả Face ID (nếu có); không bịa chi tiết chưa thấy trong ảnh.`;
     }
     if (this.bridgeClient) {
       try {

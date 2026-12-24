@@ -151,15 +151,15 @@ export function buildAgentRequest(input: PromptBuildInput): { prompt: string; co
     sections.push(
       "",
       `=== RULES RIÊNG CỦA ${input.callerName} (áp dụng riêng cho người này, không trái RULES nhóm) ===`,
-      input.memberRulesMarkdown.trim().slice(-2000),
+      input.memberRulesMarkdown.trim().slice(-3000),
     );
   }
 
   if (input.memberMemoryMarkdown && input.memberMemoryMarkdown.trim()) {
     sections.push(
       "",
-      `=== MEMORY RIÊNG CỦA ${input.callerName} ===`,
-      input.memberMemoryMarkdown.trim().slice(-2500),
+      `=== MEMORY RIÊNG CỦA ${input.callerName} (nếu có khung mẫu/format, ưu tiên điền dữ liệu thật đúng ký hiệu phân tách, ngoặc và nhãn của mẫu) ===`,
+      input.memberMemoryMarkdown.trim().slice(-4000),
     );
   }
 

@@ -39,6 +39,14 @@ export interface NumberPoolItemStat {
   score: number;
 }
 
+export interface NumberPoolNeighborGaps {
+  num: string;
+  gapDays: number;
+  prev: { num: string; gapDays: number };
+  next: { num: string; gapDays: number };
+  reverse: { num: string; gapDays: number };
+}
+
 export interface NumberPoolAnalysisResult {
   mode: "number_pool";
   sampleDays: number;
@@ -46,7 +54,30 @@ export interface NumberPoolAnalysisResult {
   topPicks: NumberPoolItemStat[];
   hottest: NumberPoolItemStat[];
   longestGaps: NumberPoolItemStat[];
+  gapByItem: Record<string, number>;
   theoreticalRandomHitRatePerPick: number; // ~0.2377 for 27 draws of 00..99
+}
+
+/**
+ * Pure helper returning exact absent-day counts for an item and its structural neighbors
+ * (previous, next, digit-reverse) directly from the computed 00..99 gap map.
+ */
+export function buildNumberPoolNeighborGaps(
+  gapByItem: Record<string, number>,
+  item: string,
+): NumberPoolNeighborGaps | null {
+  if (!/^\d{2}$/.test(item)) return null;
+  const n = Number(item);
+  const prevNum = String((n + 99) % 100).padStart(2, "0");
+  const nextNum = String((n + 1) % 100).padStart(2, "0");
+  const revNum = item[1]! + item[0]!;
+  return {
+    num: item,
+    gapDays: gapByItem[item] ?? 0,
+    prev: { num: prevNum, gapDays: gapByItem[prevNum] ?? 0 },
+    next: { num: nextNum, gapDays: gapByItem[nextNum] ?? 0 },
+    reverse: { num: revNum, gapDays: gapByItem[revNum] ?? 0 },
+  };
 }
 
 export interface NumericSeriesAnalysisResult {
@@ -101,7 +132,13 @@ export function analyzeNumberPoolSeries(
   rawDsl?: Partial<StrategyDsl>,
 ): NumberPoolAnalysisResult {
   const dsl = strategyDslSchema.parse({ mode: "number_pool", ...rawDsl });
-  const slice = observations.slice(-dsl.windowDays);
+  // Deduplicate by obsDate (multiple validated sources may exist for the same draw date)
+  const byDate = new Map<string, DomainObservationRecord>();
+  for (const obs of observations) {
+    byDate.set(obs.obsDate, obs);
+  }
+  const deduped = [...byDate.values()].sort((a, b) => a.obsDate.localeCompare(b.obsDate));
+  const slice = deduped.slice(-dsl.windowDays);
   const n = slice.length;
 
   const freqMap = new Map<string, number>();
@@ -132,11 +169,13 @@ export function analyzeNumberPoolSeries(
   }
 
   const allStats: NumberPoolItemStat[] = [];
+  const gapByItem: Record<string, number> = {};
   for (let i = 0; i < 100; i += 1) {
     const num = String(i).padStart(2, "0");
     const freq = freqMap.get(num) ?? 0;
     const lastSeenIndex = lastIdxMap.get(num) ?? -1;
     const gapDays = lastSeenIndex === -1 ? n : n - 1 - lastSeenIndex;
+    gapByItem[num] = gapDays;
 
     if (dsl.minGapDays !== undefined && gapDays < dsl.minGapDays) continue;
     if (dsl.maxGapDays !== undefined && gapDays > dsl.maxGapDays) continue;
@@ -169,6 +208,7 @@ export function analyzeNumberPoolSeries(
     topPicks,
     hottest,
     longestGaps,
+    gapByItem,
     theoreticalRandomHitRatePerPick,
   };
 }

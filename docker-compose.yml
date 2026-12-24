@@ -3,8 +3,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: cuc-suc-agent-os:latest
-    container_name: cuc-suc-bot
+    image: agent-os:latest
+    container_name: agent-os
     restart: unless-stopped
     stop_grace_period: 180s
     init: true

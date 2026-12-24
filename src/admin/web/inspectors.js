@@ -31,7 +31,7 @@ export function renderMemberAvatar({group,userId,displayName='',messageId,size=4
 
 export function renderMemberRegistration(registration) {
   if (!registration || registration.state === 'unavailable') return '<span class="member-registration">Chưa đọc được trạng thái đăng ký khuôn mặt</span>';
-  if (registration.state !== 'registered') return '<span class="member-registration">Chưa đăng ký khuôn mặt</span>';
+  if (registration.state !== 'registered') return '<span class="face-enroll-hint">Chưa đăng ký khuôn mặt · Reply ảnh trên Telegram gõ /face add hoặc chọn ảnh đại diện</span>';
   return `<span class="member-registration registered">Đã đăng ký khuôn mặt · ${fmt(registration.sampleCount)} mẫu${registration.lastRegisteredAt?` · ${date(registration.lastRegisteredAt)}`:''}</span>`;
 }
 
@@ -44,7 +44,14 @@ function memberProfile(m, group, preview) {
           <small>ID ${esc(m.userId)} · ${fmt(m.interactions)} hội thoại bot · ${fmt(m.archive?.count)} tin đã lưu · ${fmt(m.totalAnalyzed)} tin đã phân tích</small>
           <small>${renderMemberRegistration(m.faceRegistration)}</small></span><span class="pill ${m.profile?'':'amber'}">${m.profile?'Có hồ sơ':loading?'Đang kiểm tra':'Chưa có hồ sơ'}</span></summary>
       <div class="member-photo-actions"><a class="btn" target="_blank" rel="noopener" hidden data-open-avatar aria-haspopup="dialog" href="${esc(avatarUrl(group,m.userId,messageId))}">Xem ảnh đại diện</a><button class="btn" type="button" data-retry-photo hidden>Thử tải lại ảnh</button><small role="status" data-photo-status>Đang tải ảnh đại diện…</small></div>
-      <button class="btn" data-member-tree="${esc(m.userId)}">Xem cây hồ sơ xuyên nhóm</button> <button class="btn btn-ghost" data-avatar-picker="${esc(m.userId)}">Chọn ảnh đại diện đã xác nhận</button>
+      <div class="member-actions-row">
+        <button class="btn" type="button" data-member-tree="${esc(m.userId)}">Cây hồ sơ xuyên nhóm</button>
+        <button class="btn" type="button" data-member-rules="${esc(m.userId)}">Rule riêng (RULES.md)</button>
+        <button class="btn" type="button" data-member-sim="${esc(m.userId)}" data-member-sim-name="${esc(memberLabel(m))}" data-member-sim-group="${esc(group)}">Test giả lập vai trò</button>
+        <button class="btn btn-ghost" type="button" data-avatar-picker="${esc(m.userId)}">Chọn / bổ sung ảnh khuôn mặt</button>
+      </div>
+      <div id="member-rules-${esc(m.userId)}" aria-live="polite"></div>
+      <div id="member-sim-${esc(m.userId)}" aria-live="polite"></div>
       <div id="avatar-picker-${esc(m.userId)}" aria-live="polite"></div><div id="member-tree-${esc(m.userId)}" aria-live="polite"></div>
       <div class="member-facts">${m.accountOwner?'<p class="note">Tài khoản dùng để thu thập nhóm này. Dữ liệu đã lưu chưa xác nhận còn tham gia hiện tại.</p>':''}<p class="note">Lần phân tích gần nhất: ${date(m.lastAnalyzedAt)}</p>
         ${loading?'<p class="note">Đang kiểm tra hồ sơ đã lưu…</p>':m.profile?`<dl><dt>Giọng điệu</dt><dd>${esc(m.profile.communicationStyle?.tone||'Chưa ghi nhận')}</dd>

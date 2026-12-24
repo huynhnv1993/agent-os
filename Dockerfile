@@ -16,9 +16,11 @@ RUN npm run build && npm prune --omit=dev
 FROM node:24-bookworm-slim AS runtime
 WORKDIR /app
 
-# ffmpeg (PhoWhisper voice decode) + ca-certificates + libstdc++ runtime
+# ffmpeg (PhoWhisper voice decode) + tesseract-ocr (vie+eng) + ca-certificates
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ffmpeg \
+    tesseract-ocr \
+    tesseract-ocr-vie \
     ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 

@@ -229,6 +229,7 @@ export function buildRoutedToolSpec(input: ToolRoutingInput): RoutedToolSelectio
         );
         guidanceLines.push(
           "TỰ HỌC TỪ PHẢN HỒI SỬA SAI (`correct_knowledge`): Khi Admin hoặc thành viên đính chính thông tin bạn trả lời sai / đã lỗi thời (vd \"sai rồi bự, phải là X mới đúng\"), HÃY GỌI `correct_knowledge` để hệ thống hạ độ ưu tiên kiến thức cũ và ghi nhận đáp án chuẩn mới vào kho RAG nhóm (KHÔNG dùng để ghi đè RULES.md).",
+          "GIỮ NGUYÊN KHUNG MẪU KHI LƯU FORMAT (`add_my_memory` / `add_memory` / `add_my_rule` / `add_rule`): Khi bất kỳ thành viên nào đưa một ví dụ kết quả cụ thể và yêu cầu ghi nhớ/trả lời đúng mẫu (vd \"nhớ kỹ\", \"làm theo form này\", \"trả lời kiểu này\"), hãy lưu ĐỦ 2 PHẦN: (1) quy tắc ngữ nghĩa ngắn gọn (ý nghĩa từng trường, điều kiện áp dụng) và (2) 1-2 dòng khung mẫu ẩn danh dùng placeholder (vd `<giá_trị>`, `<số_A>`, `<nhãn>`) giữ nguyên chính xác ký hiệu phân tách, dấu ngoặc, gạch đầu dòng, xuống dòng và nhãn — KHÔNG chỉ tóm tắt bằng lời làm mất bố cục, và KHÔNG chép cứng số liệu cũ thành kết quả cố định.",
         );
         break;
 

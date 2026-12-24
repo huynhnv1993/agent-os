@@ -1,7 +1,7 @@
 {
-  "name": "cuc-suc-telegram-bot",
+  "name": "agent-os",
   "version": "1.0.0",
-  "description": "Local Windows Telegram Agent Bot (Cục Súc) with sandboxed folder access, persistent rules/memory, group admin publishing gate, and official local AI CLI inference.",
+  "description": "Multi-channel local AI Agent OS with tenant-isolated storage, multi-provider stage routing, RAG, and Web Admin Console.",
   "type": "module",
   "private": true,
   "scripts": {
@@ -11,6 +11,7 @@
     "archive": "node dist/scripts/observe-only.js --archive",
     "admin": "node dist/scripts/admin-console.js",
     "host-bridge": "node dist/scripts/agy-host-bridge.js",
+    "migrate:tenants": "node dist/scripts/migrate-tenants.js",
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",

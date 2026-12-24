@@ -130,7 +130,7 @@ export function buildTelegramSettingsView(sandboxRoot?: string): TelegramSetting
     updatedAt: saved?.updatedAt ?? null,
     hasBotToken: Boolean(effectiveToken),
     botTokenHint: maskSecretHint(effectiveToken),
-    botWakeName: saved?.botWakeName || process.env.BOT_WAKE_NAME || "Cục Súc",
+    botWakeName: saved?.botWakeName || process.env.BOT_WAKE_NAME || "Agent OS",
     ownerTelegramIds: saved?.ownerTelegramIds ?? process.env.OWNER_TELEGRAM_IDS ?? "",
     mtprotoEnabled: effectiveMtproto,
     telegramApiId: saved?.telegramApiId || process.env.TELEGRAM_API_ID || "",
