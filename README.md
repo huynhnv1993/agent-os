@@ -137,7 +137,16 @@ Trang quản trị chạy cùng bot trong container: mở **http://127.0.0.1:590
 ### Đổi giữa 3 Phương án AI trong Docker (chỉnh `.env.docker`)
 1. **PA3 *(Mặc định)* — CLI-in-Container:** `AI_CLI_PROVIDER=gemini` (mount `GEMINI_OAUTH_DIR` vào `/home/node/.gemini`).
 2. **PA1 — OpenAI-Compatible API / Proxy / Ollama:** đặt `AI_CLI_PROVIDER=openai-compatible`, `OPENAI_BASE_URL=...`, `OPENAI_API_KEY=...`, `OPENAI_CHAT_MODEL=...` (hoặc `AI_CLI_PROVIDER=gemini-api`).
-3. **PA2 — Antigravity Host Bridge:** trên máy Windows host chạy `npm run host-bridge`, trong `.env.docker` đặt `AI_CLI_PROVIDER=agy-bridge`, `IMAGE_GEN_PROVIDER=agy-bridge`, `AGY_BRIDGE_URL=http://host.docker.internal:18923`, `AGY_BRIDGE_TOKEN=...`.
+3. **PA2 — Host Bridge (Antigravity, Claude Code & Codex CLI):** trên máy Windows/macOS/Linux host chạy `npm run host-bridge` (tự build & mở cổng `18923`). Trong `.env.docker` đặt `AI_CLI_PROVIDER=agy-bridge`, `IMAGE_GEN_PROVIDER=agy-bridge`, `AGY_BRIDGE_URL=http://host.docker.internal:18923`, `AGY_BRIDGE_TOKEN=...`.
+
+### Cấu hình đa Provider & Điều phối theo khâu (`provider-routing.json`)
+- **`workspace/.bot/provider-routing.json` là file cấu hình runtime theo từng máy**, cố ý **không commit lên Git** để tránh xung đột hoặc lộ cấu hình cá nhân.
+- Khi clone repo mới và mở Web Admin (**http://127.0.0.1:59009/#config** → tab **Điều phối (Routing)**), hệ thống tự sinh danh sách đầy đủ 7 provider mặc định: `agy-bridge`, `claude-bridge`, `codex-bridge`, `openai-compatible`, `gemini-api`, `gemini-proxy`, `claude-api` (và tự merge provider mới nếu máy đã có file cũ).
+- Hướng dẫn nhanh cho 3 Host Bridge (dùng chung daemon `npm run host-bridge`, cổng `18923`):
+  - **`agy-bridge` (Antigravity CLI):** đăng nhập `agy` trên máy host; model gợi ý `gemini-4-hydrogen-low` / `medium` / `high`.
+  - **`claude-bridge` (Claude Code CLI):** dùng `claude.exe` (không phải app Desktop GUI); đăng nhập bằng `claude auth login`; model gợi ý `sonnet`, `opus`, `haiku`. Bridge chạy `ClaudeCliPool` tối giản (tắt MCP/tools/hooks cá nhân).
+  - **`codex-bridge` (OpenAI Codex CLI):** đăng nhập `codex` trên máy host; model gợi ý `default` (tự chọn theo tài khoản ChatGPT) hoặc `gpt-6-astra`. Bridge chạy `CodexCliPool` với `--ignore-user-config --ignore-rules --ephemeral --sandbox read-only -o <tmp>` để tránh model không hỗ trợ và trả output sạch.
+  - Mỗi khi cập nhật code bridge trên máy host, nhớ **dừng và chạy lại `npm run host-bridge`** để nạp route mới.
 
 ### Chế độ Headless Observe & Kéo dữ liệu từ CLI
 ```powershell

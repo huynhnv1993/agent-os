@@ -126,10 +126,16 @@ export function loadStageRoutingConfig(sandboxRoot?: string): StageRoutingConfig
     const raw = JSON.parse(fs.readFileSync(filePath, "utf8")) as unknown;
     const parsed = stageRoutingConfigSchema.safeParse(raw);
     if (parsed.success) {
+      const defaults = defaultStageRoutingConfig();
+      const existingIds = new Set(parsed.data.providers.map((p) => p.id));
+      const missingProviders = defaults.providers.filter((p) => !existingIds.has(p.id));
+      const merged: StageRoutingConfig = missingProviders.length > 0
+        ? { ...parsed.data, providers: [...parsed.data.providers, ...missingProviders] }
+        : parsed.data;
       cachedPath = filePath;
       cachedMtimeMs = stat.mtimeMs;
-      cachedConfig = parsed.data;
-      return parsed.data;
+      cachedConfig = merged;
+      return merged;
     }
   } catch {
     // Missing or unreadable file -> fall back to default (disabled).
