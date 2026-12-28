@@ -11,7 +11,7 @@ import type { AuditLogger } from "../security/audit-logger.js";
 import { ConsoleError } from "./console-data.js";
 import { ModelSettingsStore } from "./model-settings-store.js";
 
-const providerIds = ["agy-bridge", "claude-bridge", "gemini-api", "gemini-proxy", "claude-api", "openai-compatible"] as const;
+const providerIds = ["agy-bridge", "claude-bridge", "codex-bridge", "gemini-api", "gemini-proxy", "claude-api", "openai-compatible"] as const;
 const providerId = z.enum(providerIds);
 type Provider = z.infer<typeof providerId>;
 const key = z.string().trim().min(1).max(2048).regex(/^[!-~]+$/);
@@ -37,7 +37,7 @@ type Startup = Pick<AppConfig, "aiCliProvider" | "aiCliModel" | "geminiApiKey" |
   | "openaiBaseUrl" | "aiCliTimeoutMs" | "imageGenProvider">;
 
 function checkedRoot(input: Connection) {
-  if (input.provider === "agy-bridge" || input.provider === "claude-bridge") {
+  if (input.provider === "agy-bridge" || input.provider === "claude-bridge" || input.provider === "codex-bridge") {
     return input.baseUrl.trim() || "http://host.docker.internal:18923";
   }
   if (input.provider === "claude-api" && !input.baseUrl.trim()) {
@@ -163,6 +163,17 @@ export class ModelSettings {
         ],
       };
     }
+    if (input.provider === "codex-bridge") {
+      return {
+        models: [
+          "default",
+          "gpt-6-astra",
+          "gpt-5.4",
+          "gpt-5-codex",
+          "o4-mini",
+        ],
+      };
+    }
     if (input.provider === "claude-api" || input.provider === "claude-bridge") {
       return {
         models: [
@@ -217,7 +228,9 @@ export class ModelSettings {
         },
       });
     }
-    if (provider === "claude-bridge") {
+    if (provider === "claude-bridge" || provider === "codex-bridge") {
+      const bridgeProvider = provider === "codex-bridge" ? "codex" : "claude";
+      const bridgeLabel = provider === "codex-bridge" ? "Codex Bridge" : "Claude Bridge";
       const bridgeUrl = (baseUrl || "http://host.docker.internal:18923").replace(/\/+$/, "");
       const token = process.env.AGY_BRIDGE_TOKEN;
       const runGenerate = async (prompt: string) => {
@@ -227,15 +240,15 @@ export class ModelSettings {
             "content-type": "application/json",
             ...(token ? { authorization: `Bearer ${token}` } : {}),
           },
-          body: JSON.stringify({ prompt, provider: "claude", model }),
+          body: JSON.stringify({ prompt, provider: bridgeProvider, model }),
           signal: AbortSignal.timeout(this.config.aiCliTimeoutMs),
         });
         if (!res.ok) {
           const detail = await res.text().catch(() => "");
-          throw new Error(`Claude Bridge lỗi HTTP ${res.status}${detail ? `: ${detail.slice(0, 200)}` : "."}`);
+          throw new Error(`${bridgeLabel} lỗi HTTP ${res.status}${detail ? `: ${detail.slice(0, 200)}` : "."}`);
         }
         const data = (await res.json()) as { text?: string; durationMs?: number };
-        return { text: data.text ?? "", provider: "claude" as const, durationMs: data.durationMs ?? 0 };
+        return { text: data.text ?? "", provider: bridgeProvider as "claude" | "codex", durationMs: data.durationMs ?? 0 };
       };
       return {
         hasReadOnlyModel: true,
@@ -279,7 +292,7 @@ export class ModelSettings {
     if (!candidate.apiKey && saved?.baseUrl === candidate.baseUrl && saved.apiKey) candidate.apiKey = saved.apiKey;
     const provider = this.createProvider(candidate);
     const started = Date.now();
-    const isBridge = candidate.provider === "agy-bridge" || candidate.provider === "claude-bridge";
+    const isBridge = candidate.provider === "agy-bridge" || candidate.provider === "claude-bridge" || candidate.provider === "codex-bridge";
     const testTimeoutMs = isBridge ? 60_000 : 15_000;
     try {
       const result = candidate.provider === "agy-bridge"

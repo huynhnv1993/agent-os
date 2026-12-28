@@ -7,6 +7,7 @@ import { z } from "zod";
 import { AgyBridgeClient } from "../ai/agy-bridge-client.js";
 import { AgyCliProvider } from "../ai/agy-provider.js";
 import { ClaudeCliPool } from "../ai/claude-cli-pool.js";
+import { CodexCliPool } from "../ai/codex-cli-pool.js";
 import { ImageGeneratorService } from "../ai/image-generator.js";
 import { loadConfig } from "../config/env.js";
 import { SandboxFs } from "../security/sandbox-fs.js";
@@ -18,7 +19,7 @@ export interface AgyHostBridgeServerHandle {
 
 const generateReqSchema = z.object({
   prompt: z.string().min(1).max(200_000),
-  provider: z.enum(["agy", "claude"]).default("agy"),
+  provider: z.enum(["agy", "claude", "codex"]).default("agy"),
   model: z.string().trim().max(120).optional(),
   sessionKey: z.string().trim().max(120).optional(),
   conversationTitle: z.string().trim().max(200).optional(),
@@ -92,6 +93,7 @@ export async function startAgyHostBridgeServer(options: {
   const token = options.token?.trim() || undefined;
   const sandboxAbs = path.resolve(options.sandboxRoot);
   const claudePool = new ClaudeCliPool();
+  const codexPool = new CodexCliPool();
 
   const isAuthorized = (req: IncomingMessage): boolean => {
     if (!token) return true;
@@ -131,11 +133,13 @@ export async function startAgyHostBridgeServer(options: {
         const out =
           parsed.data.provider === "claude"
             ? await claudePool.generate(parsed.data.prompt, parsed.data.model, disconnected.signal)
-            : await options.agyProvider.generate(
-                parsed.data.prompt,
-                parsed.data.sessionKey,
-                parsed.data.conversationTitle,
-              );
+            : parsed.data.provider === "codex"
+              ? await codexPool.generate(parsed.data.prompt, parsed.data.model, disconnected.signal)
+              : await options.agyProvider.generate(
+                  parsed.data.prompt,
+                  parsed.data.sessionKey,
+                  parsed.data.conversationTitle,
+                );
         sendJson(res, 200, { text: out.text, durationMs: out.durationMs });
         return;
       }
@@ -216,6 +220,7 @@ export async function startAgyHostBridgeServer(options: {
     close: async () => {
       options.agyProvider.close();
       claudePool.close();
+      codexPool.close();
       await new Promise<void>((resolve) => server.close(() => resolve()));
     },
   };

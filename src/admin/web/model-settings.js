@@ -4,6 +4,7 @@ const names = {
   'gemini-api': 'Gemini API · Google',
   'gemini-proxy': 'Gemini Proxy',
   'claude-bridge': 'Claude Bridge · Host',
+  'codex-bridge': 'Codex Bridge · Host',
   'claude-api': 'Claude API · Anthropic',
   'openai-compatible': 'Tương thích OpenAI',
   gemini: 'Gemini CLI', agy: 'Antigravity CLI', 'agy-bridge': 'Antigravity Bridge',
@@ -129,18 +130,19 @@ export function mountModelSettings(root, data, esc) {
   function fill() {
     clearOptions();
     const item = profile();
-    const isBridge = item.provider === 'agy-bridge' || item.provider === 'claude-bridge';
+    const isBridge = item.provider === 'agy-bridge' || item.provider === 'claude-bridge' || item.provider === 'codex-bridge';
     const isClaude = item.provider === 'claude-api';
     const direct = item.provider === 'gemini-api' || isBridge, openai = item.provider === 'openai-compatible';
-    model.value = item.model || (item.provider === 'agy-bridge' ? 'gemini-4-hydrogen-low' : (isClaude || item.provider === 'claude-bridge') ? 'sonnet' : '');
-    model.placeholder = openai ? 'Mã model hoặc nhà cung cấp/model' : (isClaude || item.provider === 'claude-bridge') ? 'sonnet' : 'Mã model Gemini';
+    model.value = item.model || (item.provider === 'agy-bridge' ? 'gemini-4-hydrogen-low' : (isClaude || item.provider === 'claude-bridge') ? 'sonnet' : item.provider === 'codex-bridge' ? 'default' : '');
+    model.placeholder = openai ? 'Mã model hoặc nhà cung cấp/model' : (isClaude || item.provider === 'claude-bridge') ? 'sonnet' : item.provider === 'codex-bridge' ? 'default (tự chọn theo tài khoản ChatGPT)' : 'Mã model Gemini';
     url.value = item.baseUrl || (isClaude ? 'https://api.anthropic.com' : '');
     url.required = !direct && !isClaude;
     url.disabled = direct;
     find('url-field').hidden = direct;
     find('name-field').classList.toggle('model-wide', direct);
     url.placeholder = openai ? 'https://proxy.example/v1' : isClaude ? 'https://api.anthropic.com' : 'https://proxy.example/v1beta';
-    panel.querySelector('#provider-tip').textContent = item.provider === 'claude-bridge' ? 'Kết nối Claude Code CLI trên máy chủ qua host-bridge (không cần API key).'
+    panel.querySelector('#provider-tip').textContent = item.provider === 'codex-bridge' ? 'Kết nối OpenAI Codex CLI trên máy chủ qua host-bridge (bỏ config.toml lỗi, không cần API key).'
+      : item.provider === 'claude-bridge' ? 'Kết nối Claude Code CLI trên máy chủ qua host-bridge (không cần API key).'
       : item.provider === 'agy-bridge' ? 'Kết nối Antigravity CLI (agy) trên máy chủ qua host-bridge (không cần API key).'
       : isClaude ? 'Anthropic Messages API (hoặc Claude proxy) với khóa x-api-key.'
       : direct ? 'Khóa Google AI Studio · ' + new URL(item.baseUrl).host
@@ -151,6 +153,11 @@ export function mountModelSettings(root, data, esc) {
         'Đảm bảo daemon đang chạy trên máy host: <code>npm run host-bridge</code> (cổng <code>18923</code>).',
         'Nếu gặp lỗi xác thực hoặc hết phiên: đăng nhập lại Antigravity CLI (<code>agy</code>) trên máy host.',
         'Model gợi ý: <code>gemini-4-hydrogen-low</code>, <code>gemini-4-hydrogen-medium</code>, <code>gemini-4-hydrogen-high</code>.',
+      ],
+      'codex-bridge': [
+        'Đảm bảo daemon đang chạy trên máy host: <code>npm run host-bridge</code> (cổng <code>18923</code>).',
+        'Host-bridge tự truyền <code>--ignore-user-config --ignore-rules --ephemeral --sandbox read-only -o &lt;tmp&gt;</code> để tránh model mặc định không hợp lệ và trả output sạch.',
+        'Model gợi ý: để <code>default</code> (tự chọn theo tài khoản ChatGPT) hoặc nhập rõ <code>gpt-6-astra</code>.',
       ],
       'claude-bridge': [
         '<strong>Lưu ý:</strong> dùng <code>claude.exe</code> (Claude Code CLI), <strong>không</strong> nối trực tiếp app Claude Desktop GUI.',

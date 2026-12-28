@@ -36,6 +36,7 @@ export const STAGE_LABELS: Record<StageId, { title: string; desc: string }> = {
 export const STAGE_PROVIDER_IDS = [
   "agy-bridge",
   "claude-bridge",
+  "codex-bridge",
   "openai-compatible",
   "gemini-api",
   "gemini-proxy",
@@ -91,6 +92,7 @@ export function defaultStageRoutingConfig(): StageRoutingConfig {
     providers: [
       { id: "agy-bridge", label: "Antigravity Bridge (Host)", enabled: true, model: envPrimaryModel, baseUrl: envBridgeUrl },
       { id: "claude-bridge", label: "Claude Bridge (Host)", enabled: true, model: "sonnet", baseUrl: envBridgeUrl },
+      { id: "codex-bridge", label: "Codex Bridge (Host)", enabled: true, model: "default", baseUrl: envBridgeUrl },
       { id: "openai-compatible", label: "OpenAI-Compatible / Proxy", enabled: Boolean(process.env.OPENAI_API_KEY), model: envOpenAiModel, baseUrl: envOpenAiUrl },
       { id: "gemini-api", label: "Gemini API (Google)", enabled: Boolean(process.env.GEMINI_API_KEY), model: "gemini-2.5-flash", baseUrl: GEMINI_API_BASE },
       { id: "gemini-proxy", label: "Gemini Proxy", enabled: false, model: "gemini-2.5-flash", baseUrl: "" },
@@ -161,7 +163,7 @@ export function buildStageRoutingView(sandboxRoot?: string): {
   const providers: StageProviderView[] = config.providers.map((p) => {
     const hasBridgeUrl = Boolean(p.baseUrl || process.env.AGY_BRIDGE_URL);
     const configured =
-      p.id === "agy-bridge" || p.id === "claude-bridge"
+      p.id === "agy-bridge" || p.id === "claude-bridge" || p.id === "codex-bridge"
         ? hasBridgeUrl
         : p.id === "openai-compatible"
           ? Boolean(process.env.OPENAI_API_KEY && (p.baseUrl || process.env.OPENAI_BASE_URL))
@@ -171,7 +173,7 @@ export function buildStageRoutingView(sandboxRoot?: string): {
               ? Boolean(process.env.GEMINI_API_KEY && p.baseUrl)
               : Boolean(process.env.ANTHROPIC_API_KEY);
     const sourceHint =
-      p.id === "agy-bridge" || p.id === "claude-bridge"
+      p.id === "agy-bridge" || p.id === "claude-bridge" || p.id === "codex-bridge"
         ? "Host Bridge (không cần API key)"
         : p.id === "openai-compatible"
           ? (process.env.OPENAI_API_KEY ? "Có OPENAI_API_KEY" : "Thiếu OPENAI_API_KEY")
@@ -241,7 +243,9 @@ export async function invokeStageProvider(
     return { text: out.text, providerLabel: "agy-bridge", durationMs: out.durationMs };
   }
 
-  if (entry.id === "claude-bridge") {
+  if (entry.id === "claude-bridge" || entry.id === "codex-bridge") {
+    const bridgeProvider = entry.id === "codex-bridge" ? "codex" : "claude";
+    const bridgeLabel = entry.id === "codex-bridge" ? "Codex Bridge" : "Claude Bridge";
     const bridgeUrl = baseUrl || process.env.AGY_BRIDGE_URL || "http://host.docker.internal:18923";
     const token = process.env.AGY_BRIDGE_TOKEN;
     const res = await fetch(`${bridgeUrl}/v1/generate`, {
@@ -252,18 +256,18 @@ export async function invokeStageProvider(
       },
       body: JSON.stringify({
         prompt,
-        provider: "claude",
+        provider: bridgeProvider,
         model: entry.model,
         sessionKey: options.sessionKey,
         conversationTitle: options.conversationTitle,
       }),
       signal: AbortSignal.timeout(options.timeoutMs),
     });
-    if (!res.ok) throw new Error(`Claude Bridge HTTP ${res.status}`);
+    if (!res.ok) throw new Error(`${bridgeLabel} HTTP ${res.status}`);
     const data = (await res.json()) as { text?: string; durationMs?: number };
     return {
       text: data.text ?? "",
-      providerLabel: "claude-bridge",
+      providerLabel: entry.id,
       durationMs: data.durationMs ?? Date.now() - start,
     };
   }
