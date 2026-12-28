@@ -47,10 +47,12 @@ function memberProfile(m, group, preview) {
       <div class="member-actions-row">
         <button class="btn" type="button" data-member-tree="${esc(m.userId)}">Cây hồ sơ xuyên nhóm</button>
         <button class="btn" type="button" data-member-rules="${esc(m.userId)}">Rule riêng (RULES.md)</button>
+        <button class="btn" type="button" data-member-mentions="${esc(m.userId)}" data-member-mentions-group="${esc(group)}">Quyền tag (@mention)</button>
         <button class="btn" type="button" data-member-sim="${esc(m.userId)}" data-member-sim-name="${esc(memberLabel(m))}" data-member-sim-group="${esc(group)}">Test giả lập vai trò</button>
         <button class="btn btn-ghost" type="button" data-avatar-picker="${esc(m.userId)}">Chọn / bổ sung ảnh khuôn mặt</button>
       </div>
       <div id="member-rules-${esc(m.userId)}" aria-live="polite"></div>
+      <div id="member-mentions-${esc(m.userId)}" aria-live="polite"></div>
       <div id="member-sim-${esc(m.userId)}" aria-live="polite"></div>
       <div id="avatar-picker-${esc(m.userId)}" aria-live="polite"></div><div id="member-tree-${esc(m.userId)}" aria-live="polite"></div>
       <div class="member-facts">${m.accountOwner?'<p class="note">Tài khoản dùng để thu thập nhóm này. Dữ liệu đã lưu chưa xác nhận còn tham gia hiện tại.</p>':''}<p class="note">Lần phân tích gần nhất: ${date(m.lastAnalyzedAt)}</p>

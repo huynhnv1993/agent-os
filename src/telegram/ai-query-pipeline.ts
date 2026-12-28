@@ -882,6 +882,55 @@ export function createAiQueryPipeline(deps: AiQueryPipelineDeps): HandleAiQueryF
 
         const taskContext = buildTaskContext({ scope: taskScope, request: promptText,
           turns: effectiveRecentTurns, intent: turnAssessment.intent, artifact: focusedImage, selection: turnAssessment.taskContext });
+
+        // Dynamically load RULES.md & MEMORY.md of other group members referenced in the prompt
+        // (zero hardcode: works for any member mentioned by @username, username, or displayName).
+        let effectiveKnowledgeContext = knowledgeBaseContext;
+        if (inGroup && (callerIsAdmin || promptText.trim())) {
+          try {
+            const rosterForRef =
+              preFetchedMembers.length > 0
+                ? preFetchedMembers
+                : await memberRoster.getMembers(chat.id).catch(() => []);
+            const normPrompt = normalizeVietnameseSearchText(promptText);
+            const referenced = rosterForRef
+              .filter((m) => {
+                if (m.userId === from.id) return false;
+                const uname = (m.username ?? "").replace(/^@/, "").toLowerCase();
+                if (uname.length >= 4 && normPrompt.includes(uname)) return true;
+                const dTokens = normalizeVietnameseSearchText(m.displayName ?? "")
+                  .split(/\s+/)
+                  .filter((t) => t.length >= 4);
+                return dTokens.some((t) => new RegExp(`(?:^|\\s)${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:\\s|$)`).test(normPrompt));
+              })
+              .slice(0, 2);
+            if (referenced.length > 0) {
+              const refBlocks: string[] = [];
+              for (const rm of referenced) {
+                const refLabel = rm.username ? `@${rm.username}` : rm.displayName;
+                const [rRules, rMem] = await Promise.all([
+                  store.getMemberRules(rm.userId, refLabel).catch(() => ""),
+                  store.getMemberMemory(rm.userId, refLabel).catch(() => ""),
+                ]);
+                const parts: string[] = [];
+                if (rRules.trim()) parts.push(`RULES riêng:\n${rRules.trim().slice(-1500)}`);
+                if (rMem.trim()) parts.push(`MEMORY riêng:\n${rMem.trim().slice(-2000)}`);
+                if (parts.length > 0) {
+                  refBlocks.push(`[Thành viên được nhắc: ${refLabel} (${rm.displayName})]\n${parts.join("\n\n")}`);
+                }
+              }
+              if (refBlocks.length > 0) {
+                const joined = `=== QUY TẮC & BỘ NHỚ RIÊNG CỦA THÀNH VIÊN ĐƯỢC NHẮC TỚI ===\n${refBlocks.join("\n\n")}`;
+                effectiveKnowledgeContext = effectiveKnowledgeContext
+                  ? `${joined}\n\n${effectiveKnowledgeContext}`
+                  : joined;
+              }
+            }
+          } catch {
+            // Non-fatal
+          }
+        }
+
         const baseRequest = buildAgentRequest({
           operationCapabilities: actionExecutor.getOperationCapabilities?.(),
           taskContext,
@@ -894,7 +943,7 @@ export function createAiQueryPipeline(deps: AiQueryPipelineDeps): HandleAiQueryF
           memberRulesMarkdown,
           memberMemoryMarkdown,
           memberBotAliases,
-          ...(knowledgeBaseContext ? { knowledgeBaseContext } : {}),
+          ...(effectiveKnowledgeContext ? { knowledgeBaseContext: effectiveKnowledgeContext } : {}),
           ...(analyticsPlaybookAndLessons ? { analyticsPlaybookAndLessons } : {}),
           ...(cognitiveProgramContext ? { cognitiveProgramContext } : {}),
           ...(memberInsightsSummary ? { memberInsightsSummary } : {}),
@@ -1238,7 +1287,10 @@ export function createAiQueryPipeline(deps: AiQueryPipelineDeps): HandleAiQueryF
 
         if (finalReply.trim()) {
           if (inGroup) {
-            const roster = preFetchedMembers ?? [];
+            const roster =
+              preFetchedMembers.length > 0
+                ? preFetchedMembers
+                : await memberRoster.getMembers(chat.id).catch(() => []);
             for (const m of roster) {
               const uname = m.username?.replace(/^@/, "").trim();
               if (!uname || uname.length < 4) continue;

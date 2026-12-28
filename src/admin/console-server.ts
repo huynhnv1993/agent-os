@@ -22,6 +22,7 @@ import {
   buildNumberPoolNeighborGaps,
 } from "../ai/strategy-compute.js";
 import { DatabaseSync } from "node:sqlite";
+import { evaluateMentionHistory } from "../telegram/reply-guard.js";
 import type { ModelSettings } from "./model-settings.js";
 import { buildStageRoutingView, invokeStageProvider, saveStageRoutingConfig, stageRoutingConfigSchema } from "../ai/stage-router.js";
 import { buildTelegramSettingsView, resetTelegramSettingsFile, saveTelegramSettingsUpdate, testTelegramBotToken } from "./telegram-settings.js";
@@ -62,7 +63,7 @@ export function createConsoleServer(data: ConsoleData, webRoot: string, chatMode
       if (request.method !== "GET" && request.method !== "POST") throw new ConsoleError(405, "Phương thức không được hỗ trợ.");
       if ((request.url?.length ?? 0) > 8192) throw new ConsoleError(414, "Yêu cầu quá dài.");
       const url = new URL(request.url ?? "/", `http://${host}`);
-      if (request.method !== "GET" && !["/api/action", "/api/workflows", "/api/chat", "/api/config/model", "/api/config/routing", "/api/config/channels", "/api/config/telegram", "/api/group-config", "/api/member-rules", "/api/simulate-turn", "/api/forge/save", "/api/forge/test", "/api/forge/toggle", "/api/forge/rollback", "/api/forge/try", "/api/forge/security-check", "/api/forge/domain/save"].includes(url.pathname)) throw new ConsoleError(405, "Endpoint không hỗ trợ POST.");
+      if (request.method !== "GET" && !["/api/action", "/api/workflows", "/api/chat", "/api/config/model", "/api/config/routing", "/api/config/channels", "/api/config/telegram", "/api/group-config", "/api/member-rules", "/api/member-mentions", "/api/simulate-turn", "/api/forge/save", "/api/forge/test", "/api/forge/toggle", "/api/forge/rollback", "/api/forge/try", "/api/forge/security-check", "/api/forge/domain/save"].includes(url.pathname)) throw new ConsoleError(405, "Endpoint không hỗ trợ POST.");
       if (url.pathname.startsWith("/bootstrap/")) {
         if (consumed || Date.now() > expires || !equal(url.pathname.slice(11), bootstrap)) throw new ConsoleError(401, "Liên kết mở trang đã hết hiệu lực.");
         consumed = true;
@@ -623,6 +624,83 @@ export function createConsoleServer(data: ConsoleData, webRoot: string, chatMode
           await fs.writeFile(path.join(dir, "RULES.md"), String(body.rulesMd ?? ""), "utf8");
           json(200, { ok: true, userId });
           return;
+        }
+      }
+      if (url.pathname === "/api/member-mentions") {
+        const sandboxRoot = process.env.SANDBOX_ROOT || path.join(process.cwd(), "workspace");
+        const resolveChatId = (raw: string): number => {
+          const m = raw.trim().match(/(-?\d+)$/);
+          return m ? Number(m[1]) : 0;
+        };
+        if (request.method === "GET") {
+          const userId = String(url.searchParams.get("user") ?? "").trim();
+          const chatId = resolveChatId(String(url.searchParams.get("group") ?? ""));
+          if (!/^\d+$/.test(userId)) throw new ConsoleError(400, "User ID không hợp lệ.");
+          if (!chatId || !Number.isSafeInteger(chatId)) {
+            json(200, { chatId: 0, userId, deniedAll: false, deniedTopics: [], events: [] });
+            return;
+          }
+          const dbPath = path.join(sandboxRoot, ".bot", "groups", String(chatId).replace("-", "m"), "memory.sqlite");
+          try {
+            await fs.access(dbPath);
+          } catch {
+            json(200, { chatId, userId, deniedAll: false, deniedTopics: [], events: [] });
+            return;
+          }
+          const gDb = new DatabaseSync(dbPath, { readOnly: true });
+          try {
+            const rows = gDb.prepare(
+              "SELECT seq, question, created_at FROM interactions WHERE user_id = ? AND kind = 'qa' AND instr(lower(question), 'tag') > 0 ORDER BY seq",
+            ).all(Number(userId)) as Array<{ seq?: number; question?: unknown; created_at?: unknown }>;
+            json(200, { chatId, userId, ...evaluateMentionHistory(rows) });
+            return;
+          } finally {
+            gDb.close();
+          }
+        }
+        if (request.method === "POST") {
+          if (request.headers.origin !== `http://${host}`) throw new ConsoleError(403, "Origin không hợp lệ cho thao tác ghi.");
+          const chunks: Buffer[] = []; let size = 0;
+          for await (const chunk of request) {
+            size += (chunk as Buffer).length;
+            if (size > 8192) throw new ConsoleError(413, "Payload quá lớn.");
+            chunks.push(chunk as Buffer);
+          }
+          const body = JSON.parse(Buffer.concat(chunks).toString("utf8")) as {
+            group?: string; userId?: string; topic?: string; confirm?: boolean;
+          };
+          const userId = String(body.userId ?? "").trim();
+          const chatId = resolveChatId(String(body.group ?? ""));
+          const topic = String(body.topic ?? "").trim().slice(0, 120);
+          if (!/^\d+$/.test(userId)) throw new ConsoleError(400, "User ID không hợp lệ.");
+          if (!chatId || !Number.isSafeInteger(chatId)) throw new ConsoleError(400, "Nhóm không hợp lệ.");
+          if (body.confirm !== true) throw new ConsoleError(400, "Cần xác nhận của chủ sở hữu trước khi mở lại quyền tag.");
+          const dbPath = path.join(sandboxRoot, ".bot", "groups", String(chatId).replace("-", "m"), "memory.sqlite");
+          try {
+            await fs.access(dbPath);
+          } catch {
+            throw new ConsoleError(404, "Không tìm thấy dữ liệu hội thoại của nhóm.");
+          }
+          const question = topic ? `cho phép tag tôi về ${topic}` : "cho phép tag tôi";
+          const answer = topic
+            ? `[Web Admin] Chủ sở hữu đã mở lại quyền tag (@mention) cho chủ đề "${topic}".`
+            : "[Web Admin] Chủ sở hữu đã mở lại quyền tag (@mention) trong nhóm này.";
+          const nowIso = new Date().toISOString();
+          const id = `admin-mention-${Date.now()}-${randomBytes(4).toString("hex")}`;
+          const gDb = new DatabaseSync(dbPath);
+          try {
+            gDb.prepare(
+              `INSERT INTO interactions (id, user_id, speaker, kind, question, answer, tools_json, signal_score, search_text, redacted, mentioned_users_json, created_at)
+               VALUES (?, ?, ?, 'qa', ?, ?, '[]', 0, ?, 0, '[]', ?)`,
+            ).run(id, Number(userId), "admin_override", question, answer, `${question} ${answer}`.toLowerCase(), nowIso);
+            const rows = gDb.prepare(
+              "SELECT seq, question, created_at FROM interactions WHERE user_id = ? AND kind = 'qa' AND instr(lower(question), 'tag') > 0 ORDER BY seq",
+            ).all(Number(userId)) as Array<{ seq?: number; question?: unknown; created_at?: unknown }>;
+            json(200, { ok: true, chatId, userId, ...evaluateMentionHistory(rows) });
+            return;
+          } finally {
+            gDb.close();
+          }
         }
       }
       if (url.pathname === "/api/simulate-turn") {

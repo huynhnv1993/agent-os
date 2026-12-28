@@ -1258,6 +1258,79 @@ document.addEventListener('click',event=>{
     })();
     return;
   }
+  if (button.hasAttribute('data-member-mentions')) {
+    const uid = button.getAttribute('data-member-mentions');
+    const groupKey = button.getAttribute('data-member-mentions-group') || selected || '';
+    const box = document.getElementById(`member-mentions-${uid}`);
+    if (!uid || !box) return;
+    if (box.innerHTML.trim()) { box.innerHTML = ''; return; }
+    const renderMentionPanel = (res) => {
+      const blocked = Boolean(res.deniedAll) || (Array.isArray(res.deniedTopics) && res.deniedTopics.length > 0);
+      const badge = res.deniedAll
+        ? '<span class="pill amber">Đang chặn @mention toàn nhóm</span>'
+        : blocked
+          ? `<span class="pill amber">Đang chặn theo chủ đề: ${esc(res.deniedTopics.join(', '))}</span>`
+          : '<span class="pill">Đang cho phép @mention</span>';
+      const blocker = res.blockingEvent
+        ? `<p class="note"><strong>Tin nhắn gốc gây chặn (#${esc(res.blockingEvent.seq)}${res.blockingEvent.createdAt ? ' · ' + esc(res.blockingEvent.createdAt.slice(0, 16).replace('T', ' ')) : ''}):</strong> "${esc(res.blockingEvent.question)}"</p>`
+        : '';
+      const topicsHtml = (Array.isArray(res.deniedTopics) && res.deniedTopics.length > 0 && !res.deniedAll)
+        ? `<div class="member-actions-row">${res.deniedTopics.map(t => `<button type="button" class="btn" data-unblock-member-mentions="${esc(uid)}" data-unblock-group="${esc(groupKey)}" data-unblock-topic="${esc(t)}">Gỡ chặn chủ đề "${esc(t)}"</button>`).join('')}</div>`
+        : '';
+      const historyRows = Array.isArray(res.events) && res.events.length
+        ? `<details style="margin-top:8px"><summary class="note">Lịch sử yêu cầu liên quan "tag" (${res.events.length})</summary><ul class="note" style="margin:6px 0 0;padding-left:18px">${res.events.slice(-10).reverse().map(e => `<li><strong>#${esc(e.seq)}</strong> [${esc(e.action)}${e.topic ? ':' + esc(e.topic) : ''}] ${esc(e.createdAt ? e.createdAt.slice(0, 10) : '')} — "${esc(e.question)}"</li>`).join('')}</ul></details>`
+        : '<p class="note">Chưa có lịch sử yêu cầu cấm/cho phép tag nào trong nhóm này.</p>';
+      box.innerHTML = `<div class="member-rules-box">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+          <strong>Quyền tag (@mention) · nguồn reply-guard</strong>${badge}
+        </div>
+        ${blocker}
+        ${res.deniedAll ? `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px"><button type="button" class="btn btn-primary" data-unblock-member-mentions="${esc(uid)}" data-unblock-group="${esc(groupKey)}" data-unblock-topic="">Gỡ chặn @mention (Owner)</button><span class="note">Ghi nhận 1 dòng kiểm toán mới, không xóa lịch sử cũ.</span></div>` : ''}
+        ${topicsHtml}
+        <span class="note" id="mm-status-${esc(uid)}"></span>
+        ${historyRows}
+      </div>`;
+    };
+    box.innerHTML = '<p class="note">Đang kiểm tra lịch sử quyền tag...</p>';
+    void (async () => {
+      try {
+        const res = await api('member-mentions', { group: groupKey, user: uid });
+        renderMentionPanel(res);
+      } catch (err) {
+        box.innerHTML = `<p class="note is-error">${esc(err?.message || 'Không tải được trạng thái quyền tag.')}</p>`;
+      }
+    })();
+    return;
+  }
+  if (button.hasAttribute('data-unblock-member-mentions')) {
+    const uid = button.getAttribute('data-unblock-member-mentions');
+    const groupKey = button.getAttribute('data-unblock-group') || selected || '';
+    const topic = button.getAttribute('data-unblock-topic') || '';
+    const label = topic ? `chủ đề "${topic}"` : 'toàn nhóm';
+    if (!window.confirm(`Xác nhận với quyền Chủ sở hữu (Owner): mở lại quyền @mention (${label}) cho thành viên ID ${uid}?\nHệ thống sẽ ghi 1 dòng kiểm toán mới và giữ nguyên tin nhắn lịch sử.`)) return;
+    const st = document.getElementById(`mm-status-${uid}`);
+    if (st) st.textContent = 'Đang cập nhật...';
+    button.disabled = true;
+    void (async () => {
+      try {
+        const r = await fetch('/api/member-mentions', {
+          method: 'POST', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ group: groupKey, userId: uid, topic, confirm: true }),
+        });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(d.error || 'Gỡ chặn thất bại');
+        const box = document.getElementById(`member-mentions-${uid}`);
+        if (box) box.innerHTML = '';
+        const trigger = document.querySelector(`[data-member-mentions="${CSS.escape(uid)}"]`);
+        if (trigger) trigger.click();
+      } catch (err) {
+        button.disabled = false;
+        if (st) st.textContent = '❌ ' + (err?.message || 'Gỡ chặn thất bại');
+      }
+    })();
+    return;
+  }
   if (button.hasAttribute('data-member-sim')) {
     const uid = button.getAttribute('data-member-sim');
     const name = button.getAttribute('data-member-sim-name') || '';

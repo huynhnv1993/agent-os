@@ -32,22 +32,81 @@ export function mentionRequest(text: string): MentionRequest | undefined {
   return { action: verb === "cho phep" ? "allow" : correction ? "remind" : "deny", topic };
 }
 
+export interface MentionRestrictionEntry {
+  seq: number;
+  question: string;
+  createdAt?: string | undefined;
+  action: "deny" | "allow" | "remind";
+  topic: string;
+}
+
+export interface MentionRestrictionState {
+  deniedAll: boolean;
+  deniedTopics: string[];
+  events: MentionRestrictionEntry[];
+  blockingEvent?: MentionRestrictionEntry | undefined;
+}
+
+/**
+ * Evaluates a member's chronological interaction rows using the exact same rules
+ * enforced at Telegram send-time so Web Admin and runtime guard never drift.
+ */
+export function evaluateMentionHistory(
+  rows: Iterable<{ seq?: number | bigint; question?: unknown; created_at?: unknown }>,
+): MentionRestrictionState {
+  const denied = new Set<string>();
+  const events: MentionRestrictionEntry[] = [];
+  let blockingEvent: MentionRestrictionEntry | undefined;
+  const topicBlockers = new Map<string, MentionRestrictionEntry>();
+
+  for (const row of rows) {
+    const question = String(row.question ?? "");
+    const change = mentionRequest(question);
+    if (!change) continue;
+    const entry: MentionRestrictionEntry = {
+      seq: Number(row.seq ?? 0),
+      question,
+      createdAt: typeof row.created_at === "string" ? row.created_at : undefined,
+      action: change.action,
+      topic: change.topic,
+    };
+    events.push(entry);
+    if (change.action === "allow") {
+      if (change.topic) {
+        denied.delete(change.topic);
+        topicBlockers.delete(change.topic);
+      } else {
+        denied.clear();
+        topicBlockers.clear();
+        blockingEvent = undefined;
+      }
+    } else if (change.action !== "remind" || !denied.size) {
+      denied.add(change.topic);
+      if (change.topic === "") blockingEvent = entry;
+      else topicBlockers.set(change.topic, entry);
+    }
+  }
+
+  const deniedTopics = [...denied].filter(t => t !== "");
+  if (!blockingEvent && deniedTopics.length > 0) {
+    blockingEvent = topicBlockers.get(deniedTopics[0]!);
+  }
+  return {
+    deniedAll: denied.has(""),
+    deniedTopics,
+    events,
+    blockingEvent,
+  };
+}
+
 // Read only the member's own questions, including preferences older than the recent chat window.
 function restrictions(db: GroupMemoryDb, chatId: number, userId: number): Set<string> {
   const rows = db.getGroupDatabase(chatId).prepare(
-    "SELECT question FROM interactions WHERE user_id = ? AND kind = 'qa' AND instr(lower(question), 'tag') > 0 ORDER BY seq",
-  ).iterate(userId);
-  const denied = new Set<string>();
-  for (const { question } of rows) {
-    const change = mentionRequest(String(question));
-    if (!change) continue;
-    if (change.action === "allow") {
-      if (change.topic) denied.delete(change.topic);
-      else denied.clear();
-    } else if (change.action !== "remind" || !denied.size) {
-      denied.add(change.topic);
-    }
-  }
+    "SELECT seq, question, created_at FROM interactions WHERE user_id = ? AND kind = 'qa' AND instr(lower(question), 'tag') > 0 ORDER BY seq",
+  ).iterate(userId) as Iterable<{ seq?: number | bigint; question?: unknown; created_at?: unknown }>;
+  const state = evaluateMentionHistory(rows);
+  const denied = new Set<string>(state.deniedTopics);
+  if (state.deniedAll) denied.add("");
   return denied;
 }
 

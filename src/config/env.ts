@@ -53,7 +53,7 @@ const rawEnvSchema = z.object({
   MAX_TEXT_FILE_BYTES: z.coerce.number().int().positive().max(5 * 1024 * 1024).default(524_288),
   AI_CLI_PROVIDER: z
     .enum(["agy", "agy-bridge", "openai-compatible", "gemini", "gemini-api", "codex", "claude"])
-    .default("agy"),
+    .optional(),
   AGY_BRIDGE_URL: z.string().trim().url().default("http://host.docker.internal:18923"),
   AGY_BRIDGE_TOKEN: z.string().trim().optional(),
   AGY_BRIDGE_PORT: z.coerce.number().int().min(1024).max(65535).default(18923),
@@ -184,12 +184,14 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   }
 
   const data = parsed.data;
-  if (data.AI_CLI_PROVIDER === "gemini-api" && !data.GEMINI_API_KEY) {
+  const resolvedAiCliProvider: AiCliProviderName =
+    data.AI_CLI_PROVIDER ?? (data.AGY_BRIDGE_URL ? "agy-bridge" : "agy");
+  if (resolvedAiCliProvider === "gemini-api" && !data.GEMINI_API_KEY) {
     throw new Error(
       "Configuration validation failed:\n  - GEMINI_API_KEY: Bắt buộc khi AI_CLI_PROVIDER=gemini-api (lấy miễn phí tại https://aistudio.google.com/apikey)",
     );
   }
-  if (data.AI_CLI_PROVIDER === "openai-compatible" && !data.OPENAI_API_KEY) {
+  if (resolvedAiCliProvider === "openai-compatible" && !data.OPENAI_API_KEY) {
     throw new Error(
       "Configuration validation failed:\n  - OPENAI_API_KEY: Bắt buộc khi AI_CLI_PROVIDER=openai-compatible (có thể đặt 'ollama' nếu chạy model local).",
     );
@@ -231,7 +233,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     disabledGroupIds: parseIdSet(data.DISABLED_GROUP_IDS),
     sandboxRoot: path.resolve(data.SANDBOX_ROOT),
     maxTextFileBytes: data.MAX_TEXT_FILE_BYTES,
-    aiCliProvider: data.AI_CLI_PROVIDER,
+    aiCliProvider: resolvedAiCliProvider,
     agyBridgeUrl: data.AGY_BRIDGE_URL.replace(/\/+$/, ""),
     agyBridgeToken: data.AGY_BRIDGE_TOKEN || undefined,
     agyBridgePort: data.AGY_BRIDGE_PORT,
